@@ -3,148 +3,129 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <style>
-    * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body { font-family: 'VT323', monospace; background: #000; color: white; min-height: 100vh; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; }
-  /* OUTER SPACE */
-  #space { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 30%, #0a0a20 0%, #000 55%, #000 100%); overflow: hidden; }
-  .star { position: absolute; background: white; border-radius: 50%; animation: twinkle var(--dur) ease-in-out infinite alternate; opacity: 0.3; }
-  @keyframes twinkle { from { opacity: 0.2; transform: scale(0.8); } to { opacity: 1; transform: scale(1.2); } }
-  .shooting { position: absolute; width: 60px; height: 2px; background: linear-gradient(90deg, white, transparent); transform: rotate(-30deg); animation: shoot 6s linear infinite; opacity: 0; }
-  @keyframes shoot { 0% { opacity: 0; transform: translateX(0) translateY(0) rotate(-30deg); } 5% { opacity: 1; } 15% { opacity: 0; transform: translateX(-250px) translateY(140px) rotate(-30deg); } 100% { opacity: 0; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'VT323', monospace; background: #000; color: white; min-height: 100vh; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; }
 
-  /* MAIN FLEX LAYOUT */
-  #main { position: relative; z-index: 1; width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 14px 14px 90px; flex: 1; }
-  h1 { font-size: clamp(26px, 7vw, 34px); letter-spacing: 4px; margin: 6px 0 0; text-align: center; text-shadow: 0 0 20px #fff; }
-  .glass { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 14px; backdrop-filter: blur(8px); display: flex; flex-direction: column; gap: 2px; }
-  #score { font-size: clamp(28px, 8vw, 38px); font-weight: bold; margin: 0; }
-  #power { font-size: clamp(16px, 4.5vw, 19px); color: #bbb; margin: 0; }
-  #critInfo { font-size: clamp(16px, 4.5vw, 19px); color: #ff6b6b; margin: 0; }
-  #autoCritInfo { font-size: clamp(15px, 4vw, 18px); color: #5eeaff; margin: 0; }
-  #chestInfo { font-size: clamp(15px, 4vw, 18px); color: #ffd700; margin: 4px 0 0; }
+#space { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 30%, #0a0a20 0%, #000 55%, #000 100%); overflow: hidden; }
+.star { position: absolute; background: white; border-radius: 50%; animation: twinkle var(--dur) ease-in-out infinite alternate; opacity: 0.3; }
+@keyframes twinkle { from { opacity: 0.2; transform: scale(0.8); } to { opacity: 1; transform: scale(1.2); } }
+.shooting { position: absolute; width: 60px; height: 2px; background: linear-gradient(90deg, white, transparent); transform: rotate(-30deg); animation: shoot 6s linear infinite; opacity: 0; }
+@keyframes shoot { 0% { opacity: 0; transform: translateX(0) translateY(0) rotate(-30deg); } 5% { opacity: 1; } 15% { opacity: 0; transform: translateX(-250px) translateY(140px) rotate(-30deg); } 100% { opacity: 0; } }
 
-  #gameArea { display: flex; justify-content: center; align-items: center; width: 100%; }
-  #clickBtn { font-size: clamp(70px, 22vw, 95px); padding: clamp(14px, 4vw, 22px); border: none; background: radial-gradient(circle, #fff 60%, #ddd 100%); border-radius: 50%; cursor: pointer; will-change: transform; box-shadow: 0 0 40px rgba(255,255,255,0.35), 0 0 90px rgba(255,200,0,0.15); touch-action: manipulation; }
-  #clickBtn.cookie-bounce { animation: cookieBounce 0.28s ease-out; }
-  #clickBtn.crit-hit { animation: cookieCrit 0.35s ease-out; }
-  @keyframes cookieBounce {
-    0% { transform: scale(1) rotate(0deg); }
-    30% { transform: scale(0.82, 1.18) rotate(-3deg); }
-    55% { transform: scale(1.15, 0.88) rotate(2deg); }
-    75% { transform: scale(0.95, 1.05) rotate(-1deg); }
-    100% { transform: scale(1) rotate(0deg); }
-  }
-  @keyframes cookieCrit {
-    0% { transform: scale(1) rotate(0deg); }
-    30% { transform: scale(0.75, 1.3) rotate(-8deg); }
-    55% { transform: scale(1.35, 0.75) rotate(6deg); }
-    75% { transform: scale(0.95, 1.1) rotate(-2deg); }
-    100% { transform: scale(1) rotate(0deg); }
-  }
-  #openShopBtn { width: 100%; max-width: 300px; padding: 12px; font-size: clamp(18px, 5vw, 22px); font-family: 'VT323', monospace; cursor: pointer; background: #ffd700; color: black; font-weight: bold; border: none; border-radius: 12px; box-shadow: 0 4px 0 #a68b00; }
-  #openShopBtn:active { transform: translateY(2px); box-shadow: none; }
-  #message { min-height: 22px; color: #ccc; font-size: clamp(16px, 4.5vw, 19px); text-align: center; }
+#main { position: relative; z-index: 1; width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 14px 14px 90px; flex: 1; }
+h1 { font-size: clamp(26px, 7vw, 34px); letter-spacing: 4px; margin: 6px 0 0; text-align: center; text-shadow: 0 0 20px #fff; }
+.glass { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 14px; backdrop-filter: blur(8px); display: flex; flex-direction: column; gap: 2px; }
+#points { font-size: clamp(24px, 7vw, 32px); font-weight: bold; margin: 0; color: #ffd700; }
+#score { font-size: clamp(28px, 8vw, 38px); font-weight: bold; margin: 0; }
+#power { font-size: clamp(16px, 4.5vw, 19px); color: #bbb; margin: 0; }
+#critInfo { font-size: clamp(16px, 4.5vw, 19px); color: #ff6b6b; margin: 0; }
+#autoCritInfo { font-size: clamp(15px, 4vw, 18px); color: #5eeaff; margin: 0; }
+#chestInfo { font-size: clamp(15px, 4vw, 18px); color: #ffd700; margin: 4px 0 0; }
 
-  /* MODALS - FLEX */
-  #shopModal, #settingsModal, #chestModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); z-index: 10; justify-content: center; align-items: center; padding: 12px; }
-  #settingsModal, #chestModal { z-index: 25; }
-  .shop-box { background: #0e0e1a; border: 1px solid rgba(255,255,255,0.18); width: 100%; max-width: 380px; max-height: 92vh; overflow-y: auto; padding: 18px; border-radius: 18px; position: relative; display: flex; flex-direction: column; gap: 10px; }
-  .modal-box { background: #0e0e1a; border: 1px solid rgba(255,255,255,0.18); width: 100%; max-width: 320px; padding: 20px; border-radius: 18px; position: relative; display: flex; flex-direction: column; gap: 8px; }
-  .closeBtn { position: absolute; top: 5px; right: 12px; font-size: 32px; background: none; border: none; color: white; cursor: pointer; }
-  .shop { background: rgba(255,255,255,0.06); width: 100%; padding: 12px; border-radius: 12px; color: white; border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 2px; }
-  .shop button { padding: 10px; font-size: 18px; font-family: 'VT323', monospace; width: 100%; cursor: pointer; border-radius: 8px; border: none; background: #ffd700; font-weight: bold; margin-top: 6px; }
-  .buy-amount { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
-  .buy-amount button { flex: 1; padding: 8px; background: #222; color: white; border: 1px solid #444; border-radius: 8px; font-family: 'VT323', monospace; font-size: 18px; }
-  .buy-amount button.active { background: #ffd700; color: black; font-weight: bold; }
+#gameArea { display: flex; justify-content: center; align-items: center; width: 100%; }
+#clickBtn { font-size: clamp(70px, 22vw, 95px); padding: clamp(14px, 4vw, 22px); border: none; background: radial-gradient(circle, #fff 60%, #ddd 100%); border-radius: 50%; cursor: pointer; will-change: transform; box-shadow: 0 0 40px rgba(255,255,255,0.35), 0 0 90px rgba(255,200,0,0.15); touch-action: manipulation; }
+#clickBtn.cookie-bounce { animation: cookieBounce 0.28s ease-out; }
+#clickBtn.crit-hit { animation: cookieCrit 0.35s ease-out; }
+@keyframes cookieBounce { 0% { transform: scale(1) rotate(0deg); } 30% { transform: scale(0.82, 1.18) rotate(-3deg); } 55% { transform: scale(1.15, 0.88) rotate(2deg); } 75% { transform: scale(0.95, 1.05) rotate(-1deg); } 100% { transform: scale(1) rotate(0deg); } }
+@keyframes cookieCrit { 0% { transform: scale(1) rotate(0deg); } 30% { transform: scale(0.75, 1.3) rotate(-8deg); } 55% { transform: scale(1.35, 0.75) rotate(6deg); } 75% { transform: scale(0.95, 1.1) rotate(-2deg); } 100% { transform: scale(1) rotate(0deg); } }
 
-  .float-text { position: fixed; font-size: 26px; color: #ffe66d; font-weight: bold; pointer-events: none; animation: floatUp 0.8s ease-out forwards; z-index: 20; text-shadow: 0 0 10px rgba(255,255,0,0.6); }
-  .float-crit { position: fixed; font-size: 38px; color: #ff4444; font-weight: bold; pointer-events: none; animation: floatUp 0.9s ease-out forwards; z-index: 20; text-shadow: 0 0 12px yellow; }
-  .float-auto { position: fixed; font-size: 22px; color: #00ff88; font-weight: bold; pointer-events: none; animation: floatUp 0.9s ease-out forwards; z-index: 20; }
-  .float-auto-crit { position: fixed; font-size: 30px; color: #5eeaff; font-weight: bold; pointer-events: none; animation: floatUp 0.9s ease-out forwards; z-index: 20; text-shadow: 0 0 10px yellow; }
-  @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-80px) scale(1.3); } }
+#openShopBtn { width: 100%; max-width: 300px; padding: 12px; font-size: clamp(18px, 5vw, 22px); font-family: 'VT323', monospace; cursor: pointer; background: #ffd700; color: black; font-weight: bold; border: none; border-radius: 12px; box-shadow: 0 4px 0 #a68b00; }
+#openShopBtn:active { transform: translateY(2px); box-shadow: none; }
+#message { min-height: 22px; color: #ccc; font-size: clamp(16px, 4.5vw, 19px); text-align: center; }
 
-  /* CARD MODALS - FLEX */
-  #choiceModal, #mythicalModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 30; justify-content: center; align-items: center; flex-direction: column; gap: 10px; padding: 16px; }
-  #mythicalModal { background: rgba(20,0,40,0.95); z-index: 40; }
-  #choiceModal h2, #mythicalModal h2 { font-size: clamp(26px, 7vw, 34px); color: yellow; margin: 0; text-align: center; }
-  #mythicalModal h2 { color: #ff00ff; text-shadow: 0 0 20px gold; }
-  .cards { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; width: 100%; max-width: 420px; }
-  .card { flex: 1 1 100px; max-width: 130px; min-height: 150px; background: #1a1a2e; border: 2px solid gold; border-radius: 16px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-  .card .emoji { font-size: 42px; }
-  .card b { font-size: 17px; margin: 8px 0 4px; }
-  .card p { font-size: 14px; color: #ccc; margin: 0; }
-  .card .debuff { color: #ff5555; font-size: 13px; margin-top: 4px; }
-  .card.back { background: #2a2200; font-size: 50px; }
-  .card.shuffling { animation: shuffleMove 0.35s infinite alternate; }
-  @keyframes shuffleMove { 0% { transform: translateX(-12px) rotate(-6deg) scale(1); } 100% { transform: translateX(12px) rotate(6deg) scale(1.05); } }
-  .card.revealed { animation: flipReveal 0.5s ease; transform: scale(1.12); box-shadow: 0 0 30px gold; }
-  @keyframes flipReveal { 0% { transform: rotateY(90deg) scale(0.5); } 100% { transform: rotateY(0deg) scale(1.12); } }
-  .myth-card { flex: 1 1 100px; max-width: 135px; min-height: 160px; background: #2a0a3a; border: 2px solid #ff00ff; border-radius: 16px; padding: 12px 8px; box-shadow: 0 0 20px #ff00ff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-  .myth-card .emoji { font-size: 46px; }
-  .myth-card b { font-size: 17px; color: gold; margin: 8px 0 4px; }
-  .myth-card p { font-size: 14px; color: #fff; margin: 0; }
-  .myth-card .debuff { color: #ff5555; font-size: 13px; margin-top: 4px; }
-  .myth-card.back { font-size: 50px; }
-  .myth-card.shuffling { animation: shuffleMove 0.35s infinite alternate; }
-  .myth-card.revealed { animation: flipReveal 0.5s ease; transform: scale(1.12); box-shadow: 0 0 35px #ff00ff; }
-  #collectBtn { display: none; padding: 12px 25px; font-size: 22px; font-family: 'VT323', monospace; background: gold; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; }
+#shopModal, #settingsModal, #chestModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); z-index: 10; justify-content: center; align-items: center; padding: 12px; }
+#settingsModal, #chestModal { z-index: 25; }
+.shop-box { background: #0e0e1a; border: 1px solid rgba(255,255,255,0.18); width: 100%; max-width: 380px; max-height: 92vh; overflow-y: auto; padding: 18px; border-radius: 18px; position: relative; display: flex; flex-direction: column; gap: 10px; }
+.modal-box { background: #0e0e1a; border: 1px solid rgba(255,255,255,0.18); width: 100%; max-width: 320px; padding: 20px; border-radius: 18px; position: relative; display: flex; flex-direction: column; gap: 8px; }
+.closeBtn { position: absolute; top: 5px; right: 12px; font-size: 32px; background: none; border: none; color: white; cursor: pointer; }
+.shop { background: rgba(255,255,255,0.06); width: 100%; padding: 12px; border-radius: 12px; color: white; border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 2px; }
+.shop button { padding: 10px; font-size: 18px; font-family: 'VT323', monospace; width: 100%; cursor: pointer; border-radius: 8px; border: none; background: #ffd700; font-weight: bold; margin-top: 6px; }
+.buy-amount { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.buy-amount button { flex: 1; padding: 8px; background: #222; color: white; border: 1px solid #444; border-radius: 8px; font-family: 'VT323', monospace; font-size: 18px; }
+.buy-amount button.active { background: #ffd700; color: black; font-weight: bold; }
 
-  #bottomBar { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 15; width: max-content; max-width: calc(100% - 24px); }
-  .bottomBtn { flex: 1; padding: 12px 14px; font-size: clamp(18px, 5vw, 21px); font-family: 'VT323', monospace; cursor: pointer; border-radius: 14px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.1); backdrop-filter: blur(8px); color: white; position: relative; white-space: nowrap; }
-  .bottomBtn:disabled { opacity: 0.5; }
-  .bottomBtn.has-chest { background: gold; color: black; animation: bounce 0.8s infinite alternate; border-color: gold; }
-  .bottomBtn.has-mythical { background: #ff00ff; color: white; border-color: gold; animation: bounce 0.5s infinite alternate; box-shadow: 0 0 20px #ff00ff; }
-  @keyframes bounce { from { transform: scale(1); } to { transform: scale(1.08); } }
-  .badge { position: absolute; top: -8px; right: -8px; background: red; color: white; border-radius: 50%; width: 24px; height: 24px; font-size: 16px; display: flex; align-items: center; justify-content: center; }
-  .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 10px; }
-  .setting-row button { padding: 8px 15px; font-size: 18px; font-family: 'VT323', monospace; cursor: pointer; border-radius: 8px; border: none; }
-  .chest-option { background: rgba(255,255,255,0.06); border: 1px solid gold; border-radius: 12px; padding: 14px; cursor: pointer; }
-  .chest-option.myth { border-color: #ff00ff; background: rgba(255,0,255,0.08); }
-  #chestNotif { display: none; position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); background: gold; color: black; padding: 10px 16px; border-radius: 14px; font-size: clamp(16px, 4.5vw, 20px); font-weight: bold; z-index: 16; animation: popIn 0.3s ease, wiggle 0.6s 0.3s 3; cursor: pointer; box-shadow: 0 0 20px gold; white-space: nowrap; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
-  #chestNotif.mythical { background: #ff00ff; color: white; box-shadow: 0 0 25px #ff00ff; }
-  @keyframes popIn { from { transform: translateX(-50%) scale(0.5); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
-  @keyframes wiggle { 0%,100% { transform: translateX(-50%) rotate(0deg); } 25% { transform: translateX(-50%) rotate(-3deg); } 75% { transform: translateX(-50%) rotate(3deg); } }
+.float-text { position: fixed; font-size: 26px; color: #ffe66d; font-weight: bold; pointer-events: none; animation: floatUp 0.8s ease-out forwards; z-index: 20; text-shadow: 0 0 10px rgba(255,255,0,0.6); }
+.float-crit { position: fixed; font-size: 38px; color: #ff4444; font-weight: bold; pointer-events: none; animation: floatUp 0.9s ease-out forwards; z-index: 20; text-shadow: 0 0 12px yellow; }
+.float-auto { position: fixed; font-size: 22px; color: #00ff88; font-weight: bold; pointer-events: none; animation: floatUp 0.9s ease-out forwards; z-index: 20; }
+.float-auto-crit { position: fixed; font-size: 30px; color: #5eeaff; font-weight: bold; pointer-events: none; animation: floatUp 0.9s ease-out forwards; z-index: 20; text-shadow: 0 0 10px yellow; }
+@keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-80px) scale(1.3); } }
 
-  /* ===== MEDIA QUERIES ===== */
-  /* SMALL PHONE */
-  @media (max-width: 360px) {
-    #main { padding: 10px 10px 90px; gap: 8px; }
-    .glass { padding: 10px; }
-    .cards { gap: 6px; }
-    .card, .myth-card { flex: 1 1 80px; min-height: 130px; padding: 8px 4px; }
-    .card .emoji, .myth-card .emoji { font-size: 32px; }
-    .card b, .myth-card b { font-size: 14px; }
-    #chestNotif { bottom: 68px; }
-  }
-  /* PHONE */
-  @media (min-width: 361px) and (max-width: 480px) {
-    #main { max-width: 100%; }
-    .shop-box { max-width: 100%; }
-  }
-  /* TABLET */
-  @media (min-width: 481px) and (max-width: 768px) {
-    #main { max-width: 520px; padding: 20px 20px 100px; }
-    .glass { padding: 18px; }
-    #clickBtn { font-size: 105px; }
-    .shop-box { max-width: 460px; }
-    .cards { max-width: 500px; gap: 14px; }
-  }
-  /* DESKTOP / PC */
-  @media (min-width: 769px) {
-    #main { max-width: 560px; padding: 24px 20px 100px; }
-    #clickBtn { font-size: 110px; }
-    #clickBtn:hover { transform: scale(1.05); }
-    .shop-box { max-width: 420px; }
-    .cards { max-width: 560px; }
-    #bottomBar { gap: 14px; }
-  }
-  /* LANDSCAPE - SHORT HEIGHT */
-  @media (max-height: 500px) and (orientation: landscape) {
-    #main { padding: 8px 12px 80px; gap: 6px; }
-    #clickBtn { font-size: 60px; padding: 10px; }
-    h1 { font-size: 22px; }
-    .glass { padding: 8px 12px; }
-  }
+#choiceModal, #mythicalModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 30; justify-content: center; align-items: center; flex-direction: column; gap: 10px; padding: 16px; }
+#mythicalModal { background: rgba(20,0,40,0.95); z-index: 40; }
+#choiceModal h2, #mythicalModal h2 { font-size: clamp(26px, 7vw, 34px); color: yellow; margin: 0; text-align: center; }
+#mythicalModal h2 { color: #ff00ff; text-shadow: 0 0 20px gold; }
+.cards { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; width: 100%; max-width: 420px; }
+.card { flex: 1 1 100px; max-width: 130px; min-height: 150px; background: #1a1a2e; border: 2px solid gold; border-radius: 16px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.card .emoji { font-size: 42px; }
+.card b { font-size: 17px; margin: 8px 0 4px; }
+.card p { font-size: 14px; color: #ccc; margin: 0; }
+.card .debuff { color: #ff5555; font-size: 13px; margin-top: 4px; }
+.card.back { background: #2a2200; font-size: 50px; }
+.card.shuffling { animation: shuffleMove 0.35s infinite alternate; }
+@keyframes shuffleMove { 0% { transform: translateX(-12px) rotate(-6deg) scale(1); } 100% { transform: translateX(12px) rotate(6deg) scale(1.05); } }
+.card.revealed { animation: flipReveal 0.5s ease; transform: scale(1.12); box-shadow: 0 0 30px gold; }
+@keyframes flipReveal { 0% { transform: rotateY(90deg) scale(0.5); } 100% { transform: rotateY(0deg) scale(1.12); } }
+.myth-card { flex: 1 1 100px; max-width: 135px; min-height: 160px; background: #2a0a3a; border: 2px solid #ff00ff; border-radius: 16px; padding: 12px 8px; box-shadow: 0 0 20px #ff00ff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.myth-card .emoji { font-size: 46px; }
+.myth-card b { font-size: 17px; color: gold; margin: 8px 0 4px; }
+.myth-card p { font-size: 14px; color: #fff; margin: 0; }
+.myth-card .debuff { color: #ff5555; font-size: 13px; margin-top: 4px; }
+.myth-card.back { font-size: 50px; }
+.myth-card.shuffling { animation: shuffleMove 0.35s infinite alternate; }
+.myth-card.revealed { animation: flipReveal 0.5s ease; transform: scale(1.12); box-shadow: 0 0 35px #ff00ff; }
+#collectBtn { display: none; padding: 12px 25px; font-size: 22px; font-family: 'VT323', monospace; background: gold; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; }
+
+#bottomBar { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 15; width: max-content; max-width: calc(100% - 24px); }
+.bottomBtn { flex: 1; padding: 12px 14px; font-size: clamp(18px, 5vw, 21px); font-family: 'VT323', monospace; cursor: pointer; border-radius: 14px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.1); backdrop-filter: blur(8px); color: white; position: relative; white-space: nowrap; }
+.bottomBtn:disabled { opacity: 0.5; }
+.bottomBtn.has-chest { background: gold; color: black; animation: bounce 0.8s infinite alternate; border-color: gold; }
+.bottomBtn.has-mythical { background: #ff00ff; color: white; border-color: gold; animation: bounce 0.5s infinite alternate; box-shadow: 0 0 20px #ff00ff; }
+@keyframes bounce { from { transform: scale(1); } to { transform: scale(1.08); } }
+.badge { position: absolute; top: -8px; right: -8px; background: red; color: white; border-radius: 50%; width: 24px; height: 24px; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 10px; }
+.setting-row button { padding: 8px 15px; font-size: 18px; font-family: 'VT323', monospace; cursor: pointer; border-radius: 8px; border: none; }
+.chest-option { background: rgba(255,255,255,0.06); border: 1px solid gold; border-radius: 12px; padding: 14px; cursor: pointer; }
+.chest-option.myth { border-color: #ff00ff; background: rgba(255,0,255,0.08); }
+#chestNotif { display: none; position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); background: gold; color: black; padding: 10px 16px; border-radius: 14px; font-size: clamp(16px, 4.5vw, 20px); font-weight: bold; z-index: 16; animation: popIn 0.3s ease, wiggle 0.6s 0.3s 3; cursor: pointer; box-shadow: 0 0 20px gold; white-space: nowrap; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
+#chestNotif.mythical { background: #ff00ff; color: white; box-shadow: 0 0 25px #ff00ff; }
+@keyframes popIn { from { transform: translateX(-50%) scale(0.5); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+@keyframes wiggle { 0%,100% { transform: translateX(-50%) rotate(0deg); } 25% { transform: translateX(-50%) rotate(-3deg); } 75% { transform: translateX(-50%) rotate(3deg); } }
+
+@media (max-width: 360px) {
+#main { padding: 10px 10px 90px; gap: 8px; }
+.glass { padding: 10px; }
+.cards { gap: 6px; }
+.card, .myth-card { flex: 1 1 80px; min-height: 130px; padding: 8px 4px; }
+.card .emoji, .myth-card .emoji { font-size: 32px; }
+.card b, .myth-card b { font-size: 14px; }
+#chestNotif { bottom: 68px; }
+}
+@media (min-width: 361px) and (max-width: 480px) {
+#main { max-width: 100%; }
+.shop-box { max-width: 100%; }
+}
+@media (min-width: 481px) and (max-width: 768px) {
+#main { max-width: 520px; padding: 20px 20px 100px; }
+.glass { padding: 18px; }
+#clickBtn { font-size: 105px; }
+.shop-box { max-width: 460px; }
+.cards { max-width: 500px; gap: 14px; }
+}
+@media (min-width: 769px) {
+#main { max-width: 560px; padding: 24px 20px 100px; }
+#clickBtn { font-size: 110px; }
+#clickBtn:hover { transform: scale(1.05); }
+.shop-box { max-width: 420px; }
+.cards { max-width: 560px; }
+#bottomBar { gap: 14px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+#main { padding: 8px 12px 80px; gap: 6px; }
+#clickBtn { font-size: 60px; padding: 10px; }
+h1 { font-size: 22px; }
+.glass { padding: 8px 12px; }
+}
 </style>
 </head>
 <body>
@@ -152,403 +133,848 @@
 <div id="space"></div>
 
 <div id="main">
-  <h1>✦ COOKIE VOID ✦</h1>
-  <div class="glass">
-    <p id="score">Score: 0</p>
-    <p id="power">Per Click: 1</p>
-    <p id="critInfo">CRIT: 0% Chance | x2 Damage</p>
-    <p id="autoCritInfo">AUTO CRIT: 0% Chance | x2 Damage</p>
-    <p id="chestInfo">🎁 Chests: 0 | Next Chest at 50k</p>
-  </div>
+<h1>✦ COOKIE VOID ✦</h1>
+<div class="glass">
+<p id="points">Points: 0</p>
+<p id="score">Coins: 0</p>
+<p id="power">Per Click: 1</p>
+<p id="critInfo">CRIT: 0% Chance | x2 Damage</p>
+<p id="autoCritInfo">AUTO CRIT: 0% Chance | x2 Damage</p>
+<p id="chestInfo">🎁 Chests: 0 | Next Chest at 50k</p>
+</div>
 
-  <div id="gameArea">
-    <button id="clickBtn" onclick="clickMe(event)">🍪</button>
-  </div>
-  <button id="openShopBtn" onclick="openShop()">🛒 OPEN SHOP</button>
-  <p id="message"></p>
+<div id="gameArea">
+<button id="clickBtn" onclick="clickMe(event)">🍪</button>
+</div>
+<button id="openShopBtn" onclick="openShop()">🛒 OPEN SHOP</button>
+<p id="message"></p>
 </div>
 
 <div id="chestNotif" onclick="openChestMenu()">🎁 NEW CHEST! TAP TO OPEN!</div>
 
 <div id="bottomBar">
-  <button class="bottomBtn" id="chestBtn" onclick="openChestMenu()" disabled>🎁 CHEST <span class="badge" id="chestBadge" style="display:none;">0</span></button>
-  <button class="bottomBtn" onclick="openSettings()">⚙️ SETTINGS</button>
+<button class="bottomBtn" id="chestBtn" onclick="openChestMenu()" disabled>🎁 CHEST <span class="badge" id="chestBadge" style="display:none;">0</span></button>
+<button class="bottomBtn" onclick="openSettings()">⚙️ SETTINGS</button>
 </div>
 
 <div id="settingsModal">
-  <div class="modal-box">
-    <button class="closeBtn" onclick="closeSettings()">X</button>
-    <h2>⚙️ SETTINGS</h2>
-    <div class="setting-row"><span>🔊 Sound</span><button id="soundToggleBtn" onclick="toggleSound()">ON 🔊</button></div>
-    <div class="setting-row"><span>🎁 Chests</span><span id="settingsChestCount">0</span></div>
-  </div>
+<div class="modal-box">
+<button class="closeBtn" onclick="closeSettings()">X</button>
+<h2>⚙️ SETTINGS</h2>
+<div class="setting-row"><span>🔊 Sound</span><button id="soundToggleBtn" onclick="toggleSound()">ON 🔊</button></div>
+<div class="setting-row"><span>🎁 Chests</span><span id="settingsChestCount">0</span></div>
+</div>
 </div>
 
 <div id="chestModal">
-  <div class="modal-box">
-    <button class="closeBtn" onclick="closeChestMenu()">X</button>
-    <h2>🎁 TREASURE</h2>
-    <p id="chestMenuText">You have 0 chests</p>
-    <div class="chest-option" onclick="openNormalChest()"><b>📦 Normal Chest</b><br><span id="normalChestCount">Owned: 0</span><br><span style="color:#aaa;">Random card - Shuffle!</span></div>
-    <div class="chest-option myth" onclick="openMythicalChest()"><b>✨ MYTHICAL Chest</b><br><span id="mythChestCount">Owned: 0</span><br><span style="color:#ff9dff;">Random LEGENDARY card!</span></div>
-  </div>
+<div class="modal-box">
+<button class="closeBtn" onclick="closeChestMenu()">X</button>
+<h2>🎁 TREASURE</h2>
+<p id="chestMenuText">You have 0 chests</p>
+<div class="chest-option" onclick="openNormalChest()"><b>📦 Normal Chest</b><br><span id="normalChestCount">Owned: 0</span><br><span style="color:#aaa;">Random card - Shuffle!</span></div>
+<div class="chest-option myth" onclick="openMythicalChest()"><b>✨ MYTHICAL Chest</b><br><span id="mythChestCount">Owned: 0</span><br><span style="color:#ff9dff;">Random LEGENDARY card!</span></div>
+</div>
 </div>
 
 <div id="shopModal">
-  <div class="shop-box">
-    <button class="closeBtn" onclick="closeShop()">X</button>
-    <h2>🛒 SHOP</h2>
-    <p>BUY AMOUNT:</p>
-    <div class="buy-amount">
-      <button id="amt1" class="active" onclick="setAmount(1)">x1</button>
-      <button id="amt10" onclick="setAmount(10)">x10</button>
-      <button id="amt100" onclick="setAmount(100)">x100</button>
-    </div>
-    <div class="shop"><b>Double Tap</b><br><span id="desc1">Each click = +1</span><br>Owned: <span id="count1">0</span><br>Cost: <span id="price1">50</span> Coins<br><button onclick="buy('double')">BUY x<span class="buyLabel">1</span></button></div>
-    <div class="shop"><b>Triple Tap</b><br><span id="desc2">Each click = +4</span><br>Owned: <span id="count2">0</span><br>Cost: <span id="price2">150</span> Coins<br><button onclick="buy('triple')">BUY x<span class="buyLabel">1</span></button></div>
-    <div class="shop"><b>Mega Tap</b><br><span id="desc3">Each click = +10</span><br>Owned: <span id="count3">0</span><br>Cost: <span id="price3">500</span> Coins<br><button onclick="buy('mega')">BUY x<span class="buyLabel">1</span></button></div>
-    <div class="shop" style="border-color:#00e5ff;"><b>🎯 CRIT CHANCE</b><br><span id="descCritChance">+2% Crit Chance</span><br>Owned: <span id="countCritChance">0</span><br>Cost: <span id="priceCritChance">100</span> Coins<br><button onclick="buyCritChance()">BUY x<span class="buyLabel">1</span></button></div>
-    <div class="shop" style="border-color:red;"><b>💥 CRIT DAMAGE</b><br><span id="descCritDmg">+2x Crit Damage</span><br>Owned: <span id="countCritDmg">0</span><br>Cost: <span id="priceCritDmg">150</span> Coins<br><button onclick="buyCritDamage()">BUY x<span class="buyLabel">1</span></button></div>
-    <div class="shop"><b>Auto Tapper</b><br><span id="descAuto">+5 per second</span><br>Owned: <span id="countAuto">0</span><br>Cost: <span id="priceAuto">300</span> Coins<br><button onclick="buyAuto()">BUY x<span class="buyLabel">1</span></button></div>
-    <div class="shop" style="border-color:#00e5ff; background: rgba(0,229,255,0.08);"><b>🤖 AUTO CRIT CHANCE</b><br><span id="descAutoCritChance">+2% Auto Crit Chance</span><br>Owned: <span id="countAutoCritChance">0</span><br>Cost: <span id="priceAutoCritChance">500k</span> Coins<br><button onclick="buyAutoCritChance()">BUY x<span class="buyLabel">1</span></button></div>
-    <div class="shop" style="border-color:#00e5ff; background: rgba(0,229,255,0.08);"><b>💙 AUTO CRIT DAMAGE</b><br><span id="descAutoCritDmg">+2x Auto Crit Damage</span><br>Owned: <span id="countAutoCritDmg">0</span><br>Cost: <span id="priceAutoCritDmg">500k</span> Coins<br><button onclick="buyAutoCritDamage()">BUY x<span class="buyLabel">1</span></button></div>
-  </div>
+<div class="shop-box">
+<button class="closeBtn" onclick="closeShop()">X</button>
+<h2>🛒 SHOP</h2>
+<p>BUY AMOUNT:</p>
+<div class="buy-amount">
+<button id="amt1" class="active" onclick="setAmount(1)">x1</button>
+<button id="amt10" onclick="setAmount(10)">x10</button>
+<button id="amt100" onclick="setAmount(100)">x100</button>
+</div>
+<div class="shop"><b>Double Tap</b><br><span id="desc1">Each click = +1</span><br>Owned: <span id="count1">0</span><br>Cost: <span id="price1">50</span> Coins<br><button onclick="buy('double')">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop"><b>Triple Tap</b><br><span id="desc2">Each click = +4</span><br>Owned: <span id="count2">0</span><br>Cost: <span id="price2">150</span> Coins<br><button onclick="buy('triple')">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop"><b>Mega Tap</b><br><span id="desc3">Each click = +10</span><br>Owned: <span id="count3">0</span><br>Cost: <span id="price3">500</span> Coins<br><button onclick="buy('mega')">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop" style="border-color:#00e5ff;"><b>🎯 CRIT CHANCE</b><br><span id="descCritChance">+2% Crit Chance</span><br>Owned: <span id="countCritChance">0</span><br>Cost: <span id="priceCritChance">100</span> Coins<br><button onclick="buyCritChance()">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop" style="border-color:red;"><b>💥 CRIT DAMAGE</b><br><span id="descCritDmg">+2x Crit Damage</span><br>Owned: <span id="countCritDmg">0</span><br>Cost: <span id="priceCritDmg">150</span> Coins<br><button onclick="buyCritDamage()">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop"><b>Auto Tapper</b><br><span id="descAuto">+5 per second</span><br>Owned: <span id="countAuto">0</span><br>Cost: <span id="priceAuto">300</span> Coins<br><button onclick="buyAuto()">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop" style="border-color:#00e5ff; background: rgba(0,229,255,0.08);"><b>🤖 AUTO CRIT CHANCE</b><br><span id="descAutoCritChance">+2% Auto Crit Chance</span><br>Owned: <span id="countAutoCritChance">0</span><br>Cost: <span id="priceAutoCritChance">500k</span> Coins<br><button onclick="buyAutoCritChance()">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop" style="border-color:#00e5ff; background: rgba(0,229,255,0.08);"><b>💙 AUTO CRIT DAMAGE</b><br><span id="descAutoCritDmg">+2x Auto Crit Damage</span><br>Owned: <span id="countAutoCritDmg">0</span><br>Cost: <span id="priceAutoCritDmg">500k</span> Coins<br><button onclick="buyAutoCritDamage()">BUY x<span class="buyLabel">1</span></button></div>
+</div>
 </div>
 
 <div id="choiceModal">
-  <h2 id="choiceTitle">🎲 SHUFFLING...</h2>
-  <p id="choiceText">Good luck!</p>
-  <div class="cards" id="cardsContainer"></div>
-  <button id="collectBtn" onclick="collectCard()">COLLECT 🎁</button>
+<h2 id="choiceTitle">🎲 SHUFFLING...</h2>
+<p id="choiceText">Good luck!</p>
+<div class="cards" id="cardsContainer"></div>
+<button id="collectBtn" onclick="collectCard()">COLLECT 🎁</button>
 </div>
 
 <div id="mythicalModal">
-  <h2 id="mythicalTitle">✨ SHUFFLING...</h2>
-  <p id="mythicalText">Good luck!</p>
-  <div class="cards" id="mythicalContainer"></div>
-  <button id="collectMythBtn" onclick="collectMythCard()" style="display:none; padding:12px 25px; font-size:22px; font-family:'VT323',monospace; background:#ff00ff; color:white; border:none; border-radius:10px; cursor:pointer; margin-top:10px;">COLLECT ✨</button>
+<h2 id="mythicalTitle">✨ SHUFFLING...</h2>
+<p id="mythicalText">Good luck!</p>
+<div class="cards" id="mythicalContainer"></div>
+<button id="collectMythBtn" onclick="collectMythCard()" style="display:none; padding:12px 25px; font-size:22px; font-family:'VT323',monospace; background:#ff00ff; color:white; border:none; border-radius:10px; cursor:pointer; margin-top:10px;">COLLECT ✨</button>
 </div>
 
 <script>
-  (function buildSpace() {
-    let space = document.getElementById("space");
-    for (let i = 0; i < 90; i++) {
-      let s = document.createElement("div");
-      s.className = "star";
-      let size = Math.random() < 0.1 ? 3 : Math.random() < 0.3 ? 2 : 1;
-      s.style.width = size + "px"; s.style.height = size + "px";
-      s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 100 + "%";
-      s.style.setProperty("--dur", (2 + Math.random() * 4) + "s");
-      space.appendChild(s);
-    }
-    for (let c = 0; c < 4; c++) {
-      let cx = 10 + Math.random() * 80, cy = 5 + Math.random() * 70;
-      for (let i = 0; i < 12; i++) {
-        let s = document.createElement("div");
-        s.className = "star";
-        s.style.width = "1.5px"; s.style.height = "1.5px";
-        s.style.left = (cx + (Math.random() - 0.5) * 8) + "%";
-        s.style.top = (cy + (Math.random() - 0.5) * 8) + "%";
-        s.style.setProperty("--dur", (1.5 + Math.random() * 3) + "s");
-        s.style.background = i % 3 === 0 ? "#ffe9a8" : "#fff";
-        space.appendChild(s);
-      }
-    }
-    let shoot = document.createElement("div");
-    shoot.className = "shooting";
-    shoot.style.top = "12%"; shoot.style.left = "80%";
-    space.appendChild(shoot);
-  })();
+(function buildSpace() {
+let space = document.getElementById("space");
+for (let i = 0; i < 90; i++) {
+let s = document.createElement("div");
+s.className = "star";
+let size = Math.random() < 0.1 ? 3 : Math.random() < 0.3 ? 2 : 1;
+s.style.width = size + "px";
+s.style.height = size + "px";
+s.style.left = Math.random() * 100 + "%";
+s.style.top = Math.random() * 100 + "%";
+s.style.setProperty("--dur", (2 + Math.random() * 4) + "s");
+space.appendChild(s);
+}
+for (let c = 0; c < 4; c++) {
+let cx = 10 + Math.random() * 80, cy = 5 + Math.random() * 70;
+for (let i = 0; i < 12; i++) {
+let s = document.createElement("div");
+s.className = "star";
+s.style.width = "1.5px";
+s.style.height = "1.5px";
+s.style.left = (cx + (Math.random() - 0.5) * 8) + "%";
+s.style.top = (cy + (Math.random() - 0.5) * 8) + "%";
+s.style.setProperty("--dur", (1.5 + Math.random() * 3) + "s");
+s.style.background = i % 3 === 0 ? "#ffe9a8" : "#fff";
+space.appendChild(s);
+}
+}
+let shoot = document.createElement("div");
+shoot.className = "shooting";
+shoot.style.top = "12%";
+shoot.style.left = "80%";
+space.appendChild(shoot);
+})();
 
-  let score = 0;
-  let clickPower = 1;
-  let autoPower = 0;
-  let critChance = 0;
-  let critDamage = 2;
-  let autoCritChance = 0;
-  let autoCritDamage = 2;
-  let buyAmount = 1;
-  let soundOn = true;
-  let audioCtx = null;
-  let normalChests = 0;
-  let mythicalChests = 0;
-  let nextChestAt = 50000;
-  let nextMythicalAt = 1000000;
-  let isChoosing = false;
-  let pendingBuff = null;
-  let pendingMythBuff = null;
+/* GAME VARIABLES */
+let points = 0;
+let score = 0;
+let clickPower = 1;
+let autoPower = 0;
+let critChance = 0;
+let critDamage = 2;
+let autoCritChance = 0;
+let autoCritDamage = 2;
+let buyAmount = 1;
+let soundOn = true;
+let audioCtx = null;
+let normalChests = 0;
+let mythicalChests = 0;
+let nextChestAt = 50000;
+let nextMythicalAt = 1000000;
+let isChoosing = false;
+let pendingBuff = null;
+let pendingMythBuff = null;
 
-  let prices = { double: 50, triple: 150, mega: 500, auto: 300, critChance: 100, critDmg: 150, autoCritChance: 500000, autoCritDmg: 500000 };
-  let counts = { double: 0, triple: 0, mega: 0, auto: 0, critChance: 0, critDmg: 0, autoCritChance: 0, autoCritDmg: 0 };
-  let powerUps = { double: 1, triple: 4, mega: 10 };
+let prices = {
+double: 50, triple: 150, mega: 500, auto: 300,
+critChance: 100, critDmg: 150,
+autoCritChance: 500000, autoCritDmg: 500000
+};
 
-  function fmt(n) {
-    if (n < 1000) return Math.floor(n).toString();
-    if (n < 10000) return n.toLocaleString("en-US", {maximumFractionDigits: 0});
-    const units = ["", "k", "M", "B", "T", "Qa", "Qi"];
-    let u = 0; let val = n;
-    while (val >= 1000 && u < units.length - 1) { val /= 1000; u++; }
-    return (val >= 100 ? val.toFixed(0) : val >= 10 ? val.toFixed(1) : val.toFixed(2)).replace(/\.0+$/, "").replace(/(\.\d*?)0+$/, "$1") + units[u];
-  }
+let counts = {
+double: 0, triple: 0, mega: 0, auto: 0,
+critChance: 0, critDmg: 0,
+autoCritChance: 0, autoCritDmg: 0
+};
 
-  let buffPool = [
-    { id: "god", emoji: "🍪", name: "Cookie God", desc: "Per Click +50%", color: "gold", debuff: "" },
-    { id: "nuke", emoji: "💥", name: "Nuke", desc: "+3x Crit Damage", color: "red", debuff: "" },
-    { id: "factory", emoji: "🤖", name: "Factory", desc: "+30 Auto / sec", color: "#00ff88", debuff: "" },
-    { id: "greed", emoji: "💰", name: "Greed", desc: "ALL +20% (Click+Auto+Crit)", color: "yellow", debuff: "⚠️ BUT Click ÷5" },
-    { id: "titan", emoji: "🦾", name: "Titan Fist", desc: "+100 Per Click", color: "#ff8800", debuff: "" },
-  ];
-  let mythicalPool = [
-    { id: "godmode", emoji: "👑", name: "GOD MODE", desc: "Per Click x3", color: "gold", debuff: "" },
-    { id: "infinity", emoji: "🌌", name: "INFINITY AUTO", desc: "Auto x2", color: "#00e5ff", debuff: "" },
-    { id: "critgod", emoji: "🔥", name: "CRIT GOD", desc: "+20x Crit Damage", color: "red", debuff: "" },
-    { id: "diamond", emoji: "💎", name: "DIAMOND TOUCH", desc: "+2,000 Per Click", color: "#00ff88", debuff: "" },
-    { id: "overdrive", emoji: "⚡", name: "OVERDRIVE", desc: "ALL +50% (Click+Auto+Crit)", color: "#ff00ff", debuff: "⚠️ BUT Click ÷10" },
-  ];
+let powerUps = { double: 1, triple: 4, mega: 10 };
 
-  function playSound(freq, duration, type = "sine", volume = 0.05) {
-    if (!soundOn) return;
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    let osc = audioCtx.createOscillator();
-    let gain = audioCtx.createGain();
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.type = type; osc.frequency.value = freq;
-    gain.gain.setValueAtTime(volume, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-    osc.start(); osc.stop(audioCtx.currentTime + duration);
-  }
-  function playClick() { playSound(420, 0.06, "sine", 0.04); }
-  function playCrit() { playSound(880, 0.12, "sine", 0.07); setTimeout(()=>playSound(1320, 0.12, "sine", 0.05), 60); }
-  function playAutoCrit() { playSound(1000, 0.12, "sine", 0.07); setTimeout(()=>playSound(1500, 0.12, "sine", 0.05), 60); }
-  function playBuy() { playSound(660, 0.09, "sine", 0.06); setTimeout(()=>playSound(990, 0.12, "sine", 0.05), 70); }
-  function playError() { playSound(180, 0.08, "sine", 0.03); }
-  function playLevelUp() { playSound(523, 0.15, "sine", 0.07); setTimeout(()=>playSound(659, 0.15, "sine", 0.07), 120); setTimeout(()=>playSound(784, 0.25, "sine", 0.07), 240); }
-  function playMythical() { playSound(523, 0.2, "sine", 0.08); setTimeout(()=>playSound(659, 0.2, "sine", 0.08), 150); setTimeout(()=>playSound(784, 0.2, "sine", 0.08), 300); setTimeout(()=>playSound(1046, 0.4, "sine", 0.08), 450); }
-  function playShuffle() { playSound(300, 0.08, "sine", 0.04); setTimeout(()=>playSound(400, 0.08, "sine", 0.04), 150); setTimeout(()=>playSound(500, 0.08, "sine", 0.04), 300); }
+const SAVE_KEY = "cookieVoidSave_v2";
 
-  function toggleSound() { soundOn = !soundOn; document.getElementById("soundToggleBtn").innerText = soundOn ? "ON 🔊" : "OFF 🔇"; }
-  function openSettings() { document.getElementById("settingsModal").style.display = "flex"; playClick(); }
-  function closeSettings() { document.getElementById("settingsModal").style.display = "none"; playClick(); }
+/* SAVE GAME */
+function saveGame() {
+try {
+const gameData = {
+points, score, clickPower, autoPower,
+critChance, critDamage, autoCritChance, autoCritDamage,
+buyAmount, soundOn,
+normalChests, mythicalChests,
+nextChestAt, nextMythicalAt,
+prices, counts, powerUps,
+pendingBuff, pendingMythBuff
+};
+localStorage.setItem(SAVE_KEY, JSON.stringify(gameData));
+} catch (error) {
+console.warn("Could not save game:", error);
+}
+}
 
-  function showChestNotif(isMythical) {
-    let notif = document.getElementById("chestNotif");
-    if (isMythical) { notif.innerText = "✨ MYTHICAL CHEST! TAP TO OPEN!"; notif.classList.add("mythical"); }
-    else { notif.innerText = "🎁 NEW CHEST! TAP TO OPEN!"; notif.classList.remove("mythical"); }
-    notif.style.display = "block";
-    setTimeout(() => { if (normalChests + mythicalChests === 0) notif.style.display = "none"; }, 5000);
-  }
-  function hideChestNotif() { document.getElementById("chestNotif").style.display = "none"; }
-  function hideBottomUI() { document.getElementById("bottomBar").style.display = "none"; document.getElementById("chestNotif").style.display = "none"; }
-  function showBottomUI() { document.getElementById("bottomBar").style.display = "flex"; if (normalChests + mythicalChests > 0) { document.getElementById("chestNotif").style.display = "block"; } }
+/* LOAD GAME */
+function loadGame() {
+try {
+const saved = localStorage.getItem(SAVE_KEY);
+if (!saved) return;
 
-  function openChestMenu() {
-    hideChestNotif();
-    if (normalChests === 0 && mythicalChests === 0) { document.getElementById("message").innerText = "No chests yet! Reach " + fmt(nextChestAt) + " to earn one!"; playError(); return; }
-    document.getElementById("chestMenuText").innerText = "You have " + normalChests + " normal + " + mythicalChests + " mythical";
-    document.getElementById("normalChestCount").innerText = "Owned: " + normalChests;
-    document.getElementById("mythChestCount").innerText = "Owned: " + mythicalChests;
-    document.getElementById("chestModal").style.display = "flex"; playClick();
-  }
-  function closeChestMenu() { document.getElementById("chestModal").style.display = "none"; }
-  function openNormalChest() { if (normalChests <= 0) { playError(); return; } normalChests--; closeChestMenu(); showChoiceCards(); }
-  function openMythicalChest() { if (mythicalChests <= 0) { playError(); return; } mythicalChests--; closeChestMenu(); showMythicalCards(); }
+const data = JSON.parse(saved);
 
-  function setAmount(n) {
-    buyAmount = n;
-    document.getElementById("amt1").className = n==1 ? "active" : "";
-    document.getElementById("amt10").className = n==10 ? "active" : "";
-    document.getElementById("amt100").className = n==100 ? "active" : "";
-    update();
-  }
-  function getTotalCost(basePrice) { let total = 0; let temp = basePrice; for (let i = 0; i < buyAmount; i++) { total += temp; temp = Math.floor(temp * 1.5); } return total; }
+points = Math.max(0, Number(data.points) || 0);
+score = Math.max(0, Number(data.score) || 0);
+clickPower = Number(data.clickPower) || 1;
+autoPower = Number(data.autoPower) || 0;
+critChance = Number(data.critChance) || 0;
+critDamage = Number(data.critDamage) || 2;
+autoCritChance = Number(data.autoCritChance) || 0;
+autoCritDamage = Number(data.autoCritDamage) || 2;
 
-  function update() {
-    document.getElementById("score").innerText = "Score: " + fmt(score);
-    document.getElementById("power").innerText = "Per Click: " + fmt(clickPower) + " | Auto: " + fmt(autoPower) + "/sec";
-    document.getElementById("critInfo").innerText = "CRIT: " + critChance + "% Chance | x" + fmt(critDamage) + " Damage";
-    document.getElementById("autoCritInfo").innerText = "AUTO CRIT: " + autoCritChance + "% Chance | x" + fmt(autoCritDamage) + " Damage";
-    document.getElementById("chestInfo").innerText = "🎁 Chests: " + normalChests + " | ✨ Mythical: " + mythicalChests + " | Next Chest at " + fmt(nextChestAt);
-    document.getElementById("settingsChestCount").innerText = normalChests + " + " + mythicalChests + " mythical";
-    document.getElementById("price1").innerText = fmt(getTotalCost(prices.double));
-    document.getElementById("price2").innerText = fmt(getTotalCost(prices.triple));
-    document.getElementById("price3").innerText = fmt(getTotalCost(prices.mega));
-    document.getElementById("priceAuto").innerText = fmt(getTotalCost(prices.auto));
-    document.getElementById("priceCritChance").innerText = fmt(getTotalCost(prices.critChance));
-    document.getElementById("priceCritDmg").innerText = fmt(getTotalCost(prices.critDmg));
-    document.getElementById("priceAutoCritChance").innerText = fmt(getTotalCost(prices.autoCritChance));
-    document.getElementById("priceAutoCritDmg").innerText = fmt(getTotalCost(prices.autoCritDmg));
-    document.getElementById("desc1").innerText = "Each click = +" + fmt(1 * buyAmount);
-    document.getElementById("desc2").innerText = "Each click = +" + fmt(4 * buyAmount);
-    document.getElementById("desc3").innerText = "Each click = +" + fmt(10 * buyAmount);
-    document.getElementById("descCritChance").innerText = "+" + (2 * buyAmount) + "% Crit Chance";
-    document.getElementById("descCritDmg").innerText = "+" + (2 * buyAmount) + "x Crit Damage";
-    document.getElementById("descAuto").innerText = "+" + fmt(5 * buyAmount) + " per second";
-    document.getElementById("descAutoCritChance").innerText = "+" + (2 * buyAmount) + "% Auto Crit Chance";
-    document.getElementById("descAutoCritDmg").innerText = "+" + (2 * buyAmount) + "x Auto Crit Damage";
-    document.querySelectorAll(".buyLabel").forEach(el => el.innerText = buyAmount);
-    document.getElementById("count1").innerText = counts.double;
-    document.getElementById("count2").innerText = counts.triple;
-    document.getElementById("count3").innerText = counts.mega;
-    document.getElementById("countAuto").innerText = counts.auto;
-    document.getElementById("countCritChance").innerText = counts.critChance;
-    document.getElementById("countCritDmg").innerText = counts.critDmg;
-    document.getElementById("countAutoCritChance").innerText = counts.autoCritChance;
-    document.getElementById("countAutoCritDmg").innerText = counts.autoCritDmg;
+buyAmount = [1, 10, 100].includes(data.buyAmount) ? data.buyAmount : 1;
+soundOn = data.soundOn !== false;
 
-    let gotNewChest = false; let gotMythical = false;
-    while (score >= nextChestAt) { normalChests++; nextChestAt += 50000; gotNewChest = true; }
-    while (score >= nextMythicalAt) { mythicalChests++; nextMythicalAt += 1000000; gotMythical = true; }
-    if (gotMythical) { document.getElementById("message").innerText = "✨ NEW MYTHICAL CHEST!"; playMythical(); showChestNotif(true); }
-    else if (gotNewChest) { document.getElementById("message").innerText = "🎁 NEW CHEST! Open it at bottom!"; playLevelUp(); showChestNotif(false); }
+normalChests = Math.max(0, Number(data.normalChests) || 0);
+mythicalChests = Math.max(0, Number(data.mythicalChests) || 0);
+nextChestAt = Number(data.nextChestAt) || 50000;
+nextMythicalAt = Number(data.nextMythicalAt) || 1000000;
 
-    let totalChests = normalChests + mythicalChests;
-    let chestBtn = document.getElementById("chestBtn");
-    let badge = document.getElementById("chestBadge");
-    if (totalChests > 0) { chestBtn.disabled = false; chestBtn.className = mythicalChests > 0 ? "bottomBtn has-mythical" : "bottomBtn has-chest"; badge.style.display = "flex"; badge.innerText = totalChests; }
-    else { chestBtn.disabled = true; chestBtn.className = "bottomBtn"; badge.style.display = "none"; hideChestNotif(); }
-  }
+if (data.prices) Object.assign(prices, data.prices);
+if (data.counts) Object.assign(counts, data.counts);
+if (data.powerUps) Object.assign(powerUps, data.powerUps);
 
-  function showChoiceCards() {
-    isChoosing = true; playShuffle();
-    document.getElementById("choiceTitle").innerText = "🎲 SHUFFLING...";
-    document.getElementById("choiceText").innerText = "Your card is hidden...";
-    document.getElementById("collectBtn").style.display = "none";
-    let container = document.getElementById("cardsContainer");
-    container.innerHTML = "";
-    for (let i = 0; i < 3; i++) {
-      let div = document.createElement("div");
-      div.className = "card back shuffling";
-      div.innerHTML = "❓";
-      container.appendChild(div);
-    }
-    document.getElementById("choiceModal").style.display = "flex";
-    document.getElementById("shopModal").style.display = "none";
-    pendingBuff = buffPool[Math.floor(Math.random() * buffPool.length)];
-    setTimeout(() => {
-      let cards = container.children;
-      for (let c of cards) c.classList.remove("shuffling");
-      cards[0].style.opacity = "0.3"; cards[2].style.opacity = "0.3";
-      let middle = cards[1];
-      middle.className = "card revealed";
-      middle.style.borderColor = pendingBuff.color;
-      middle.innerHTML = `<div class="emoji">${pendingBuff.emoji}</div><b>${pendingBuff.name}</b><p>${pendingBuff.desc}</p><span class="debuff">${pendingBuff.debuff}</span>`;
-      document.getElementById("choiceTitle").innerText = "🎉 YOU GOT...";
-      document.getElementById("choiceText").innerText = pendingBuff.name + "!";
-      document.getElementById("collectBtn").style.display = "block";
-      playLevelUp();
-    }, 1500);
-  }
-  function collectCard() {
-    if (!pendingBuff) return;
-    let buff = pendingBuff; pendingBuff = null;
-    if (buff.id === "god") clickPower = Math.floor(clickPower * 1.5);
-    if (buff.id === "nuke") critDamage += 3;
-    if (buff.id === "factory") autoPower += 30;
-    if (buff.id === "titan") clickPower += 100;
-    if (buff.id === "greed") {
-      clickPower = Math.floor(clickPower * 1.2);
-      autoPower = Math.floor(autoPower * 1.2) + 5;
-      critDamage = Math.floor(critDamage * 1.2);
-      autoCritDamage = Math.floor(autoCritDamage * 1.2);
-      clickPower = Math.max(1, Math.floor(clickPower / 5));
-    }
-    document.getElementById("message").innerText = "YOU GOT " + buff.name + " - " + buff.desc + (buff.debuff ? " " + buff.debuff : "");
-    playBuy(); isChoosing = false; document.getElementById("choiceModal").style.display = "none"; update();
-  }
+pendingBuff = data.pendingBuff || null;
+pendingMythBuff = data.pendingMythBuff || null;
+isChoosing = !!(pendingBuff || pendingMythBuff);
 
-  function showMythicalCards() {
-    isChoosing = true; playShuffle();
-    document.getElementById("mythicalTitle").innerText = "✨ SHUFFLING...";
-    document.getElementById("mythicalText").innerText = "Legendary card is hidden...";
-    document.getElementById("collectMythBtn").style.display = "none";
-    let container = document.getElementById("mythicalContainer");
-    container.innerHTML = "";
-    for (let i = 0; i < 3; i++) {
-      let div = document.createElement("div");
-      div.className = "myth-card back shuffling";
-      div.innerHTML = "❓";
-      container.appendChild(div);
-    }
-    document.getElementById("mythicalModal").style.display = "flex";
-    document.getElementById("shopModal").style.display = "none";
-    pendingMythBuff = mythicalPool[Math.floor(Math.random() * mythicalPool.length)];
-    setTimeout(() => {
-      let cards = container.children;
-      for (let c of cards) c.classList.remove("shuffling");
-      cards[0].style.opacity = "0.3"; cards[2].style.opacity = "0.3";
-      let middle = cards[1];
-      middle.className = "myth-card revealed";
-      middle.style.borderColor = pendingMythBuff.color;
-      middle.innerHTML = `<div class="emoji">${pendingMythBuff.emoji}</div><b>${pendingMythBuff.name}</b><p>${pendingMythBuff.desc}</p><span class="debuff">${pendingMythBuff.debuff}</span>`;
-      document.getElementById("mythicalTitle").innerText = "✨ YOU GOT...";
-      document.getElementById("mythicalText").innerText = pendingMythBuff.name + "!";
-      document.getElementById("collectMythBtn").style.display = "block";
-      playMythical();
-    }, 1500);
-  }
-  function collectMythCard() {
-    if (!pendingMythBuff) return;
-    let buff = pendingMythBuff; pendingMythBuff = null;
-    if (buff.id === "godmode") clickPower = Math.floor(clickPower * 3);
-    if (buff.id === "infinity") autoPower = Math.floor(autoPower * 2) + 50;
-    if (buff.id === "critgod") critDamage += 20;
-    if (buff.id === "diamond") clickPower += 2000;
-    if (buff.id === "overdrive") {
-      clickPower = Math.floor(clickPower * 1.5);
-      autoPower = Math.floor(autoPower * 1.5);
-      critDamage = Math.floor(critDamage * 1.5);
-      autoCritDamage = Math.floor(autoCritDamage * 1.5);
-      clickPower = Math.max(1, Math.floor(clickPower / 10));
-    }
-    document.getElementById("message").innerText = "MYTHICAL! " + buff.name + " - " + buff.desc + (buff.debuff ? " " + buff.debuff : "");
-    playMythical(); isChoosing = false; document.getElementById("mythicalModal").style.display = "none"; update();
-  }
+} catch (error) {
+console.warn("Could not load saved game:", error);
+}
+}
 
-  function clickMe(event) {
-    if (isChoosing) return;
-    let isCrit = Math.random() * 100 < critChance;
-    let gain = clickPower; if (isCrit) gain = clickPower * critDamage;
-    score += gain; update(); if (isCrit) playCrit(); else playClick();
-    let btn = document.getElementById("clickBtn");
-    btn.classList.remove("cookie-bounce", "crit-hit");
-    void btn.offsetWidth;
-    btn.classList.add(isCrit ? "crit-hit" : "cookie-bounce");
-    let span = document.createElement("div"); span.innerText = isCrit ? "CRIT! +" + fmt(gain) : "+" + fmt(gain); span.className = isCrit ? "float-crit" : "float-text"; span.style.left = (event.clientX - 20) + "px"; span.style.top = (event.clientY - 20) + "px"; document.body.appendChild(span); setTimeout(() => span.remove(), 900);
-  }
-  function showAutoPopup(gain, isCrit) {
-    let btn = document.getElementById("clickBtn"); let rect = btn.getBoundingClientRect();
-    let span = document.createElement("div");
-    span.innerText = isCrit ? "AUTO CRIT! +" + fmt(gain) : "+" + fmt(gain);
-    span.className = isCrit ? "float-auto-crit" : "float-auto";
-    span.style.left = (rect.left + Math.random() * 100 - 20) + "px";
-    span.style.top = (rect.top + Math.random() * 30) + "px";
-    document.body.appendChild(span); setTimeout(() => span.remove(), 900);
-  }
+/* NUMBER FORMAT */
+function fmt(n) {
+if (n < 1000) return Math.floor(n).toString();
+if (n < 10000) return n.toLocaleString("en-US", {maximumFractionDigits: 0});
+const units = ["", "k", "M", "B", "T", "Qa", "Qi"];
+let u = 0;
+let val = n;
+while (val >= 1000 && u < units.length - 1) {
+val /= 1000;
+u++;
+}
+return (val >= 100 ? val.toFixed(0) : val >= 10 ? val.toFixed(1) : val.toFixed(2))
+.replace(/\.0+$/, "").replace(/(\.\d*?)0+$/, "$1") + units[u];
+}
 
-  function openShop() { if(isChoosing) return; document.getElementById("shopModal").style.display = "flex"; hideBottomUI(); playClick(); }
-  function closeShop() { document.getElementById("shopModal").style.display = "none"; showBottomUI(); playClick(); }
+/* REWARD POOLS */
+let buffPool = [
+{id:"god", emoji:"🍪", name:"Cookie God", desc:"Per Click +50%", color:"gold", debuff:""},
+{id:"nuke", emoji:"💥", name:"Nuke", desc:"+3x Crit Damage", color:"red", debuff:""},
+{id:"factory", emoji:"🤖", name:"Factory", desc:"+30 Auto / sec", color:"#00ff88", debuff:""},
+{id:"greed", emoji:"💰", name:"Greed", desc:"ALL +20% (Click+Auto+Crit)", color:"yellow", debuff:"⚠️ BUT Click ÷5"},
+{id:"titan", emoji:"🦾", name:"Titan Fist", desc:"+100 Per Click", color:"#ff8800", debuff:""}
+];
 
-  function buy(type) { let totalCost = getTotalCost(prices[type]); if (score >= totalCost) { score -= totalCost; for (let i = 0; i < buyAmount; i++) { clickPower += powerUps[type]; counts[type]++; prices[type] = Math.floor(prices[type] * 1.5); } playBuy(); document.getElementById("message").innerText = "Bought x" + buyAmount + "! Per click = " + fmt(clickPower); update(); } else { playError(); document.getElementById("message").innerText = "Need " + fmt(totalCost) + " coins for x" + buyAmount + "!"; } }
-  function buyCritChance() { let totalCost = getTotalCost(prices.critChance); if (score >= totalCost) { score -= totalCost; for (let i = 0; i < buyAmount; i++) { critChance += 2; counts.critChance++; prices.critChance = Math.floor(prices.critChance * 1.5); } playBuy(); document.getElementById("message").innerText = "Crit Chance UP! Now " + critChance + "%"; update(); } else { playError(); document.getElementById("message").innerText = "Need " + fmt(totalCost) + " coins!"; } }
-  function buyCritDamage() { let totalCost = getTotalCost(prices.critDmg); if (score >= totalCost) { score -= totalCost; for (let i = 0; i < buyAmount; i++) { critDamage += 2; counts.critDmg++; prices.critDmg = Math.floor(prices.critDmg * 1.5); } playBuy(); document.getElementById("message").innerText = "Crit Damage UP! Now x" + fmt(critDamage); update(); } else { playError(); document.getElementById("message").innerText = "Need " + fmt(totalCost) + " coins!"; } }
-  function buyAuto() { let totalCost = getTotalCost(prices.auto); if (score >= totalCost) { score -= totalCost; for (let i = 0; i < buyAmount; i++) { autoPower += 5; counts.auto++; prices.auto = Math.floor(prices.auto * 1.5); } playBuy(); document.getElementById("message").innerText = "Auto ON! +" + fmt(autoPower) + "/sec"; update(); } else { playError(); document.getElementById("message").innerText = "Need " + fmt(totalCost) + " coins!"; } }
-  function buyAutoCritChance() { let totalCost = getTotalCost(prices.autoCritChance); if (score >= totalCost) { score -= totalCost; for (let i = 0; i < buyAmount; i++) { autoCritChance += 2; counts.autoCritChance++; prices.autoCritChance = Math.floor(prices.autoCritChance * 1.5); } playBuy(); document.getElementById("message").innerText = "Auto Crit Chance UP! Now " + autoCritChance + "%"; update(); } else { playError(); document.getElementById("message").innerText = "Need " + fmt(totalCost) + " coins!"; } }
-  function buyAutoCritDamage() { let totalCost = getTotalCost(prices.autoCritDmg); if (score >= totalCost) { score -= totalCost; for (let i = 0; i < buyAmount; i++) { autoCritDamage += 2; counts.autoCritDmg++; prices.autoCritDmg = Math.floor(prices.autoCritDmg * 1.5); } playBuy(); document.getElementById("message").innerText = "Auto Crit Damage UP! Now x" + fmt(autoCritDamage); update(); } else { playError(); document.getElementById("message").innerText = "Need " + fmt(totalCost) + " coins!"; } }
+let mythicalPool = [
+{id:"godmode", emoji:"👑", name:"GOD MODE", desc:"Per Click x3", color:"gold", debuff:""},
+{id:"infinity", emoji:"🌌", name:"INFINITY AUTO", desc:"Auto x2", color:"#00e5ff", debuff:""},
+{id:"critgod", emoji:"🔥", name:"CRIT GOD", desc:"+20x Crit Damage", color:"red", debuff:""},
+{id:"diamond", emoji:"💎", name:"DIAMOND TOUCH", desc:"+2,000 Per Click", color:"#00ff88", debuff:""},
+{id:"overdrive", emoji:"⚡", name:"OVERDRIVE", desc:"ALL +50% (Click+Auto+Crit)", color:"#ff00ff", debuff:"⚠️ BUT Click ÷10"}
+];
 
-  setInterval(function() {
-    if (isChoosing) return;
-    if (autoPower > 0) {
-      let isAutoCrit = Math.random() * 100 < autoCritChance;
-      let gain = autoPower;
-      if (isAutoCrit) gain = autoPower * autoCritDamage;
-      score += gain;
-      showAutoPopup(gain, isAutoCrit);
-      if (isAutoCrit) playAutoCrit();
-      update();
-    }
-  }, 1000);
-  update();
+/* SOUND */
+function playSound(freq, duration, type = "sine", volume = 0.05) {
+if (!soundOn) return;
+if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+let osc = audioCtx.createOscillator();
+let gain = audioCtx.createGain();
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.type = type;
+osc.frequency.value = freq;
+gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+osc.start();
+osc.stop(audioCtx.currentTime + duration);
+}
+function playClick() { playSound(420, 0.06, "sine", 0.04); }
+function playCrit() { playSound(880, 0.12, "sine", 0.07); setTimeout(()=>playSound(1320, 0.12, "sine", 0.05), 60); }
+function playAutoCrit() { playSound(1000, 0.12, "sine", 0.07); setTimeout(()=>playSound(1500, 0.12, "sine", 0.05), 60); }
+function playBuy() { playSound(660, 0.09, "sine", 0.06); setTimeout(()=>playSound(990, 0.12, "sine", 0.05), 70); }
+function playError() { playSound(180, 0.08, "sine", 0.03); }
+function playLevelUp() { playSound(523, 0.15, "sine", 0.07); setTimeout(()=>playSound(659, 0.15, "sine", 0.07), 120); setTimeout(()=>playSound(784, 0.25, "sine", 0.07), 240); }
+function playMythical() { playSound(523, 0.2, "sine", 0.08); setTimeout(()=>playSound(659, 0.2, "sine", 0.08), 150); setTimeout(()=>playSound(784, 0.2, "sine", 0.08), 300); setTimeout(()=>playSound(1046, 0.4, "sine", 0.08), 450); }
+function playShuffle() { playSound(300, 0.08, "sine", 0.04); setTimeout(()=>playSound(400, 0.08, "sine", 0.04), 150); setTimeout(()=>playSound(500, 0.08, "sine", 0.04), 300); }
+
+/* SETTINGS */
+function toggleSound() {
+soundOn = !soundOn;
+document.getElementById("soundToggleBtn").innerText = soundOn ? "ON 🔊" : "OFF 🔇";
+saveGame();
+}
+function openSettings() {
+document.getElementById("settingsModal").style.display = "flex";
+playClick();
+}
+function closeSettings() {
+document.getElementById("settingsModal").style.display = "none";
+playClick();
+}
+
+/* CHEST NOTIFICATIONS */
+function showChestNotif(isMythical) {
+let notif = document.getElementById("chestNotif");
+if (isMythical) {
+notif.innerText = "✨ MYTHICAL CHEST! TAP TO OPEN!";
+notif.classList.add("mythical");
+} else {
+notif.innerText = "🎁 NEW CHEST! TAP TO OPEN!";
+notif.classList.remove("mythical");
+}
+notif.style.display = "block";
+setTimeout(() => {
+if (normalChests + mythicalChests === 0) notif.style.display = "none";
+}, 5000);
+}
+function hideChestNotif() {
+document.getElementById("chestNotif").style.display = "none";
+}
+function hideBottomUI() {
+document.getElementById("bottomBar").style.display = "none";
+document.getElementById("chestNotif").style.display = "none";
+}
+function showBottomUI() {
+document.getElementById("bottomBar").style.display = "flex";
+if (normalChests + mythicalChests > 0) {
+document.getElementById("chestNotif").style.display = "block";
+}
+}
+
+/* CHEST MENU */
+function openChestMenu() {
+hideChestNotif();
+if (normalChests === 0 && mythicalChests === 0) {
+document.getElementById("message").innerText = "No chests yet! Reach " + fmt(nextChestAt) + " to earn one!";
+playError();
+return;
+}
+document.getElementById("chestMenuText").innerText = "You have " + normalChests + " normal + " + mythicalChests + " mythical";
+document.getElementById("normalChestCount").innerText = "Owned: " + normalChests;
+document.getElementById("mythChestCount").innerText = "Owned: " + mythicalChests;
+document.getElementById("chestModal").style.display = "flex";
+playClick();
+}
+function closeChestMenu() {
+document.getElementById("chestModal").style.display = "none";
+}
+function openNormalChest() {
+if (normalChests <= 0) {
+playError();
+return;
+}
+normalChests--;
+saveGame();
+closeChestMenu();
+showChoiceCards();
+update();
+}
+function openMythicalChest() {
+if (mythicalChests <= 0) {
+playError();
+return;
+}
+mythicalChests--;
+saveGame();
+closeChestMenu();
+showMythicalCards();
+update();
+}
+
+/* BUY AMOUNT */
+function setAmount(n) {
+buyAmount = n;
+document.getElementById("amt1").className = n == 1 ? "active" : "";
+document.getElementById("amt10").className = n == 10 ? "active" : "";
+document.getElementById("amt100").className = n == 100 ? "active" : "";
+update();
+}
+function getTotalCost(basePrice) {
+let total = 0;
+let temp = basePrice;
+for (let i = 0; i < buyAmount; i++) {
+total += temp;
+temp = Math.floor(temp * 1.5);
+}
+return total;
+}
+
+/* UPDATE DISPLAY AND CHESTS */
+function update() {
+document.getElementById("points").innerText = "Points: " + fmt(points);
+document.getElementById("score").innerText = "Coins: " + fmt(score);
+
+document.getElementById("power").innerText = "Per Click: " + fmt(clickPower) + " | Auto: " + fmt(autoPower) + "/sec";
+document.getElementById("critInfo").innerText = "CRIT: " + critChance + "% Chance | x" + fmt(critDamage) + " Damage";
+document.getElementById("autoCritInfo").innerText = "AUTO CRIT: " + autoCritChance + "% Chance | x" + fmt(autoCritDamage) + " Damage";
+document.getElementById("chestInfo").innerText = "🎁 Chests: " + normalChests + " | ✨ Mythical: " + mythicalChests + " | Next Chest at " + fmt(nextChestAt);
+document.getElementById("settingsChestCount").innerText = normalChests + " + " + mythicalChests + " mythical";
+
+document.getElementById("price1").innerText = fmt(getTotalCost(prices.double));
+document.getElementById("price2").innerText = fmt(getTotalCost(prices.triple));
+document.getElementById("price3").innerText = fmt(getTotalCost(prices.mega));
+document.getElementById("priceAuto").innerText = fmt(getTotalCost(prices.auto));
+document.getElementById("priceCritChance").innerText = fmt(getTotalCost(prices.critChance));
+document.getElementById("priceCritDmg").innerText = fmt(getTotalCost(prices.critDmg));
+document.getElementById("priceAutoCritChance").innerText = fmt(getTotalCost(prices.autoCritChance));
+document.getElementById("priceAutoCritDmg").innerText = fmt(getTotalCost(prices.autoCritDmg));
+
+document.getElementById("desc1").innerText = "Each click = +" + fmt(1 * buyAmount);
+document.getElementById("desc2").innerText = "Each click = +" + fmt(4 * buyAmount);
+document.getElementById("desc3").innerText = "Each click = +" + fmt(10 * buyAmount);
+document.getElementById("descCritChance").innerText = "+" + (2 * buyAmount) + "% Crit Chance";
+document.getElementById("descCritDmg").innerText = "+" + (2 * buyAmount) + "x Crit Damage";
+document.getElementById("descAuto").innerText = "+" + fmt(5 * buyAmount) + " per second";
+document.getElementById("descAutoCritChance").innerText = "+" + (2 * buyAmount) + "% Auto Crit Chance";
+document.getElementById("descAutoCritDmg").innerText = "+" + (2 * buyAmount) + "x Auto Crit Damage";
+
+document.querySelectorAll(".buyLabel").forEach(el => el.innerText = buyAmount);
+
+document.getElementById("count1").innerText = counts.double;
+document.getElementById("count2").innerText = counts.triple;
+document.getElementById("count3").innerText = counts.mega;
+document.getElementById("countAuto").innerText = counts.auto;
+document.getElementById("countCritChance").innerText = counts.critChance;
+document.getElementById("countCritDmg").innerText = counts.critDmg;
+document.getElementById("countAutoCritChance").innerText = counts.autoCritChance;
+document.getElementById("countAutoCritDmg").innerText = counts.autoCritDmg;
+
+let gotNewChest = false;
+let gotMythical = false;
+
+/* CHESTS ARE BASED ON LIFETIME POINTS */
+while (points >= nextChestAt) {
+normalChests++;
+nextChestAt += 50000;
+gotNewChest = true;
+}
+while (points >= nextMythicalAt) {
+mythicalChests++;
+nextMythicalAt += 1000000;
+gotMythical = true;
+}
+
+if (gotMythical) {
+document.getElementById("message").innerText = "✨ NEW MYTHICAL CHEST!";
+playMythical();
+showChestNotif(true);
+} else if (gotNewChest) {
+document.getElementById("message").innerText = "🎁 NEW CHEST! Open it at bottom!";
+playLevelUp();
+showChestNotif(false);
+}
+
+let totalChests = normalChests + mythicalChests;
+let chestBtn = document.getElementById("chestBtn");
+let badge = document.getElementById("chestBadge");
+
+if (totalChests > 0) {
+chestBtn.disabled = false;
+chestBtn.className = mythicalChests > 0 ? "bottomBtn has-mythical" : "bottomBtn has-chest";
+badge.style.display = "flex";
+badge.innerText = totalChests;
+} else {
+chestBtn.disabled = true;
+chestBtn.className = "bottomBtn";
+badge.style.display = "none";
+hideChestNotif();
+}
+
+/* KEEP BUY AMOUNT BUTTONS CORRECT */
+document.getElementById("amt1").className = buyAmount == 1 ? "active" : "";
+document.getElementById("amt10").className = buyAmount == 10 ? "active" : "";
+document.getElementById("amt100").className = buyAmount == 100 ? "active" : "";
+
+/* SAVE AFTER EVERY UPDATE */
+saveGame();
+}
+
+/* DISPLAY A NORMAL REWARD */
+function displayNormalReward() {
+if (!pendingBuff) return;
+let container = document.getElementById("cardsContainer");
+container.innerHTML = "";
+
+for (let i = 0; i < 3; i++) {
+let div = document.createElement("div");
+if (i === 1) {
+div.className = "card revealed";
+div.style.borderColor = pendingBuff.color;
+div.innerHTML = `<div class="emoji">${pendingBuff.emoji}</div><b>${pendingBuff.name}</b><p>${pendingBuff.desc}</p><span class="debuff">${pendingBuff.debuff}</span>`;
+} else {
+div.className = "card back";
+div.style.opacity = "0.3";
+div.innerHTML = "❓";
+}
+container.appendChild(div);
+}
+
+document.getElementById("choiceTitle").innerText = "🎉 YOU GOT...";
+document.getElementById("choiceText").innerText = pendingBuff.name + "!";
+document.getElementById("collectBtn").style.display = "block";
+document.getElementById("choiceModal").style.display = "flex";
+}
+
+/* NORMAL CHEST CARDS */
+function showChoiceCards() {
+isChoosing = true;
+playShuffle();
+
+document.getElementById("choiceTitle").innerText = "🎲 SHUFFLING...";
+document.getElementById("choiceText").innerText = "Your card is hidden...";
+document.getElementById("collectBtn").style.display = "none";
+
+let container = document.getElementById("cardsContainer");
+container.innerHTML = "";
+
+for (let i = 0; i < 3; i++) {
+let div = document.createElement("div");
+div.className = "card back shuffling";
+div.innerHTML = "❓";
+container.appendChild(div);
+}
+
+document.getElementById("choiceModal").style.display = "flex";
+document.getElementById("shopModal").style.display = "none";
+
+pendingBuff = buffPool[Math.floor(Math.random() * buffPool.length)];
+saveGame();
+
+setTimeout(() => {
+if (!pendingBuff) return;
+displayNormalReward();
+playLevelUp();
+}, 1500);
+}
+
+function collectCard() {
+if (!pendingBuff) return;
+
+let buff = pendingBuff;
+pendingBuff = null;
+
+if (buff.id === "god") clickPower = Math.floor(clickPower * 1.5);
+if (buff.id === "nuke") critDamage += 3;
+if (buff.id === "factory") autoPower += 30;
+if (buff.id === "titan") clickPower += 100;
+
+if (buff.id === "greed") {
+clickPower = Math.floor(clickPower * 1.2);
+autoPower = Math.floor(autoPower * 1.2) + 5;
+critDamage = Math.floor(critDamage * 1.2);
+autoCritDamage = Math.floor(autoCritDamage * 1.2);
+clickPower = Math.max(1, Math.floor(clickPower / 5));
+}
+
+document.getElementById("message").innerText = "YOU GOT " + buff.name + " - " + buff.desc + (buff.debuff ? " " + buff.debuff : "");
+playBuy();
+isChoosing = false;
+document.getElementById("choiceModal").style.display = "none";
+update();
+}
+
+/* DISPLAY A MYTHICAL REWARD */
+function displayMythicalReward() {
+if (!pendingMythBuff) return;
+
+let container = document.getElementById("mythicalContainer");
+container.innerHTML = "";
+
+for (let i = 0; i < 3; i++) {
+let div = document.createElement("div");
+if (i === 1) {
+div.className = "myth-card revealed";
+div.style.borderColor = pendingMythBuff.color;
+div.innerHTML = `<div class="emoji">${pendingMythBuff.emoji}</div><b>${pendingMythBuff.name}</b><p>${pendingMythBuff.desc}</p><span class="debuff">${pendingMythBuff.debuff}</span>`;
+} else {
+div.className = "myth-card back";
+div.style.opacity = "0.3";
+div.innerHTML = "❓";
+}
+container.appendChild(div);
+}
+
+document.getElementById("mythicalTitle").innerText = "✨ YOU GOT...";
+document.getElementById("mythicalText").innerText = pendingMythBuff.name + "!";
+document.getElementById("collectMythBtn").style.display = "block";
+document.getElementById("mythicalModal").style.display = "flex";
+}
+
+/* MYTHICAL CHEST CARDS */
+function showMythicalCards() {
+isChoosing = true;
+playShuffle();
+
+document.getElementById("mythicalTitle").innerText = "✨ SHUFFLING...";
+document.getElementById("mythicalText").innerText = "Legendary card is hidden...";
+document.getElementById("collectMythBtn").style.display = "none";
+
+let container = document.getElementById("mythicalContainer");
+container.innerHTML = "";
+
+for (let i = 0; i < 3; i++) {
+let div = document.createElement("div");
+div.className = "myth-card back shuffling";
+div.innerHTML = "❓";
+container.appendChild(div);
+}
+
+document.getElementById("mythicalModal").style.display = "flex";
+document.getElementById("shopModal").style.display = "none";
+
+pendingMythBuff = mythicalPool[Math.floor(Math.random() * mythicalPool.length)];
+saveGame();
+
+setTimeout(() => {
+if (!pendingMythBuff) return;
+displayMythicalReward();
+playMythical();
+}, 1500);
+}
+
+function collectMythCard() {
+if (!pendingMythBuff) return;
+
+let buff = pendingMythBuff;
+pendingMythBuff = null;
+
+if (buff.id === "godmode") clickPower = Math.floor(clickPower * 3);
+if (buff.id === "infinity") autoPower = Math.floor(autoPower * 2) + 50;
+if (buff.id === "critgod") critDamage += 20;
+if (buff.id === "diamond") clickPower += 2000;
+
+if (buff.id === "overdrive") {
+clickPower = Math.floor(clickPower * 1.5);
+autoPower = Math.floor(autoPower * 1.5);
+critDamage = Math.floor(critDamage * 1.5);
+autoCritDamage = Math.floor(autoCritDamage * 1.5);
+clickPower = Math.max(1, Math.floor(clickPower / 10));
+}
+
+document.getElementById("message").innerText = "MYTHICAL! " + buff.name + " - " + buff.desc + (buff.debuff ? " " + buff.debuff : "");
+playMythical();
+isChoosing = false;
+document.getElementById("mythicalModal").style.display = "none";
+update();
+}
+
+/* COOKIE CLICKING */
+function clickMe(event) {
+if (isChoosing) return;
+
+let isCrit = Math.random() * 100 < critChance;
+let gain = clickPower;
+
+if (isCrit) gain = clickPower * critDamage;
+
+/* POINTS NEVER DECREASE; COINS CAN BE SPENT */
+points += gain;
+score += gain;
+
+update();
+
+if (isCrit) playCrit();
+else playClick();
+
+let btn = document.getElementById("clickBtn");
+btn.classList.remove("cookie-bounce", "crit-hit");
+void btn.offsetWidth;
+btn.classList.add(isCrit ? "crit-hit" : "cookie-bounce");
+
+let span = document.createElement("div");
+span.innerText = isCrit ? "CRIT! +" + fmt(gain) : "+" + fmt(gain);
+span.className = isCrit ? "float-crit" : "float-text";
+span.style.left = (event.clientX - 20) + "px";
+span.style.top = (event.clientY - 20) + "px";
+document.body.appendChild(span);
+setTimeout(() => span.remove(), 900);
+}
+
+/* AUTO CLICK POPUP */
+function showAutoPopup(gain, isCrit) {
+let btn = document.getElementById("clickBtn");
+let rect = btn.getBoundingClientRect();
+let span = document.createElement("div");
+
+span.innerText = isCrit ? "AUTO CRIT! +" + fmt(gain) : "+" + fmt(gain);
+span.className = isCrit ? "float-auto-crit" : "float-auto";
+span.style.left = (rect.left + Math.random() * 100 - 20) + "px";
+span.style.top = (rect.top + Math.random() * 30) + "px";
+
+document.body.appendChild(span);
+setTimeout(() => span.remove(), 900);
+}
+
+/* SHOP */
+function openShop() {
+if (isChoosing) return;
+document.getElementById("shopModal").style.display = "flex";
+hideBottomUI();
+playClick();
+}
+function closeShop() {
+document.getElementById("shopModal").style.display = "none";
+showBottomUI();
+playClick();
+}
+
+/* PURCHASE FUNCTIONS: ONLY COINS ARE SPENT */
+function buy(type) {
+let totalCost = getTotalCost(prices[type]);
+
+if (score >= totalCost) {
+score -= totalCost;
+
+for (let i = 0; i < buyAmount; i++) {
+clickPower += powerUps[type];
+counts[type]++;
+prices[type] = Math.floor(prices[type] * 1.5);
+}
+
+playBuy();
+document.getElementById("message").innerText = "Bought x" + buyAmount + "! Per click = " + fmt(clickPower);
+update();
+} else {
+playError();
+document.getElementById("message").innerText = "Need " + fmt(totalCost) + " coins for x" + buyAmount + "!";
+}
+}
+
+function buyCritChance() {
+let totalCost = getTotalCost(prices.critChance);
+if (score >= totalCost) {
+score -= totalCost;
+for (let i = 0; i < buyAmount; i++) {
+critChance += 2;
+counts.critChance++;
+prices.critChance = Math.floor(prices.critChance * 1.5);
+}
+playBuy();
+document.getElementById("message").innerText = "Crit Chance UP! Now " + critChance + "%";
+update();
+} else {
+playError();
+document.getElementById("message").innerText = "Need " + fmt(totalCost) + " coins!";
+}
+}
+
+function buyCritDamage() {
+let totalCost = getTotalCost(prices.critDmg);
+if (score >= totalCost) {
+score -= totalCost;
+for (let i = 0; i < buyAmount; i++) {
+critDamage += 2;
+counts.critDmg++;
+prices.critDmg = Math.floor(prices.critDmg * 1.5);
+}
+playBuy();
+document.getElementById("message").innerText = "Crit Damage UP! Now x" + fmt(critDamage);
+update();
+} else {
+playError();
+document.getElementById("message").innerText = "Need " + fmt(totalCost) + " coins!";
+}
+}
+
+function buyAuto() {
+let totalCost = getTotalCost(prices.auto);
+if (score >= totalCost) {
+score -= totalCost;
+for (let i = 0; i < buyAmount; i++) {
+autoPower += 5;
+counts.auto++;
+prices.auto = Math.floor(prices.auto * 1.5);
+}
+playBuy();
+document.getElementById("message").innerText = "Auto ON! +" + fmt(autoPower) + "/sec";
+update();
+} else {
+playError();
+document.getElementById("message").innerText = "Need " + fmt(totalCost) + " coins!";
+}
+}
+
+function buyAutoCritChance() {
+let totalCost = getTotalCost(prices.autoCritChance);
+if (score >= totalCost) {
+score -= totalCost;
+for (let i = 0; i < buyAmount; i++) {
+autoCritChance += 2;
+counts.autoCritChance++;
+prices.autoCritChance = Math.floor(prices.autoCritChance * 1.5);
+}
+playBuy();
+document.getElementById("message").innerText = "Auto Crit Chance UP! Now " + autoCritChance + "%";
+update();
+} else {
+playError();
+document.getElementById("message").innerText = "Need " + fmt(totalCost) + " coins!";
+}
+}
+
+function buyAutoCritDamage() {
+let totalCost = getTotalCost(prices.autoCritDmg);
+if (score >= totalCost) {
+score -= totalCost;
+for (let i = 0; i < buyAmount; i++) {
+autoCritDamage += 2;
+counts.autoCritDmg++;
+prices.autoCritDmg = Math.floor(prices.autoCritDmg * 1.5);
+}
+playBuy();
+document.getElementById("message").innerText = "Auto Crit Damage UP! Now x" + fmt(autoCritDamage);
+update();
+} else {
+playError();
+document.getElementById("message").innerText = "Need " + fmt(totalCost) + " coins!";
+}
+}
+
+/* AUTO INCOME */
+setInterval(function() {
+if (isChoosing) return;
+
+if (autoPower > 0) {
+let isAutoCrit = Math.random() * 100 < autoCritChance;
+let gain = autoPower;
+
+if (isAutoCrit) gain = autoPower * autoCritDamage;
+
+/* AUTO INCOME ALSO ADDS TO BOTH */
+points += gain;
+score += gain;
+
+showAutoPopup(gain, isAutoCrit);
+
+if (isAutoCrit) playAutoCrit();
+
+update();
+}
+}, 1000);
+
+/* RESTORE A REWARD CARD IF THE GAME WAS CLOSED */
+function restorePendingReward() {
+if (pendingMythBuff) {
+isChoosing = true;
+displayMythicalReward();
+} else if (pendingBuff) {
+isChoosing = true;
+displayNormalReward();
+}
+}
+
+/* AUTOMATIC SAVING WHEN THE PAGE CLOSES OR GOES INTO THE BACKGROUND */
+document.addEventListener("visibilitychange", function() {
+if (document.visibilityState === "hidden") saveGame();
+});
+
+window.addEventListener("beforeunload", saveGame);
+
+/* START GAME */
+loadGame();
+
+document.getElementById("soundToggleBtn").innerText = soundOn ? "ON 🔊" : "OFF 🔇";
+
+update();
+restorePendingReward();
+
 </script>
-
 </body>
-</html>
+   </html>
