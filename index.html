@@ -1,18 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>COOKIE VOID 2.1</title>
+<title>COOKIE VOID 2.0</title>
 
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;scroll-behavior:smooth}
 body{
-font-family:'Courier New',monospace;
-background:#000;color:white;min-height:100vh;
-display:flex;flex-direction:column;align-items:center;
+font-family:'Courier New',monospace;background:#000;color:white;
+min-height:100vh;display:flex;flex-direction:column;align-items:center;
 overflow-x:hidden
 }
 button{font-family:inherit;cursor:pointer}
@@ -23,18 +21,13 @@ overflow:hidden
 }
 .star{
 position:absolute;background:white;border-radius:50%;
-animation:twinkle var(--dur) ease-in-out infinite alternate;
-opacity:.3
+animation:twinkle var(--dur) ease-in-out infinite alternate;opacity:.3
 }
-@keyframes twinkle{
-from{opacity:.2;transform:scale(.8)}
-to{opacity:1;transform:scale(1.2)}
-}
+@keyframes twinkle{from{opacity:.2;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}
 .shooting{
 position:absolute;width:60px;height:2px;
 background:linear-gradient(90deg,white,transparent);
-transform:rotate(-30deg);animation:shoot 6s linear infinite;
-opacity:0
+transform:rotate(-30deg);animation:shoot 6s linear infinite;opacity:0
 }
 @keyframes shoot{
 0%{opacity:0;transform:translateX(0) translateY(0) rotate(-30deg)}
@@ -45,20 +38,17 @@ opacity:0
 #mainMenu{
 position:fixed;inset:0;z-index:50;
 background:radial-gradient(ellipse at 50% 30%,#10102c,#000 75%);
-display:flex;flex-direction:column;
-justify-content:center;align-items:center;
+display:flex;flex-direction:column;justify-content:center;align-items:center;
 gap:16px;padding:20px
 }
 #mainMenu h1{
-font-size:clamp(35px,10vw,52px);
-letter-spacing:4px;margin:0 0 8px;
-text-align:center;text-shadow:0 0 25px white
+font-size:clamp(35px,10vw,52px);letter-spacing:4px;
+margin:0 0 8px;text-align:center;text-shadow:0 0 25px white
 }
 .menu-version{color:#ff00ff;font-size:20px;letter-spacing:4px;margin-bottom:22px}
 .menu-btn{
-width:100%;max-width:290px;padding:17px;
-border-radius:13px;font-size:24px;
-font-weight:bold;border:1px solid #555;
+width:100%;max-width:290px;padding:17px;border-radius:13px;
+font-size:24px;font-weight:bold;border:1px solid #555;
 background:#191929;color:white
 }
 #playMenuBtn{
@@ -70,8 +60,7 @@ box-shadow:0 5px 0 #a68b00
 #menuBottomButtons .menu-btn{flex:1;padding:15px 5px;font-size:19px;background:#17172a}
 #main{
 position:relative;z-index:1;width:100%;max-width:420px;display:none;
-flex-direction:column;align-items:center;gap:12px;
-padding:14px 14px 90px;flex:1
+flex-direction:column;align-items:center;gap:12px;padding:14px 14px 110px;flex:1
 }
 h1{
 font-size:clamp(26px,7vw,34px);letter-spacing:4px;
@@ -79,8 +68,8 @@ margin:6px 0 0;text-align:center;text-shadow:0 0 20px #fff
 }
 .glass{
 width:100%;background:rgba(255,255,255,.06);
-border:1px solid rgba(255,255,255,.12);
-border-radius:18px;padding:14px;backdrop-filter:blur(8px);
+border:1px solid rgba(255,255,255,.12);border-radius:18px;
+padding:14px;backdrop-filter:blur(8px);
 display:flex;flex-direction:column;gap:2px
 }
 #score{font-size:clamp(28px,8vw,38px);font-weight:bold;margin:0}
@@ -114,19 +103,27 @@ touch-action:manipulation
 75%{transform:scale(.95,1.1)}
 100%{transform:scale(1)}
 }
-#openShopBtn{
-width:100%;max-width:300px;padding:12px;font-size:22px;
-cursor:pointer;background:#ffd700;color:black;font-weight:bold;
-border:none;border-radius:12px;box-shadow:0 4px 0 #a68b00
+#openShopBtn,#achievementButton{
+width:100%;max-width:300px;padding:12px;font-size:21px;
+cursor:pointer;font-weight:bold;border:none;border-radius:12px
+}
+#openShopBtn{background:#ffd700;color:black;box-shadow:0 4px 0 #a68b00}
+#achievementButton{
+display:none;
+background:#211b38;color:#ffe16b;border:1px solid #a78bff;
+box-shadow:0 4px 0 #49366d
 }
 #message{min-height:22px;color:#ccc;font-size:18px;text-align:center}
-#shopModal,#settingsModal,#chestModal,#leaderboardModal{
+
+#shopModal,#settingsModal,#chestModal,#leaderboardModal,#achievementModal{
 display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);
 backdrop-filter:blur(4px);z-index:10;justify-content:center;
 align-items:center;padding:12px
 }
 #settingsModal,#chestModal{z-index:25}
+#achievementModal{z-index:24}
 #leaderboardModal{z-index:60}
+
 .shop-box,.modal-box,.leaderboard-box{
 background:#0e0e1a;border:1px solid rgba(255,255,255,.18);
 width:100%;max-width:380px;max-height:92vh;overflow-y:auto;
@@ -271,8 +268,84 @@ padding:12px;background:gold;color:black;border:0;border-radius:8px;
 font-size:19px;font-weight:bold
 }
 .leader-reset-info{font-size:13px;color:#aaa;text-align:center}
+
+/* BACKGROUND MUSIC */
+.music-box{
+display:flex;flex-direction:column;gap:10px;
+background:rgba(255,255,255,.06);
+border:1px solid #8b5cff;border-radius:12px;padding:12px
+}
+.music-title{
+display:flex;justify-content:space-between;align-items:center;
+gap:8px;font-weight:bold;font-size:17px
+}
+.music-track{color:#c9aaff;font-size:15px}
+.music-controls{display:flex;gap:8px}
+.music-controls button{
+flex:1;padding:11px;border:0;border-radius:8px;
+font-size:17px;font-weight:bold
+}
+#musicPlayBtn{background:#00c853;color:black}
+#musicStopBtn{background:#c62828;color:white}
+#musicStatus{font-size:13px;color:#aaa;text-align:center;min-height:16px}
+
+/* ACHIEVEMENTS */
+.achievement-heading{text-align:center}
+.achievement-heading h2{margin:4px 0;color:#ffe16b;font-size:25px}
+.achievement-heading p{margin:5px 0;color:#aaa;font-size:14px}
+#achievementList{display:flex;flex-direction:column;gap:12px}
+.achievement-category{
+background:rgba(255,255,255,.045);border:1px solid #38304d;
+border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:9px
+}
+.category-title{
+display:flex;justify-content:space-between;align-items:center;
+font-size:19px;font-weight:bold
+}
+.category-title small{font-size:12px;color:#aaa;font-weight:normal}
+.achievement-level{
+border:1px solid #444;background:#10101c;border-radius:10px;
+padding:12px;display:flex;flex-direction:column;gap:8px
+}
+.achievement-level.available{border-color:#ffe16b;box-shadow:0 0 10px #ffd70022}
+.achievement-level.completed{border-color:#00c853}
+.level-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.level-name{font-weight:bold;font-size:18px}
+.level-status{font-size:12px;color:#aaa;text-align:right}
+.level-description{font-size:13px;color:#bbb}
+.level-progress{
+height:9px;background:#29293a;border-radius:20px;overflow:hidden
+}
+.level-progress-fill{
+height:100%;width:0;background:linear-gradient(90deg,#9b6cff,#ffe16b);
+border-radius:20px;transition:width .2s
+}
+.level-reward{font-size:14px;color:#ffe16b}
+.claim-achievement{
+width:100%;padding:11px;border:0;border-radius:8px;
+background:#ffd700;color:#111;font-weight:bold;font-size:17px
+}
+.claim-achievement.continue{background:#9b6cff;color:white}
+.claim-achievement:disabled{background:#444;color:#999;cursor:not-allowed}
+.achievement-finished{
+padding:15px;text-align:center;border:1px solid gold;
+border-radius:10px;background:#211b38;color:#ffe16b;font-weight:bold
+}
+#promotionToast{
+display:none;position:fixed;top:12%;left:50%;transform:translateX(-50%);
+width:calc(100% - 30px);max-width:360px;z-index:80;
+padding:18px;background:linear-gradient(145deg,#24183e,#111);
+border:2px solid gold;border-radius:16px;text-align:center;
+box-shadow:0 0 35px #ffd70055
+}
+#promotionToast h2{color:#ffe16b;margin:0 0 8px;font-size:26px}
+#promotionToast p{margin:5px 0;color:white;font-size:17px}
+#promotionToast button{
+margin-top:10px;width:100%;padding:10px;background:gold;
+color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
+}
 @media(max-width:360px){
-#main{padding:10px 10px 90px;gap:8px}
+#main{padding:10px 10px 100px;gap:8px}
 .glass{padding:10px}
 .cards{gap:6px}
 .card,.myth-card{flex:1 1 80px;min-height:130px;padding:8px 4px}
@@ -281,12 +354,12 @@ font-size:19px;font-weight:bold
 .bottomBtn{font-size:16px;padding:10px 8px}
 }
 @media(min-width:481px){
-#main{max-width:520px;padding:20px 20px 100px}
+#main{max-width:520px;padding:20px 20px 110px}
 .glass{padding:18px}
 .shop-box{max-width:460px}
 }
 @media(min-width:769px){
-#main{max-width:560px;padding:24px 20px 100px}
+#main{max-width:560px;padding:24px 20px 110px}
 #clickBtn{font-size:110px}
 .shop-box{max-width:420px}
 }
@@ -295,6 +368,9 @@ font-size:19px;font-weight:bold
 
 <body>
 <div id="space"></div>
+
+<!-- BACKGROUND MUSIC FILE -->
+<audio id="backgroundMusic" src="brainRot.mp3" loop preload="auto"></audio>
 
 <div id="mainMenu">
 <h1>✦ COOKIE VOID ✦</h1>
@@ -308,17 +384,40 @@ font-size:19px;font-weight:bold
 
 <div id="main">
 <h1>✦ COOKIE VOID ✦</h1>
+
 <div class="glass">
 <p id="score">Score: 0</p>
 <p id="coins">Coins: 0</p>
 <p id="power">Per Click: 1</p>
 <p id="critInfo">CRIT: 0.0% Chance | x2 Damage</p>
 <p id="autoCritInfo">AUTO CRIT: 0.0% Chance | x2 Damage</p>
-<p id="chestInfo">🎁 Chests: 0 | Next Chest at 50k</p>
+<p id="chestInfo">🎁 Chests: 0 | ✨ Mythical: 0</p>
 </div>
+
 <div id="gameArea"><button id="clickBtn" onclick="clickMe(event)">🍪</button></div>
+
 <button id="openShopBtn" onclick="openShop()">🛒 OPEN SHOP</button>
+<button id="achievementButton" onclick="openAchievements()">🏆 ACHIEVEMENTS</button>
 <p id="message"></p>
+</div>
+
+<div id="achievementModal">
+<div class="shop-box">
+<button class="closeBtn" onclick="closeAchievements()">X</button>
+<div class="achievement-heading">
+<h2>🏆 ACHIEVEMENTS</h2>
+<p>Complete challenges, claim your rewards, and rise through the ranks!</p>
+<p>Bronze I–V → Silver I–V → Gold I–V</p>
+</div>
+<div id="achievementList"></div>
+</div>
+</div>
+
+<div id="promotionToast">
+<h2>🏆 PROMOTION!</h2>
+<p id="promotionText">Wow! You reached Silver I!</p>
+<p>Thank you for playing COOKIE VOID!</p>
+<button onclick="closePromotion()">CONTINUE</button>
 </div>
 
 <div id="chestNotif" onclick="openChestMenu()">🎁 NEW CHEST! TAP TO OPEN!</div>
@@ -347,6 +446,20 @@ font-size:19px;font-weight:bold
 <b id="soundVolumeText">70%</b>
 </div>
 <input class="sound-volume" id="soundVolumeSlider" type="range" min="0" max="100" value="70" oninput="setSoundVolume(this.value)">
+</div>
+
+<!-- BACKGROUND MUSIC PLAYLIST -->
+<div class="music-box">
+<div class="music-title">
+<span>🎵 BACKGROUND MUSIC</span>
+<span>🔁 LOOP</span>
+</div>
+<div class="music-track">Now available: brainRot.mp3</div>
+<div class="music-controls">
+<button id="musicPlayBtn" onclick="playBackgroundMusic()">▶ PLAY</button>
+<button id="musicStopBtn" onclick="stopBackgroundMusic()">■ STOP</button>
+</div>
+<div id="musicStatus">Music stopped</div>
 </div>
 
 <div class="setting-row" style="display:block">
@@ -465,22 +578,13 @@ return BigInt(Math.floor(value));
 }
 try{return BigInt(value||0)}catch(e){return 0n}
 }
-
 function fmt(value){
-let n=big(value);
-let negative=n<0n;
+let n=big(value),negative=n<0n;
 if(negative)n=-n;
 if(n<1000n)return (negative?"-":"")+n.toString();
-
-let group=0;
-let divisor=1n;
-while(n>=divisor*1000n&&group<BIG_UNITS.length-1){
-divisor*=1000n;
-group++;
-}
-let whole=n/divisor;
-let remainder=n%divisor;
-let decimal="";
+let group=0,divisor=1n;
+while(n>=divisor*1000n&&group<BIG_UNITS.length-1){divisor*=1000n;group++}
+let whole=n/divisor,remainder=n%divisor,decimal="";
 if(whole<100n){
 let tenth=(remainder*10n)/divisor;
 if(whole<10n){
@@ -490,41 +594,33 @@ decimal="."+(hundredth<10n?"0":"")+hundredth.toString();
 }
 return (negative?"-":"")+whole.toString()+decimal+BIG_UNITS[group];
 }
-
 function multiplyBig(value,numerator,denominator=1n){
 return (big(value)*BigInt(numerator))/BigInt(denominator);
 }
-
-function capCritChance(value){
-return Math.max(0,Math.min(100,Number(value)||0));
-}
+function capCritChance(value){return Math.max(0,Math.min(100,Number(value)||0))}
 
 /* SPACE */
 (function buildSpace(){
 const space=document.getElementById("space");
 for(let i=0;i<90;i++){
-let s=document.createElement("div");
-s.className="star";
+let s=document.createElement("div");s.className="star";
 let size=Math.random()<.1?3:Math.random()<.3?2:1;
 s.style.width=size+"px";s.style.height=size+"px";
 s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";
-s.style.setProperty("--dur",(2+Math.random()*4)+"s");
-space.appendChild(s);
+s.style.setProperty("--dur",(2+Math.random()*4)+"s");space.appendChild(s);
 }
 for(let c=0;c<4;c++){
 let cx=10+Math.random()*80,cy=5+Math.random()*70;
 for(let i=0;i<12;i++){
-let s=document.createElement("div");
-s.className="star";s.style.width="1.5px";s.style.height="1.5px";
+let s=document.createElement("div");s.className="star";
+s.style.width="1.5px";s.style.height="1.5px";
 s.style.left=(cx+(Math.random()-.5)*8)+"%";
 s.style.top=(cy+(Math.random()-.5)*8)+"%";
 s.style.setProperty("--dur",(1.5+Math.random()*3)+"s");
-s.style.background=i%3===0?"#ffe9a8":"#fff";
-space.appendChild(s);
+s.style.background=i%3===0?"#ffe9a8":"#fff";space.appendChild(s);
 }}
-let shoot=document.createElement("div");
-shoot.className="shooting";shoot.style.top="12%";shoot.style.left="80%";
-space.appendChild(shoot);
+let shoot=document.createElement("div");shoot.className="shooting";
+shoot.style.top="12%";shoot.style.left="80%";space.appendChild(shoot);
 })();
 
 /* GAME VARIABLES */
@@ -532,10 +628,81 @@ let score=0n,coins=0n,clickPower=1n,autoPower=0n;
 let critChance=0,critDamage=2n,autoCritChance=0,autoCritDamage=2n;
 let buyAmount=1,soundOn=true,soundVolume=70,audioCtx=null;
 let normalChests=0,mythicalChests=0;
-let nextChestAt=50000n,nextMythicalAt=1000000n;
 let isChoosing=false,pendingBuff=null,pendingMythBuff=null;
 let cardClaimMode="manual",chestQueue=[],currentChestType=null;
 let settingsFromMenu=false;
+
+/* BACKGROUND MUSIC */
+const backgroundMusic=document.getElementById("backgroundMusic");
+
+function playBackgroundMusic(){
+backgroundMusic.volume=1;
+
+let playPromise=backgroundMusic.play();
+
+if(playPromise!==undefined){
+playPromise.then(()=>{
+document.getElementById("musicStatus").innerText="▶ Playing: brainRot.mp3";
+document.getElementById("musicPlayBtn").innerText="▶ PLAYING";
+}).catch(()=>{
+document.getElementById("musicStatus").innerText="Unable to play. Check that brainRot.mp3 is in the same folder as this HTML file.";
+document.getElementById("musicPlayBtn").innerText="▶ PLAY";
+});
+}else{
+document.getElementById("musicStatus").innerText="▶ Playing: brainRot.mp3";
+}
+}
+
+function stopBackgroundMusic(){
+backgroundMusic.pause();
+backgroundMusic.currentTime=0;
+document.getElementById("musicStatus").innerText="Music stopped";
+document.getElementById("musicPlayBtn").innerText="▶ PLAY";
+}
+
+backgroundMusic.addEventListener("play",()=>{
+document.getElementById("musicStatus").innerText="▶ Playing: brainRot.mp3";
+document.getElementById("musicPlayBtn").innerText="▶ PLAYING";
+});
+
+backgroundMusic.addEventListener("pause",()=>{
+if(backgroundMusic.currentTime===0){
+document.getElementById("musicStatus").innerText="Music stopped";
+document.getElementById("musicPlayBtn").innerText="▶ PLAY";
+}
+});
+
+backgroundMusic.addEventListener("error",()=>{
+document.getElementById("musicStatus").innerText="Music file not found. Check brainRot.mp3.";
+document.getElementById("musicPlayBtn").innerText="▶ PLAY";
+});
+
+/* LIFETIME STATISTICS FOR ACHIEVEMENTS */
+let lifetimePoints=0n;
+let totalCookieTaps=0;
+let totalCriticalHits=0;
+let totalUpgradeLevels=0;
+let totalShopPurchases=0;
+
+/* ACHIEVEMENT PROGRESSION */
+const achievementClaimed={
+upgrader:[],shopper:[],points:[],tapper:[],critical:[]
+};
+
+const achievementAwaitingContinue={
+upgrader:false,
+shopper:false,
+points:false,
+tapper:false,
+critical:false
+};
+
+/* COOKIE TAPPER ENDLESS PROGRESSION */
+let tapperEndlessClaims=0;
+let tapperEndlessBase=0;
+let tapperCloverGuaranteePending=false;
+
+let achievementPanelOpen=false;
 
 const SAVE_KEY="cookieVoidSave_v1";
 const LEADER_KEY="cookieVoidLeaderboard_v2";
@@ -572,6 +739,406 @@ const cloverCard={
 id:"clover",emoji:"🍀",name:"CLOVER",desc:"100% Crit Chance",
 debuff:"⚠️ BUT -20x Crit Damage (minimum x1)"
 };
+
+/* ACHIEVEMENT DEFINITIONS */
+const achievementCategories=[
+{
+id:"upgrader",name:"🔧 UPGRADER",description:"Purchase upgrade levels.",
+base:1,growth:2.2,metric:()=>BigInt(totalUpgradeLevels),
+unit:"upgrade levels"
+},
+{
+id:"shopper",name:"🛒 BUYER",description:"Make purchases in the shop.",
+base:1,growth:2,metric:()=>BigInt(totalShopPurchases),
+unit:"shop purchases"
+},
+{
+id:"points",name:"💰 POINT HUNTER",description:"Earn points throughout your playtime.",
+base:1000,growth:2.5,metric:()=>lifetimePoints,
+unit:"lifetime points"
+},
+{
+id:"tapper",name:"👆 COOKIE TAPPER",description:"Tap the cookie yourself.",
+base:100,growth:2.5,metric:()=>BigInt(totalCookieTaps),
+unit:"cookie taps"
+},
+{
+id:"critical",name:"💥 CRITICAL MASTER",description:"Land critical hits with your cookie.",
+base:5,growth:2.5,metric:()=>BigInt(totalCriticalHits),
+unit:"critical hits"
+}
+];
+
+const tierNames=["Bronze","Silver","Gold"];
+const tierColors=["#cd8b52","#c0c0c0","#ffd700"];
+
+function getAchievementLevelName(index){
+let tier=Math.floor(index/5);
+let level=(index%5)+1;
+return tierNames[tier]+" "+["I","II","III","IV","V"][level-1];
+}
+function getAchievementTier(index){return Math.floor(index/5)}
+function getAchievementRequirement(category,index){
+let value=category.base;
+for(let i=0;i<index;i++)value=Math.ceil(value*category.growth);
+return BigInt(value);
+}
+function getAchievementReward(index){
+let tier=Math.floor(index/5),level=(index%5)+1;
+if(tier===0)return {type:"normal",amount:level};
+if(tier===1)return {type:"normal",amount:level*2};
+return {type:"mythical",amount:level};
+}
+function isAchievementClaimed(categoryId,index){
+return achievementClaimed[categoryId].includes(index);
+}
+function getCurrentAchievementIndex(categoryId){
+let index=0;
+while(index<15&&isAchievementClaimed(categoryId,index))index++;
+if(categoryId==="tapper"&&index>=15){
+return 15+tapperEndlessClaims;
+}
+return index;
+}
+function getAchievementProgress(category,index){
+let current=big(category.metric());
+let requirement=getAchievementRequirement(category,index);
+return current>=requirement?100:Number(current*100n/requirement);
+}
+function hasUnlockedAchievement(){
+return achievementCategories.some(category=>{
+let index=getCurrentAchievementIndex(category.id);
+if(category.id==="tapper"&&index>=15){
+let required=BigInt(tapperEndlessBase)+BigInt((tapperEndlessClaims+1)*500);
+return BigInt(totalCookieTaps)>=required;
+}
+if(index>=15)return false;
+return big(category.metric())>=getAchievementRequirement(category,index);
+});
+}
+function hasAnyAchievementClaimed(){
+return achievementCategories.some(category=>achievementClaimed[category.id].length>0)||
+tapperEndlessClaims>0;
+}
+
+/* ACHIEVEMENT PANEL */
+function openAchievements(){
+if(isChoosing)return;
+achievementPanelOpen=true;
+document.getElementById("achievementModal").style.display="flex";
+renderAchievements();
+playClick();
+}
+function closeAchievements(){
+achievementPanelOpen=false;
+document.getElementById("achievementModal").style.display="none";
+playClick();
+}
+
+function renderAchievements(){
+if(!achievementPanelOpen)return;
+
+let list=document.getElementById("achievementList");
+list.innerHTML="";
+
+achievementCategories.forEach(category=>{
+let currentIndex=getCurrentAchievementIndex(category.id);
+let completed=achievementClaimed[category.id].length;
+
+let wrapper=document.createElement("div");
+wrapper.className="achievement-category";
+
+let title=document.createElement("div");
+title.className="category-title";
+
+let name=document.createElement("span");
+name.textContent=category.name;
+
+let count=document.createElement("small");
+count.textContent=category.id==="tapper"?
+(completed+tapperEndlessClaims)+" CLAIMED":
+completed+"/15 CLAIMED";
+
+title.append(name,count);
+wrapper.appendChild(title);
+
+let description=document.createElement("div");
+description.style.cssText="font-size:13px;color:#aaa";
+description.textContent=category.description;
+wrapper.appendChild(description);
+
+/* COOKIE TAPPER ENDLESS QUESTS */
+if(category.id==="tapper"&&currentIndex>=15){
+let waiting=achievementAwaitingContinue.tapper;
+let questNumber=waiting?tapperEndlessClaims:tapperEndlessClaims+1;
+let required=BigInt(tapperEndlessBase)+BigInt(questNumber*500);
+let previous=BigInt(tapperEndlessBase)+BigInt((questNumber-1)*500);
+let current=BigInt(totalCookieTaps);
+let progress=waiting?500n:(current>previous?current-previous:0n);
+if(progress>500n)progress=500n;
+let percent=Number(progress*100n/500n);
+
+let card=document.createElement("div");
+card.className="achievement-level "+(waiting?"completed":"available");
+
+let top=document.createElement("div");
+top.className="level-top";
+
+let levelName=document.createElement("span");
+levelName.className="level-name";
+levelName.style.color="#ff00ff";
+levelName.textContent="ENDLESS #"+questNumber;
+
+let status=document.createElement("span");
+status.className="level-status";
+status.textContent=waiting?"✓ REWARD CLAIMED":
+(progress>=500n?"READY TO CLAIM":"IN PROGRESS");
+
+top.append(levelName,status);
+card.appendChild(top);
+
+let descriptionLine=document.createElement("div");
+descriptionLine.className="level-description";
+descriptionLine.textContent="Goal: 500 additional manual cookie taps";
+card.appendChild(descriptionLine);
+
+let progressBar=document.createElement("div");
+progressBar.className="level-progress";
+
+let fill=document.createElement("div");
+fill.className="level-progress-fill";
+fill.style.width=(waiting?100:percent)+"%";
+progressBar.appendChild(fill);
+card.appendChild(progressBar);
+
+let progressText=document.createElement("div");
+progressText.className="level-description";
+progressText.textContent=progress+" / 500 taps";
+card.appendChild(progressText);
+
+let rewardText=document.createElement("div");
+rewardText.className="level-reward";
+rewardText.textContent="Reward: 1 ✨ Mythical Chest";
+card.appendChild(rewardText);
+
+let action=document.createElement("button");
+action.className="claim-achievement";
+
+if(waiting){
+action.textContent="CONTINUE?";
+action.classList.add("continue");
+action.onclick=()=>continueAchievement("tapper");
+}else{
+action.textContent=progress>=500n?"CLAIM":"NOT COMPLETED";
+action.disabled=progress<500n;
+action.onclick=()=>claimAchievement("tapper",currentIndex);
+}
+
+card.appendChild(action);
+wrapper.appendChild(card);
+list.appendChild(wrapper);
+return;
+}
+
+if(currentIndex>=15){
+let finished=document.createElement("div");
+finished.className="achievement-finished";
+finished.innerHTML="🏆 ALL 15 QUESTS COMPLETED!<br><small style='color:#bbb'>GOLD V MASTER</small>";
+wrapper.appendChild(finished);
+list.appendChild(wrapper);
+return;
+}
+
+let waiting=achievementAwaitingContinue[category.id];
+let displayIndex=waiting?currentIndex-1:currentIndex;
+
+let requirement=getAchievementRequirement(category,displayIndex);
+let reward=getAchievementReward(displayIndex);
+let progress=big(category.metric());
+let percent=Math.min(100,Number(progress*100n/requirement));
+let tier=getAchievementTier(displayIndex);
+
+let card=document.createElement("div");
+card.className="achievement-level";
+
+if(waiting)card.classList.add("completed");
+else card.classList.add("available");
+
+let top=document.createElement("div");
+top.className="level-top";
+
+let levelName=document.createElement("span");
+levelName.className="level-name";
+levelName.style.color=tierColors[tier];
+levelName.textContent=getAchievementLevelName(displayIndex);
+
+let status=document.createElement("span");
+status.className="level-status";
+
+if(waiting)status.textContent="✓ REWARD CLAIMED";
+else if(progress>=requirement)status.textContent="READY TO CLAIM";
+else status.textContent="IN PROGRESS";
+
+top.append(levelName,status);
+card.appendChild(top);
+
+let descriptionLine=document.createElement("div");
+descriptionLine.className="level-description";
+descriptionLine.textContent="Goal: "+fmt(requirement)+" "+category.unit;
+card.appendChild(descriptionLine);
+
+let progressBar=document.createElement("div");
+progressBar.className="level-progress";
+
+let fill=document.createElement("div");
+fill.className="level-progress-fill";
+fill.style.width=(waiting?100:percent)+"%";
+
+progressBar.appendChild(fill);
+card.appendChild(progressBar);
+
+let progressText=document.createElement("div");
+progressText.className="level-description";
+let shownProgress=progress>requirement?requirement:progress;
+progressText.textContent=fmt(waiting?requirement:shownProgress)+" / "+fmt(requirement);
+card.appendChild(progressText);
+
+let rewardText=document.createElement("div");
+rewardText.className="level-reward";
+rewardText.textContent="Reward: "+reward.amount+" "+
+(reward.type==="normal"?"📦 Normal Chest":"✨ Mythical Chest")+
+(reward.amount>1?"s":"");
+card.appendChild(rewardText);
+
+let action=document.createElement("button");
+action.className="claim-achievement";
+
+if(waiting){
+action.textContent="CONTINUE?";
+action.classList.add("continue");
+action.onclick=()=>continueAchievement(category.id);
+}else{
+action.textContent=progress>=requirement?"CLAIM":"NOT COMPLETED";
+action.disabled=progress<requirement;
+action.onclick=()=>claimAchievement(category.id,displayIndex);
+}
+
+card.appendChild(action);
+wrapper.appendChild(card);
+list.appendChild(wrapper);
+});
+}
+
+/* CLAIM ACHIEVEMENT REWARD */
+function claimAchievement(categoryId,index){
+let category=achievementCategories.find(c=>c.id===categoryId);
+if(!category)return;
+if(achievementAwaitingContinue[categoryId])return;
+
+/* ENDLESS COOKIE TAPPER CLAIM */
+if(categoryId==="tapper"&&index>=15){
+if(index!==15+tapperEndlessClaims)return;
+
+let required=BigInt(tapperEndlessBase)+BigInt((tapperEndlessClaims+1)*500);
+if(BigInt(totalCookieTaps)<required){
+playError();
+return;
+}
+
+mythicalChests++;
+tapperEndlessClaims++;
+
+if(tapperEndlessClaims===1){
+tapperCloverGuaranteePending=true;
+}
+
+achievementAwaitingContinue.tapper=true;
+
+document.getElementById("message").innerText=
+"🍀 COOKIE TAPPER ENDLESS #"+tapperEndlessClaims+" claimed! +1 Mythical Chest!";
+
+playMythical();
+update();
+renderAchievements();
+return;
+}
+
+if(getCurrentAchievementIndex(categoryId)!==index)return;
+
+let requirement=getAchievementRequirement(category,index);
+if(big(category.metric())<requirement){
+playError();
+return;
+}
+
+let reward=getAchievementReward(index);
+
+if(reward.type==="normal")normalChests+=reward.amount;
+else mythicalChests+=reward.amount;
+
+achievementClaimed[categoryId].push(index);
+achievementClaimed[categoryId].sort((a,b)=>a-b);
+
+/* Pause this category until the player presses CONTINUE. */
+achievementAwaitingContinue[categoryId]=index<14;
+
+/* Start endless tap counting from the moment Gold V is claimed. */
+if(categoryId==="tapper"&&index===14){
+tapperEndlessBase=totalCookieTaps;
+}
+
+let completedTier=index%5===4;
+let finalAchievement=index===14;
+
+if(completedTier){
+if(finalAchievement){
+showPromotion("GOLD V MASTERED!");
+}else{
+let nextTier=getAchievementLevelName(index+1);
+showPromotion("PROMOTED TO "+nextTier.toUpperCase()+"!");
+}
+}else{
+document.getElementById("message").innerText=
+"🏆 "+category.name+" "+getAchievementLevelName(index)+" claimed!";
+playLevelUp();
+}
+
+update();
+renderAchievements();
+}
+
+/* REVEAL NEXT QUEST */
+function continueAchievement(categoryId){
+if(!achievementAwaitingContinue[categoryId])return;
+
+achievementAwaitingContinue[categoryId]=false;
+
+let category=achievementCategories.find(c=>c.id===categoryId);
+if(category){
+if(categoryId==="tapper"&&getCurrentAchievementIndex("tapper")>=15){
+document.getElementById("message").innerText=
+"🏆 COOKIE TAPPER unlocked ENDLESS #"+(tapperEndlessClaims+1)+"!";
+}else{
+let nextIndex=getCurrentAchievementIndex(categoryId);
+document.getElementById("message").innerText=
+"🏆 "+category.name+" unlocked "+getAchievementLevelName(nextIndex)+"!";
+}
+}
+
+renderAchievements();
+playLevelUp();
+}
+
+function showPromotion(level){
+document.getElementById("promotionText").innerText=
+"Wow! "+level+" Thank you for playing COOKIE VOID!";
+document.getElementById("promotionToast").style.display="block";
+playMythical();
+}
+function closePromotion(){
+document.getElementById("promotionToast").style.display="none";
+playClick();
+}
 
 /* MAIN MENU */
 function startGame(){
@@ -689,9 +1256,15 @@ score:score.toString(),coins:coins.toString(),clickPower:clickPower.toString(),
 autoPower:autoPower.toString(),critChance,critDamage:critDamage.toString(),
 autoCritChance,autoCritDamage:autoCritDamage.toString(),
 buyAmount,normalChests,mythicalChests,
-nextChestAt:nextChestAt.toString(),nextMythicalAt:nextMythicalAt.toString(),
 prices:Object.fromEntries(Object.entries(prices).map(([k,v])=>[k,v.toString()])),
-counts,cardClaimMode,soundOn,soundVolume
+counts,cardClaimMode,soundOn,soundVolume,
+lifetimePoints:lifetimePoints.toString(),
+totalCookieTaps,totalCriticalHits,totalUpgradeLevels,totalShopPurchases,
+achievementClaimed,
+achievementAwaitingContinue,
+tapperEndlessClaims,
+tapperEndlessBase,
+tapperCloverGuaranteePending
 };
 try{
 localStorage.setItem(SAVE_KEY,JSON.stringify(saveData));
@@ -707,19 +1280,62 @@ function loadGame(){
 try{
 const saved=localStorage.getItem(SAVE_KEY);if(!saved)return;
 const data=JSON.parse(saved);
+
 score=big(data.score);coins=big(data.coins);
 clickPower=big(data.clickPower)||1n;autoPower=big(data.autoPower);
 critChance=capCritChance(data.critChance);critDamage=big(data.critDamage)||2n;
 autoCritChance=capCritChance(data.autoCritChance);autoCritDamage=big(data.autoCritDamage)||2n;
 buyAmount=[1,10,100].includes(Number(data.buyAmount))?Number(data.buyAmount):1;
-normalChests=Number(data.normalChests)||0;mythicalChests=Number(data.mythicalChests)||0;
-nextChestAt=big(data.nextChestAt)||50000n;
-nextMythicalAt=big(data.nextMythicalAt)||1000000n;
+normalChests=Number(data.normalChests)||0;
+mythicalChests=Number(data.mythicalChests)||0;
+
 if(data.prices&&typeof data.prices==="object"){
 prices={...initialPrices};
 Object.keys(initialPrices).forEach(k=>{if(data.prices[k]!==undefined)prices[k]=big(data.prices[k])});
 }
 if(data.counts&&typeof data.counts==="object")counts={...counts,...data.counts};
+
+lifetimePoints=big(data.lifetimePoints);
+totalCookieTaps=Number(data.totalCookieTaps)||0;
+totalCriticalHits=Number(data.totalCriticalHits)||0;
+totalUpgradeLevels=Number(data.totalUpgradeLevels)||0;
+totalShopPurchases=Number(data.totalShopPurchases)||0;
+
+if(data.achievementClaimed&&typeof data.achievementClaimed==="object"){
+achievementCategories.forEach(category=>{
+let savedClaims=data.achievementClaimed[category.id];
+let valid=Array.isArray(savedClaims)?
+savedClaims.filter(n=>Number.isInteger(n)&&n>=0&&n<15):[];
+
+valid=[...new Set(valid)].sort((a,b)=>a-b);
+let sequential=[];
+for(let i=0;i<15;i++){
+if(valid.includes(i))sequential.push(i);
+else break;
+}
+achievementClaimed[category.id]=sequential;
+});
+}
+
+/* Restore endless Cookie Tapper data. */
+tapperEndlessClaims=Math.max(0,Math.floor(Number(data.tapperEndlessClaims)||0));
+tapperEndlessBase=Math.max(0,Math.floor(Number(data.tapperEndlessBase)||0));
+tapperCloverGuaranteePending=data.tapperCloverGuaranteePending===true;
+
+/* Compatibility with older saves that already completed Gold V. */
+if(achievementClaimed.tapper.length>=15&&data.tapperEndlessBase===undefined){
+tapperEndlessBase=totalCookieTaps;
+}
+
+if(data.achievementAwaitingContinue&&typeof data.achievementAwaitingContinue==="object"){
+achievementCategories.forEach(category=>{
+let idx=getCurrentAchievementIndex(category.id);
+achievementAwaitingContinue[category.id]=
+data.achievementAwaitingContinue[category.id]===true&&
+idx>0&&(idx<15||category.id==="tapper");
+});
+}
+
 cardClaimMode=data.cardClaimMode==="automatic"?"automatic":"manual";
 soundOn=data.soundOn!==false;
 soundVolume=Math.max(0,Math.min(100,Number(data.soundVolume??70)));
@@ -729,7 +1345,7 @@ document.getElementById("saveStatus").innerText="Could not load saved progress."
 }
 }
 
-/* SOUND */
+/* SOUND EFFECTS */
 function playSound(freq,duration,type="sine",volume=.05){
 if(!soundOn||soundVolume<=0)return;
 try{
@@ -807,7 +1423,7 @@ function openChestMenu(){
 if(isChoosing)return;
 hideChestNotif();
 if(normalChests===0&&mythicalChests===0){
-document.getElementById("message").innerText="No chests yet! Reach "+fmt(nextChestAt)+" to earn one!";
+document.getElementById("message").innerText="Complete achievements to earn chests!";
 playError();return;
 }
 refreshChestMenu();document.getElementById("chestModal").style.display="flex";playClick();
@@ -835,6 +1451,8 @@ clickPower+=totalReward;
 document.getElementById("message").innerText="Sold "+quantity+" "+type+" chest(s)! +"+fmt(totalReward)+" Click Power!";
 refreshChestMenu();update();playBuy();
 }
+
+/* CHEST QUEUE */
 function startChestClaim(type,amount){
 if(isChoosing){playError();return}
 let owned=type==="normal"?normalChests:mythicalChests;
@@ -858,7 +1476,12 @@ return cards.slice(0,3);
 }
 function getMythicalChoices(){
 let choices=shuffleCards(mythicalPool);
-if(Math.random()<.001){
+
+/* Guarantee Clover in the first endless Cookie Tapper mythical chest. */
+if(tapperCloverGuaranteePending){
+let replaceIndex=Math.floor(Math.random()*choices.length);
+choices[replaceIndex]=cloverCard;
+}else if(Math.random()<.001){
 let replaceIndex=Math.floor(Math.random()*choices.length);
 choices[replaceIndex]=cloverCard;
 }
@@ -912,7 +1535,15 @@ isChoosing=false;
 while(chestQueue.length>0){
 let type=chestQueue.shift();
 let choices=type==="normal"?shuffleCards(buffPool):getMythicalChoices();
-let selected=choices[Math.floor(Math.random()*choices.length)];
+let selected;
+
+if(type==="mythical"&&tapperCloverGuaranteePending){
+selected=cloverCard;
+tapperCloverGuaranteePending=false;
+}else{
+selected=choices[Math.floor(Math.random()*choices.length)];
+}
+
 applyCard(type,selected);
 }
 currentChestType=null;pendingBuff=null;pendingMythBuff=null;
@@ -938,7 +1569,14 @@ document.getElementById("mythicalText").innerText="Pick one legendary card out o
 document.getElementById("collectMythBtn").style.display="none";
 let container=document.getElementById("mythicalContainer");
 container.innerHTML="";
-getMythicalChoices().forEach(card=>container.appendChild(createCardElement(card,true)));
+let choices=getMythicalChoices();
+choices.forEach(card=>container.appendChild(createCardElement(card,true)));
+
+/* The guaranteed Clover is now available among the choices. */
+if(tapperCloverGuaranteePending){
+tapperCloverGuaranteePending=false;
+}
+
 document.getElementById("mythicalModal").style.display="flex";
 document.getElementById("choiceModal").style.display="none";
 }
@@ -986,15 +1624,14 @@ playMythical();chestQueue.shift();update();processNextManualChest();
 function update(){
 critChance=capCritChance(critChance);
 autoCritChance=capCritChance(autoCritChance);
-let gotNewChest=false,gotMythical=false;
-while(score>=nextChestAt){normalChests++;nextChestAt+=50000n;gotNewChest=true}
-while(score>=nextMythicalAt){mythicalChests++;nextMythicalAt+=1000000n;gotMythical=true}
+
 document.getElementById("score").innerText="Score: "+fmt(score);
 document.getElementById("coins").innerText="Coins: "+fmt(coins);
 document.getElementById("power").innerText="Per Click: "+fmt(clickPower)+" | Auto: "+fmt(autoPower)+"/sec";
 document.getElementById("critInfo").innerText="CRIT: "+critChance.toFixed(1)+"% Chance | x"+fmt(critDamage)+" Damage";
 document.getElementById("autoCritInfo").innerText="AUTO CRIT: "+autoCritChance.toFixed(1)+"% Chance | x"+fmt(autoCritDamage)+" Damage";
-document.getElementById("chestInfo").innerText="🎁 Chests: "+normalChests+" | ✨ Mythical: "+mythicalChests+" | Next Chest at "+fmt(nextChestAt);
+document.getElementById("chestInfo").innerText="🎁 Chests: "+normalChests+" | ✨ Mythical: "+mythicalChests;
+
 document.getElementById("settingsNormalCount").innerText=normalChests;
 document.getElementById("settingsMythCount").innerText=mythicalChests;
 document.getElementById("settingsChestCount").innerText=normalChests+" normal + "+mythicalChests+" mythical";
@@ -1002,6 +1639,7 @@ document.getElementById("claimNormalOne").disabled=normalChests<1||isChoosing;
 document.getElementById("claimNormalAll").disabled=normalChests<1||isChoosing;
 document.getElementById("claimMythOne").disabled=mythicalChests<1||isChoosing;
 document.getElementById("claimMythAll").disabled=mythicalChests<1||isChoosing;
+
 document.getElementById("price1").innerText=fmt(getTotalCost(prices.double));
 document.getElementById("price2").innerText=fmt(getTotalCost(prices.triple));
 document.getElementById("price3").innerText=fmt(getTotalCost(prices.mega));
@@ -1010,6 +1648,7 @@ document.getElementById("priceCritChance").innerText=fmt(getTotalCost(prices.cri
 document.getElementById("priceCritDmg").innerText=fmt(getTotalCost(prices.critDmg));
 document.getElementById("priceAutoCritChance").innerText=fmt(getTotalCost(prices.autoCritChance));
 document.getElementById("priceAutoCritDmg").innerText=fmt(getTotalCost(prices.autoCritDmg));
+
 document.getElementById("desc1").innerText="Each click = +"+fmt(BigInt(buyAmount));
 document.getElementById("desc2").innerText="Each click = +"+fmt(4n*BigInt(buyAmount));
 document.getElementById("desc3").innerText="Each click = +"+fmt(10n*BigInt(buyAmount));
@@ -1018,6 +1657,7 @@ document.getElementById("descCritDmg").innerText="+"+buyAmount+"x Crit Damage";
 document.getElementById("descAuto").innerText="+"+fmt(5n*BigInt(buyAmount))+" per second";
 document.getElementById("descAutoCritChance").innerText="+"+(0.1*buyAmount).toFixed(1)+"% Auto Crit Chance";
 document.getElementById("descAutoCritDmg").innerText="+"+buyAmount+"x Auto Crit Damage";
+
 document.querySelectorAll(".buyLabel").forEach(el=>el.innerText=buyAmount);
 document.getElementById("count1").innerText=counts.double;
 document.getElementById("count2").innerText=counts.triple;
@@ -1027,19 +1667,15 @@ document.getElementById("countCritChance").innerText=counts.critChance;
 document.getElementById("countCritDmg").innerText=counts.critDmg;
 document.getElementById("countAutoCritChance").innerText=counts.autoCritChance;
 document.getElementById("countAutoCritDmg").innerText=counts.autoCritDmg;
+
 document.getElementById("soundToggleBtn").innerText=soundOn?"ON 🔊":"OFF 🔇";
 document.getElementById("soundVolumeSlider").value=soundVolume;
 document.getElementById("soundVolumeText").innerText=soundVolume+"%";
 document.getElementById("manualModeBtn").classList.toggle("active",cardClaimMode==="manual");
 document.getElementById("autoModeBtn").classList.toggle("active",cardClaimMode==="automatic");
-document.getElementById("modeDescription").innerText=cardClaimMode==="manual"?"Choose one card manually for every chest.":"Cards are randomly selected and applied automatically.";
-if(gotMythical){
-document.getElementById("message").innerText="✨ NEW MYTHICAL CHEST!";
-playMythical();showChestNotif(true);
-}else if(gotNewChest){
-document.getElementById("message").innerText="🎁 NEW CHEST! Open it at bottom!";
-playLevelUp();showChestNotif(false);
-}
+document.getElementById("modeDescription").innerText=
+cardClaimMode==="manual"?"Choose your card manually for every chest.":"Cards are randomly selected and applied automatically.";
+
 let total=normalChests+mythicalChests;
 let chestBtn=document.getElementById("chestBtn"),badge=document.getElementById("chestBadge");
 if(total>0){
@@ -1051,6 +1687,12 @@ chestBtn.disabled=true;chestBtn.className="bottomBtn";
 badge.style.display="none";hideChestNotif();
 }
 refreshChestMenu();
+
+let achievementButton=document.getElementById("achievementButton");
+achievementButton.style.display=
+(hasUnlockedAchievement()||hasAnyAchievementClaimed())?"block":"none";
+
+if(achievementPanelOpen)renderAchievements();
 }
 
 /* SHOP */
@@ -1066,6 +1708,10 @@ let total=0n,temp=big(basePrice);
 for(let i=0;i<buyAmount;i++){total+=temp;temp=multiplyBig(temp,3n,2n)}
 return total;
 }
+function recordShopPurchase(amount){
+totalShopPurchases++;
+totalUpgradeLevels+=amount;
+}
 function buy(type){
 let totalCost=getTotalCost(prices[type]);
 if(coins>=totalCost){
@@ -1074,6 +1720,7 @@ for(let i=0;i<buyAmount;i++){
 clickPower+=powerUps[type];counts[type]++;
 prices[type]=multiplyBig(prices[type],3n,2n);
 }
+recordShopPurchase(buyAmount);
 playBuy();
 document.getElementById("message").innerText="Bought x"+buyAmount+"! Per click = "+fmt(clickPower);
 update();
@@ -1089,6 +1736,7 @@ for(let i=0;i<buyAmount;i++){
 critChance=capCritChance(Math.round((critChance+.1)*10)/10);
 counts.critChance++;prices.critChance=multiplyBig(prices.critChance,3n,2n);
 }
+recordShopPurchase(buyAmount);
 playBuy();document.getElementById("message").innerText="Crit Chance UP! Now "+critChance.toFixed(1)+"%";update();
 }else{playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!"}
 }
@@ -1099,6 +1747,7 @@ coins-=totalCost;
 for(let i=0;i<buyAmount;i++){
 critDamage++;counts.critDmg++;prices.critDmg=multiplyBig(prices.critDmg,3n,2n);
 }
+recordShopPurchase(buyAmount);
 playBuy();document.getElementById("message").innerText="Crit Damage UP! Now x"+fmt(critDamage);update();
 }else{playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!"}
 }
@@ -1109,6 +1758,7 @@ coins-=totalCost;
 for(let i=0;i<buyAmount;i++){
 autoPower+=5n;counts.auto++;prices.auto=multiplyBig(prices.auto,3n,2n);
 }
+recordShopPurchase(buyAmount);
 playBuy();document.getElementById("message").innerText="Auto ON! +"+fmt(autoPower)+"/sec";update();
 }else{playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!"}
 }
@@ -1120,6 +1770,7 @@ for(let i=0;i<buyAmount;i++){
 autoCritChance=capCritChance(Math.round((autoCritChance+.1)*10)/10);
 counts.autoCritChance++;prices.autoCritChance=multiplyBig(prices.autoCritChance,3n,2n);
 }
+recordShopPurchase(buyAmount);
 playBuy();document.getElementById("message").innerText="Auto Crit Chance UP! Now "+autoCritChance.toFixed(1)+"%";update();
 }else{playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!"}
 }
@@ -1130,6 +1781,7 @@ coins-=totalCost;
 for(let i=0;i<buyAmount;i++){
 autoCritDamage++;counts.autoCritDmg++;prices.autoCritDmg=multiplyBig(prices.autoCritDmg,3n,2n);
 }
+recordShopPurchase(buyAmount);
 playBuy();document.getElementById("message").innerText="Auto Crit Damage UP! Now x"+fmt(autoCritDamage);update();
 }else{playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!"}
 }
@@ -1137,14 +1789,20 @@ playBuy();document.getElementById("message").innerText="Auto Crit Damage UP! Now
 /* COOKIE CLICK */
 function clickMe(event){
 if(isChoosing)return;
+totalCookieTaps++;
 let isCrit=Math.random()*100<critChance;
 let gain=clickPower;
-if(isCrit)gain=clickPower*critDamage;
-score+=gain;coins+=gain;update();
+if(isCrit){
+gain=clickPower*critDamage;
+totalCriticalHits++;
+}
+score+=gain;coins+=gain;lifetimePoints+=gain;update();
 if(isCrit)playCrit();else playClick();
+
 let btn=document.getElementById("clickBtn");
 btn.classList.remove("cookie-bounce","crit-hit");void btn.offsetWidth;
 btn.classList.add(isCrit?"crit-hit":"cookie-bounce");
+
 let span=document.createElement("div");
 span.innerText=isCrit?"CRIT! +"+fmt(gain):"+"+fmt(gain);
 span.className=isCrit?"float-crit":"float-text";
@@ -1177,24 +1835,42 @@ function resetGame(){
 if(isChoosing){playError();return}
 if(!confirm(
 "RESET COOKIE VOID?\n\n"+
-"This will erase your score, coins, upgrades, and chest progress.\n"+
+"This will erase your score, coins, upgrades, achievements, and chest progress.\n"+
 "Your saved progress will also be deleted.\n"+
 "Your leaderboard rankings will NOT be deleted.\n\n"+
 "This action cannot be undone."
 ))return;
+
 score=0n;coins=0n;clickPower=1n;autoPower=0n;
 critChance=0;critDamage=2n;autoCritChance=0;autoCritDamage=2n;
 buyAmount=1;normalChests=0;mythicalChests=0;
-nextChestAt=50000n;nextMythicalAt=1000000n;
+lifetimePoints=0n;totalCookieTaps=0;totalCriticalHits=0;
+totalUpgradeLevels=0;totalShopPurchases=0;
+
+/* Reset endless Cookie Tapper progress and Clover guarantee. */
+tapperEndlessClaims=0;
+tapperEndlessBase=0;
+tapperCloverGuaranteePending=false;
+
+achievementCategories.forEach(category=>{
+achievementClaimed[category.id]=[];
+achievementAwaitingContinue[category.id]=false;
+});
+
+achievementPanelOpen=false;
+document.getElementById("achievementModal").style.display="none";
+
 prices={...initialPrices};
 counts={double:0,triple:0,mega:0,auto:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0};
 chestQueue=[];currentChestType=null;isChoosing=false;pendingBuff=null;pendingMythBuff=null;
+
 localStorage.removeItem(SAVE_KEY);
 document.getElementById("settingsModal").style.display="none";
 document.getElementById("chestModal").style.display="none";
 document.getElementById("shopModal").style.display="none";
 document.getElementById("choiceModal").style.display="none";
 document.getElementById("mythicalModal").style.display="none";
+document.getElementById("promotionToast").style.display="none";
 document.getElementById("collectBtn").style.display="none";
 document.getElementById("collectMythBtn").style.display="none";
 document.getElementById("amt1").className="active";
@@ -1211,8 +1887,12 @@ if(isChoosing)return;
 if(autoPower>0n){
 let isAutoCrit=Math.random()*100<autoCritChance;
 let gain=autoPower;
-if(isAutoCrit)gain=autoPower*autoCritDamage;
-score+=gain;coins+=gain;showAutoPopup(gain,isAutoCrit);
+if(isAutoCrit){
+gain=autoPower*autoCritDamage;
+totalCriticalHits++;
+}
+score+=gain;coins+=gain;lifetimePoints+=gain;
+showAutoPopup(gain,isAutoCrit);
 if(isAutoCrit)playAutoCrit();
 update();
 }
@@ -1228,4 +1908,4 @@ document.getElementById("amt100").className=buyAmount===100?"active":"";
 update();
 </script>
 </body>
-</html>
+  </html>
