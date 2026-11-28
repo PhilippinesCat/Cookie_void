@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>COOKIE VOID 2.0</title>
+<title>COOKIE VOID 2.1</title>
 
 <style>
 *{box-sizing:border-box}
@@ -42,8 +42,6 @@ opacity:0
 15%{opacity:0;transform:translateX(-250px) translateY(140px) rotate(-30deg)}
 100%{opacity:0}
 }
-
-/* MAIN MENU */
 #mainMenu{
 position:fixed;inset:0;z-index:50;
 background:radial-gradient(ellipse at 50% 30%,#10102c,#000 75%);
@@ -56,10 +54,7 @@ font-size:clamp(35px,10vw,52px);
 letter-spacing:4px;margin:0 0 8px;
 text-align:center;text-shadow:0 0 25px white
 }
-.menu-version{
-color:#ff00ff;font-size:20px;
-letter-spacing:4px;margin-bottom:22px
-}
+.menu-version{color:#ff00ff;font-size:20px;letter-spacing:4px;margin-bottom:22px}
 .menu-btn{
 width:100%;max-width:290px;padding:17px;
 border-radius:13px;font-size:24px;
@@ -67,59 +62,39 @@ font-weight:bold;border:1px solid #555;
 background:#191929;color:white
 }
 #playMenuBtn{
-background:#ffd700;color:black;
-border-color:#ffe766;
+background:#ffd700;color:black;border-color:#ffe766;
 box-shadow:0 5px 0 #a68b00
 }
-#playMenuBtn:active,.menu-btn:active{
-transform:translateY(3px)
-}
-#menuBottomButtons{
-display:flex;gap:10px;
-width:100%;max-width:290px
-}
-#menuBottomButtons .menu-btn{
-flex:1;padding:15px 5px;font-size:19px;
-background:#17172a
-}
-
-/* GAME */
+#playMenuBtn:active,.menu-btn:active{transform:translateY(3px)}
+#menuBottomButtons{display:flex;gap:10px;width:100%;max-width:290px}
+#menuBottomButtons .menu-btn{flex:1;padding:15px 5px;font-size:19px;background:#17172a}
 #main{
-position:relative;z-index:1;width:100%;
-max-width:420px;display:none;
-flex-direction:column;align-items:center;
-gap:12px;padding:14px 14px 90px;flex:1
+position:relative;z-index:1;width:100%;max-width:420px;display:none;
+flex-direction:column;align-items:center;gap:12px;
+padding:14px 14px 90px;flex:1
 }
 h1{
-font-size:clamp(26px,7vw,34px);
-letter-spacing:4px;margin:6px 0 0;
-text-align:center;text-shadow:0 0 20px #fff
+font-size:clamp(26px,7vw,34px);letter-spacing:4px;
+margin:6px 0 0;text-align:center;text-shadow:0 0 20px #fff
 }
 .glass{
 width:100%;background:rgba(255,255,255,.06);
 border:1px solid rgba(255,255,255,.12);
-border-radius:18px;padding:14px;
-backdrop-filter:blur(8px);
+border-radius:18px;padding:14px;backdrop-filter:blur(8px);
 display:flex;flex-direction:column;gap:2px
 }
 #score{font-size:clamp(28px,8vw,38px);font-weight:bold;margin:0}
 #coins{font-size:clamp(20px,5.5vw,25px);color:#ffd700;font-weight:bold;margin:0}
-#power,#critInfo,#autoCritInfo,#chestInfo{
-font-size:clamp(15px,4.5vw,19px);margin:0
-}
+#power,#critInfo,#autoCritInfo,#chestInfo{font-size:clamp(15px,4.5vw,19px);margin:0}
 #power{color:#bbb}
 #critInfo{color:#ff6b6b}
 #autoCritInfo{color:#5eeaff}
 #chestInfo{color:#ffd700;margin-top:4px}
-#gameArea{
-display:flex;justify-content:center;align-items:center;width:100%
-}
+#gameArea{display:flex;justify-content:center;align-items:center;width:100%}
 #clickBtn{
-font-size:clamp(70px,22vw,95px);
-padding:clamp(14px,4vw,22px);border:none;
-background:radial-gradient(circle,#fff 60%,#ddd);
-border-radius:50%;cursor:pointer;
-will-change:transform;
+font-size:clamp(70px,22vw,95px);padding:clamp(14px,4vw,22px);
+border:none;background:radial-gradient(circle,#fff 60%,#ddd);
+border-radius:50%;cursor:pointer;will-change:transform;
 box-shadow:0 0 40px rgba(255,255,255,.35),0 0 90px rgba(255,200,0,.15);
 touch-action:manipulation
 }
@@ -140,29 +115,23 @@ touch-action:manipulation
 100%{transform:scale(1)}
 }
 #openShopBtn{
-width:100%;max-width:300px;padding:12px;
-font-size:22px;cursor:pointer;background:#ffd700;
-color:black;font-weight:bold;border:none;border-radius:12px;
-box-shadow:0 4px 0 #a68b00
+width:100%;max-width:300px;padding:12px;font-size:22px;
+cursor:pointer;background:#ffd700;color:black;font-weight:bold;
+border:none;border-radius:12px;box-shadow:0 4px 0 #a68b00
 }
-#message{
-min-height:22px;color:#ccc;font-size:18px;text-align:center
-}
-
-/* MODALS */
-#shopModal,#settingsModal,#chestModal,
-#leaderboardModal{
-display:none;position:fixed;inset:0;
-background:rgba(0,0,0,.85);backdrop-filter:blur(4px);
-z-index:10;justify-content:center;align-items:center;padding:12px
+#message{min-height:22px;color:#ccc;font-size:18px;text-align:center}
+#shopModal,#settingsModal,#chestModal,#leaderboardModal{
+display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);
+backdrop-filter:blur(4px);z-index:10;justify-content:center;
+align-items:center;padding:12px
 }
 #settingsModal,#chestModal{z-index:25}
 #leaderboardModal{z-index:60}
 .shop-box,.modal-box,.leaderboard-box{
 background:#0e0e1a;border:1px solid rgba(255,255,255,.18);
-width:100%;max-width:380px;max-height:92vh;
-overflow-y:auto;padding:18px;border-radius:18px;
-position:relative;display:flex;flex-direction:column;gap:10px
+width:100%;max-width:380px;max-height:92vh;overflow-y:auto;
+padding:18px;border-radius:18px;position:relative;
+display:flex;flex-direction:column;gap:10px
 }
 .modal-box{max-width:360px;padding:20px}
 .leaderboard-box{border-color:gold;max-width:380px}
@@ -171,26 +140,20 @@ position:absolute;top:5px;right:12px;
 font-size:32px;background:none;border:none;color:white
 }
 .shop{
-background:rgba(255,255,255,.06);width:100%;
-padding:12px;border-radius:12px;color:white;
-border:1px solid rgba(255,255,255,.1);
+background:rgba(255,255,255,.06);width:100%;padding:12px;
+border-radius:12px;color:white;border:1px solid rgba(255,255,255,.1);
 display:flex;flex-direction:column;gap:2px
 }
 .shop button{
-padding:10px;font-size:18px;width:100%;
-border-radius:8px;border:none;background:#ffd700;
-font-weight:bold;margin-top:6px
+padding:10px;font-size:18px;width:100%;border-radius:8px;
+border:none;background:#ffd700;font-weight:bold;margin-top:6px
 }
-.buy-amount{
-display:flex;gap:6px;justify-content:center;flex-wrap:wrap
-}
+.buy-amount{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .buy-amount button{
 flex:1;padding:8px;background:#222;color:white;
 border:1px solid #444;border-radius:8px;font-size:18px
 }
 .buy-amount button.active{background:#ffd700;color:black;font-weight:bold}
-
-/* FLOATING TEXT */
 .float-text,.float-crit,.float-auto,.float-auto-crit{
 position:fixed;font-weight:bold;pointer-events:none;
 animation:floatUp .8s ease-out forwards;z-index:20
@@ -203,12 +166,9 @@ animation:floatUp .8s ease-out forwards;z-index:20
 0%{opacity:1;transform:translateY(0) scale(1)}
 100%{opacity:0;transform:translateY(-80px) scale(1.3)}
 }
-
-/* CARDS */
 #choiceModal,#mythicalModal{
-display:none;position:fixed;inset:0;
-background:rgba(0,0,0,.92);z-index:30;
-justify-content:center;align-items:center;
+display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);
+z-index:30;justify-content:center;align-items:center;
 flex-direction:column;gap:10px;padding:16px
 }
 #mythicalModal{background:rgba(20,0,40,.95);z-index:40}
@@ -216,120 +176,80 @@ flex-direction:column;gap:10px;padding:16px
 font-size:clamp(26px,7vw,34px);color:yellow;margin:0;text-align:center
 }
 #mythicalModal h2{color:#ff00ff;text-shadow:0 0 20px gold}
-.cards{
-display:flex;gap:10px;justify-content:center;
-flex-wrap:wrap;width:100%;max-width:420px
-}
+.cards{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:100%;max-width:420px}
 .card,.myth-card{
-flex:1 1 100px;max-width:135px;min-height:150px;
-padding:12px 8px;display:flex;flex-direction:column;
-align-items:center;justify-content:center;text-align:center;
-cursor:pointer;border-radius:16px
+flex:1 1 100px;max-width:135px;min-height:150px;padding:12px 8px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+text-align:center;cursor:pointer;border-radius:16px
 }
 .card{background:#1a1a2e;border:2px solid gold}
 .card .emoji{font-size:42px}
 .card b,.myth-card b{font-size:17px;margin:8px 0 4px}
 .card p,.myth-card p{font-size:14px;color:#ccc;margin:0}
 .card .debuff,.myth-card .debuff{color:#ff5555;font-size:13px;margin-top:4px}
-.card.selected,.myth-card.selected{
-transform:scale(1.08);box-shadow:0 0 30px gold;border-color:white
-}
+.card.selected,.myth-card.selected{transform:scale(1.08);box-shadow:0 0 30px gold;border-color:white}
 .card.not-selected,.myth-card.not-selected{opacity:.35}
-.myth-card{
-background:#2a0a3a;border:2px solid #ff00ff;
-box-shadow:0 0 20px #ff00ff
-}
+.myth-card{background:#2a0a3a;border:2px solid #ff00ff;box-shadow:0 0 20px #ff00ff}
 .myth-card .emoji{font-size:46px}
 .myth-card b{color:gold}
 .myth-card p{color:white}
-.clover-card{
-border-color:#00ff88!important;
-box-shadow:0 0 25px #00ff88!important;
-background:#06351b!important
-}
+.clover-card{border-color:#00ff88!important;box-shadow:0 0 25px #00ff88!important;background:#06351b!important}
 #collectBtn,#collectMythBtn{
 display:none;padding:12px 25px;font-size:22px;
 background:gold;border:none;border-radius:10px;font-weight:bold
 }
 #collectMythBtn{background:#ff00ff;color:white}
-
-/* BOTTOM BAR */
 #bottomBar{
-position:fixed;bottom:12px;left:50%;
-transform:translateX(-50%);
-display:none;gap:8px;z-index:15;
-width:max-content;max-width:calc(100% - 20px)
+position:fixed;bottom:12px;left:50%;transform:translateX(-50%);
+display:none;gap:8px;z-index:15;width:max-content;max-width:calc(100% - 20px)
 }
 .bottomBtn{
-flex:1;padding:11px 12px;font-size:18px;
-border-radius:12px;border:1px solid rgba(255,255,255,.25);
-background:rgba(255,255,255,.1);color:white;
-position:relative;white-space:nowrap
+flex:1;padding:11px 12px;font-size:18px;border-radius:12px;
+border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);
+color:white;position:relative;white-space:nowrap
 }
 .bottomBtn:disabled{opacity:.5}
-.bottomBtn.has-chest{
-background:gold;color:black;animation:bounce .8s infinite alternate
-}
-.bottomBtn.has-mythical{
-background:#ff00ff;color:white;animation:bounce .5s infinite alternate
-}
-@keyframes bounce{
-from{transform:scale(1)}to{transform:scale(1.08)}
-}
+.bottomBtn.has-chest{background:gold;color:black;animation:bounce .8s infinite alternate}
+.bottomBtn.has-mythical{background:#ff00ff;color:white;animation:bounce .5s infinite alternate}
+@keyframes bounce{from{transform:scale(1)}to{transform:scale(1.08)}}
 .badge{
-position:absolute;top:-8px;right:-8px;background:red;
-color:white;border-radius:50%;width:24px;height:24px;
-font-size:16px;display:flex;align-items:center;justify-content:center
+position:absolute;top:-8px;right:-8px;background:red;color:white;
+border-radius:50%;width:24px;height:24px;font-size:16px;
+display:flex;align-items:center;justify-content:center
 }
-
-/* SETTINGS */
 .setting-row{
 display:flex;justify-content:space-between;align-items:center;
-gap:10px;background:rgba(255,255,255,.06);
-padding:12px;border-radius:10px
+gap:10px;background:rgba(255,255,255,.06);padding:12px;border-radius:10px
 }
-.setting-row button{
-padding:8px 15px;font-size:18px;border-radius:8px;border:none
-}
+.setting-row button{padding:8px 15px;font-size:18px;border-radius:8px;border:none}
 .mode-buttons{display:flex;gap:8px}
-.mode-buttons button{
-flex:1;background:#222;color:white;border:1px solid #555
-}
+.mode-buttons button{flex:1;background:#222;color:white;border:1px solid #555}
 .mode-buttons button.active{background:#ffd700;color:black;font-weight:bold}
 .setting-action{
-width:100%;padding:10px;font-size:19px;
-border:0;border-radius:8px;background:#ffd700;
-color:black;font-weight:bold
+width:100%;padding:10px;font-size:19px;border:0;border-radius:8px;
+background:#ffd700;color:black;font-weight:bold
 }
 .setting-action.myth{background:#ff00ff;color:white}
 .setting-action:disabled{opacity:.4}
 .setting-action.danger{background:#c62828;color:white;margin-top:8px}
 #saveStatus{font-size:15px;color:#aaa;text-align:center;min-height:18px}
-
-/* CHESTS */
+.sound-volume{width:100%;accent-color:#ffd700;cursor:pointer}
+.sound-volume-label{display:flex;justify-content:space-between;margin-bottom:8px}
 .chest-option{
-background:rgba(255,255,255,.06);
-border:1px solid gold;border-radius:12px;padding:14px
+background:rgba(255,255,255,.06);border:1px solid gold;border-radius:12px;padding:14px
 }
-.chest-option.myth{
-border-color:#ff00ff;background:rgba(255,0,255,.08)
-}
+.chest-option.myth{border-color:#ff00ff;background:rgba(255,0,255,.08)}
 .chest-sell{
-width:100%;padding:10px;margin-top:-5px;
-background:#00c853;color:black;border:0;
-border-radius:8px;font-size:18px;font-weight:bold
+width:100%;padding:10px;margin-top:-5px;background:#00c853;
+color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 }
 #chestNotif{
-display:none;position:fixed;bottom:72px;left:50%;
-transform:translateX(-50%);background:gold;color:black;
-padding:10px 16px;border-radius:14px;font-size:18px;
-font-weight:bold;z-index:16;cursor:pointer;
-white-space:nowrap;max-width:calc(100% - 24px);
-overflow:hidden;text-overflow:ellipsis
+display:none;position:fixed;bottom:72px;left:50%;transform:translateX(-50%);
+background:gold;color:black;padding:10px 16px;border-radius:14px;
+font-size:18px;font-weight:bold;z-index:16;cursor:pointer;
+white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis
 }
 #chestNotif.mythical{background:#ff00ff;color:white}
-
-/* LEADERBOARD */
 .leaderboard-tabs{display:flex;gap:8px}
 .leaderboard-tabs button{
 flex:1;padding:10px;background:#222;color:white;
@@ -338,10 +258,8 @@ border:1px solid #555;border-radius:8px;font-size:19px
 .leaderboard-tabs button.active{background:gold;color:black}
 #leaderboardList{display:flex;flex-direction:column;gap:7px}
 .leader-entry{
-display:flex;justify-content:space-between;
-align-items:center;padding:10px;
-background:rgba(255,255,255,.07);
-border-radius:8px;font-size:17px
+display:flex;justify-content:space-between;align-items:center;
+padding:10px;background:rgba(255,255,255,.07);border-radius:8px;font-size:17px
 }
 .leader-entry:first-child{border:1px solid gold}
 .leader-input{
@@ -349,12 +267,10 @@ width:100%;padding:12px;background:#18182a;color:white;
 border:1px solid #555;border-radius:8px;font-size:18px
 }
 .leader-action{
-padding:12px;background:gold;color:black;
-border:0;border-radius:8px;font-size:19px;font-weight:bold
+padding:12px;background:gold;color:black;border:0;border-radius:8px;
+font-size:19px;font-weight:bold
 }
-.leader-reset-info{
-font-size:13px;color:#aaa;text-align:center
-}
+.leader-reset-info{font-size:13px;color:#aaa;text-align:center}
 @media(max-width:360px){
 #main{padding:10px 10px 90px;gap:8px}
 .glass{padding:10px}
@@ -380,25 +296,18 @@ font-size:13px;color:#aaa;text-align:center
 <body>
 <div id="space"></div>
 
-<!-- MAIN MENU -->
 <div id="mainMenu">
 <h1>✦ COOKIE VOID ✦</h1>
 <div class="menu-version">UPDATE 2.0</div>
-
-<button class="menu-btn" id="playMenuBtn" onclick="startGame()">
-▶ PLAY
-</button>
-
+<button class="menu-btn" id="playMenuBtn" onclick="startGame()">▶ PLAY</button>
 <div id="menuBottomButtons">
 <button class="menu-btn" onclick="openSettings()">⚙️ SETTINGS</button>
 <button class="menu-btn" onclick="openLeaderboard()">🏆 LEADERBOARD</button>
 </div>
 </div>
 
-<!-- GAME -->
 <div id="main">
 <h1>✦ COOKIE VOID ✦</h1>
-
 <div class="glass">
 <p id="score">Score: 0</p>
 <p id="coins">Coins: 0</p>
@@ -407,11 +316,7 @@ font-size:13px;color:#aaa;text-align:center
 <p id="autoCritInfo">AUTO CRIT: 0.0% Chance | x2 Damage</p>
 <p id="chestInfo">🎁 Chests: 0 | Next Chest at 50k</p>
 </div>
-
-<div id="gameArea">
-<button id="clickBtn" onclick="clickMe(event)">🍪</button>
-</div>
-
+<div id="gameArea"><button id="clickBtn" onclick="clickMe(event)">🍪</button></div>
 <button id="openShopBtn" onclick="openShop()">🛒 OPEN SHOP</button>
 <p id="message"></p>
 </div>
@@ -426,7 +331,6 @@ font-size:13px;color:#aaa;text-align:center
 <button class="bottomBtn" onclick="openSettings()">⚙️ SETTINGS</button>
 </div>
 
-<!-- SETTINGS -->
 <div id="settingsModal">
 <div class="modal-box">
 <button class="closeBtn" onclick="closeSettings()">X</button>
@@ -435,6 +339,14 @@ font-size:13px;color:#aaa;text-align:center
 <div class="setting-row">
 <span>🔊 Sound</span>
 <button id="soundToggleBtn" onclick="toggleSound()">ON 🔊</button>
+</div>
+
+<div class="setting-row" style="display:block">
+<div class="sound-volume-label">
+<span>🔉 SFX Volume</span>
+<b id="soundVolumeText">70%</b>
+</div>
+<input class="sound-volume" id="soundVolumeSlider" type="range" min="0" max="100" value="70" oninput="setSoundVolume(this.value)">
 </div>
 
 <div class="setting-row" style="display:block">
@@ -449,68 +361,48 @@ font-size:13px;color:#aaa;text-align:center
 <div class="setting-row"><span>🎁 Normal Chests</span><b id="settingsNormalCount">0</b></div>
 <button class="setting-action" id="claimNormalOne" onclick="claimFromSettings('normal',1)">CLAIM 1 NORMAL</button>
 <button class="setting-action" id="claimNormalAll" onclick="claimFromSettings('normal','all')">CLAIM ALL NORMAL</button>
-
 <div class="setting-row"><span>✨ Mythical Chests</span><b id="settingsMythCount">0</b></div>
 <button class="setting-action myth" id="claimMythOne" onclick="claimFromSettings('mythical',1)">CLAIM 1 MYTHICAL</button>
 <button class="setting-action myth" id="claimMythAll" onclick="claimFromSettings('mythical','all')">CLAIM ALL MYTHICAL</button>
-
 <div class="setting-row"><span>🎁 Total Chests</span><b id="settingsChestCount">0</b></div>
-
 <button class="setting-action" onclick="saveGame()">💾 SAVE PROGRESS</button>
 <p id="saveStatus">Progress is only saved when you press Save.</p>
-
 <button class="setting-action danger" onclick="resetGame()">RESET GAME</button>
 </div>
 </div>
 
-<!-- CHEST MENU -->
 <div id="chestModal">
 <div class="modal-box">
 <button class="closeBtn" onclick="closeChestMenu()">X</button>
 <h2>🎁 TREASURE</h2>
 <p id="chestMenuText">You have 0 chests</p>
-
 <div class="chest-option" onclick="openNormalChest()">
 <b>📦 Normal Chest</b><br>
 <span id="normalChestCount">Owned: 0</span><br>
 <span style="color:#aaa">Choose 1 of 3 cards!</span>
 </div>
-
-<button class="chest-sell" onclick="sellChests('normal','one')">
-SELL 1 NORMAL (+20 CLICK)
-</button>
-<button class="chest-sell" onclick="sellChests('normal','all')">
-SELL ALL NORMAL (+20 EACH)
-</button>
-
+<button class="chest-sell" onclick="sellChests('normal','one')">SELL 1 NORMAL (+20 CLICK)</button>
+<button class="chest-sell" onclick="sellChests('normal','all')">SELL ALL NORMAL (+20 EACH)</button>
 <div class="chest-option myth" onclick="openMythicalChest()">
 <b>✨ MYTHICAL CHEST</b><br>
 <span id="mythChestCount">Owned: 0</span><br>
 <span style="color:#ff9dff">Choose 1 of 3 legendary cards!</span>
 </div>
-
-<button class="chest-sell" onclick="sellChests('mythical','one')">
-SELL 1 MYTHICAL (+100 CLICK)
-</button>
-<button class="chest-sell" onclick="sellChests('mythical','all')">
-SELL ALL MYTHICAL (+100 EACH)
-</button>
+<button class="chest-sell" onclick="sellChests('mythical','one')">SELL 1 MYTHICAL (+100 CLICK)</button>
+<button class="chest-sell" onclick="sellChests('mythical','all')">SELL ALL MYTHICAL (+100 EACH)</button>
 </div>
 </div>
 
-<!-- SHOP -->
 <div id="shopModal">
 <div class="shop-box">
 <button class="closeBtn" onclick="closeShop()">X</button>
 <h2>🛒 SHOP</h2>
 <p>BUY AMOUNT:</p>
-
 <div class="buy-amount">
 <button id="amt1" class="active" onclick="setAmount(1)">x1</button>
 <button id="amt10" onclick="setAmount(10)">x10</button>
 <button id="amt100" onclick="setAmount(100)">x100</button>
 </div>
-
 <div class="shop"><b>Double Tap</b><br><span id="desc1">Each click = +1</span><br>Owned: <span id="count1">0</span><br>Cost: <span id="price1">50</span> Coins<br><button onclick="buy('double')">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop"><b>Triple Tap</b><br><span id="desc2">Each click = +4</span><br>Owned: <span id="count2">0</span><br>Cost: <span id="price2">150</span> Coins<br><button onclick="buy('triple')">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop"><b>Mega Tap</b><br><span id="desc3">Each click = +10</span><br>Owned: <span id="count3">0</span><br>Cost: <span id="price3">500</span> Coins<br><button onclick="buy('mega')">BUY x<span class="buyLabel">1</span></button></div>
@@ -522,7 +414,6 @@ SELL ALL MYTHICAL (+100 EACH)
 </div>
 </div>
 
-<!-- CARD SELECTION -->
 <div id="choiceModal">
 <h2 id="choiceTitle">🎲 CHOOSE A CARD</h2>
 <p id="choiceText">Choose one card!</p>
@@ -537,26 +428,19 @@ SELL ALL MYTHICAL (+100 EACH)
 <button id="collectMythBtn" onclick="collectMythCard()">COLLECT ✨</button>
 </div>
 
-<!-- LEADERBOARD -->
 <div id="leaderboardModal">
 <div class="leaderboard-box">
 <button class="closeBtn" onclick="closeLeaderboard()">X</button>
 <h2>🏆 LEADERBOARD</h2>
-
 <div class="leaderboard-tabs">
 <button id="weeklyTab" class="active" onclick="showLeaderboardTab('weekly')">WEEKLY</button>
 <button id="allTimeTab" onclick="showLeaderboardTab('all')">ALL TIME</button>
 </div>
-
 <div id="leaderboardList"></div>
-
 <hr>
-
 <h3>SUBMIT YOUR SCORE</h3>
 <input id="leaderName" class="leader-input" maxlength="16" placeholder="Enter player name">
-
 <button class="leader-action" onclick="submitLeaderboardScore()">SAVE MY SCORE</button>
-
 <p id="leaderMessage" style="text-align:center;color:#aaa"></p>
 <p class="leader-reset-info">Weekly leaderboard resets every Saturday at 12:00 AM Philippine Time (UTC+8).</p>
 <p class="leader-reset-info">Local leaderboard: scores are saved on this device only.</p>
@@ -564,6 +448,57 @@ SELL ALL MYTHICAL (+100 EACH)
 </div>
 
 <script>
+/* BIG NUMBER SYSTEM */
+const BIG_UNITS=[
+"","K","M","B","T","Qa","Qi","Sx","Sp","Oc","No","Dc",
+"Ud","Dd","Td","Qad","Qid","Sxd","Spd","Ocd","Nod","Vg",
+"Uvg","Dvg","Tvg","Qavg","Qivg","Sxvg","Spvg","Ocvg","Novg",
+"Tg","Utg","Dtg","Ttg","Qatg","Qitg","Sxtg","Sptg","Octg","Notg",
+"Qag","Uqag","Dqag","Tqag","Qaqag","Qiqag","Sxqag","Spqag","Ocqag","Noqag"
+];
+
+function big(value){
+if(typeof value==="bigint")return value;
+if(typeof value==="number"){
+if(!Number.isFinite(value))return 0n;
+return BigInt(Math.floor(value));
+}
+try{return BigInt(value||0)}catch(e){return 0n}
+}
+
+function fmt(value){
+let n=big(value);
+let negative=n<0n;
+if(negative)n=-n;
+if(n<1000n)return (negative?"-":"")+n.toString();
+
+let group=0;
+let divisor=1n;
+while(n>=divisor*1000n&&group<BIG_UNITS.length-1){
+divisor*=1000n;
+group++;
+}
+let whole=n/divisor;
+let remainder=n%divisor;
+let decimal="";
+if(whole<100n){
+let tenth=(remainder*10n)/divisor;
+if(whole<10n){
+let hundredth=(remainder*100n)/divisor;
+decimal="."+(hundredth<10n?"0":"")+hundredth.toString();
+}else decimal="."+tenth.toString();
+}
+return (negative?"-":"")+whole.toString()+decimal+BIG_UNITS[group];
+}
+
+function multiplyBig(value,numerator,denominator=1n){
+return (big(value)*BigInt(numerator))/BigInt(denominator);
+}
+
+function capCritChance(value){
+return Math.max(0,Math.min(100,Number(value)||0));
+}
+
 /* SPACE */
 (function buildSpace(){
 const space=document.getElementById("space");
@@ -571,10 +506,8 @@ for(let i=0;i<90;i++){
 let s=document.createElement("div");
 s.className="star";
 let size=Math.random()<.1?3:Math.random()<.3?2:1;
-s.style.width=size+"px";
-s.style.height=size+"px";
-s.style.left=Math.random()*100+"%";
-s.style.top=Math.random()*100+"%";
+s.style.width=size+"px";s.style.height=size+"px";
+s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";
 s.style.setProperty("--dur",(2+Math.random()*4)+"s");
 space.appendChild(s);
 }
@@ -582,9 +515,7 @@ for(let c=0;c<4;c++){
 let cx=10+Math.random()*80,cy=5+Math.random()*70;
 for(let i=0;i<12;i++){
 let s=document.createElement("div");
-s.className="star";
-s.style.width="1.5px";
-s.style.height="1.5px";
+s.className="star";s.style.width="1.5px";s.style.height="1.5px";
 s.style.left=(cx+(Math.random()-.5)*8)+"%";
 s.style.top=(cy+(Math.random()-.5)*8)+"%";
 s.style.setProperty("--dur",(1.5+Math.random()*3)+"s");
@@ -592,22 +523,18 @@ s.style.background=i%3===0?"#ffe9a8":"#fff";
 space.appendChild(s);
 }}
 let shoot=document.createElement("div");
-shoot.className="shooting";
-shoot.style.top="12%";
-shoot.style.left="80%";
+shoot.className="shooting";shoot.style.top="12%";shoot.style.left="80%";
 space.appendChild(shoot);
 })();
 
 /* GAME VARIABLES */
-let score=0,coins=0,clickPower=1,autoPower=0;
-let critChance=0,critDamage=2,autoCritChance=0,autoCritDamage=2;
-let buyAmount=1,soundOn=true,audioCtx=null;
+let score=0n,coins=0n,clickPower=1n,autoPower=0n;
+let critChance=0,critDamage=2n,autoCritChance=0,autoCritDamage=2n;
+let buyAmount=1,soundOn=true,soundVolume=70,audioCtx=null;
 let normalChests=0,mythicalChests=0;
-let nextChestAt=50000,nextMythicalAt=1000000;
+let nextChestAt=50000n,nextMythicalAt=1000000n;
 let isChoosing=false,pendingBuff=null,pendingMythBuff=null;
-let cardClaimMode="manual";
-let chestQueue=[];
-let currentChestType=null;
+let cardClaimMode="manual",chestQueue=[],currentChestType=null;
 let settingsFromMenu=false;
 
 const SAVE_KEY="cookieVoidSave_v1";
@@ -616,19 +543,16 @@ const WEEK_KEY="cookieVoidWeekly_v2";
 const WEEK_SCORES_KEY="cookieVoidWeeklyScores_v2";
 
 const initialPrices={
-double:50,triple:150,mega:500,auto:300,
-critChance:100,critDmg:150,
-autoCritChance:500000,autoCritDmg:500000
+double:50n,triple:150n,mega:500n,auto:300n,
+critChance:100n,critDmg:150n,
+autoCritChance:500000n,autoCritDmg:500000n
 };
 let prices={...initialPrices};
-
 let counts={
 double:0,triple:0,mega:0,auto:0,
-critChance:0,critDmg:0,
-autoCritChance:0,autoCritDmg:0
+critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0
 };
-
-let powerUps={double:1,triple:4,mega:10};
+let powerUps={double:1n,triple:4n,mega:10n};
 
 const buffPool=[
 {id:"god",emoji:"🍪",name:"Cookie God",desc:"Per Click +25%",debuff:""},
@@ -637,7 +561,6 @@ const buffPool=[
 {id:"greed",emoji:"💰",name:"Greed",desc:"ALL +10% (Click+Auto+Crit)",debuff:"⚠️ BUT Click -20"},
 {id:"titan",emoji:"🦾",name:"Titan Fist",desc:"+50 Per Click",debuff:""}
 ];
-
 const mythicalPool=[
 {id:"godmode",emoji:"👑",name:"GOD MODE",desc:"Per Click x2",debuff:""},
 {id:"infinity",emoji:"🌌",name:"INFINITY AUTO",desc:"Auto x2 +25",debuff:""},
@@ -645,37 +568,18 @@ const mythicalPool=[
 {id:"diamond",emoji:"💎",name:"DIAMOND TOUCH",desc:"+1,000 Per Click",debuff:""},
 {id:"overdrive",emoji:"⚡",name:"OVERDRIVE",desc:"ALL +25% (Click+Auto+Crit)",debuff:"⚠️ BUT Click ÷3"}
 ];
-
 const cloverCard={
-id:"clover",emoji:"🍀",name:"CLOVER",
-desc:"100% Crit Chance",
+id:"clover",emoji:"🍀",name:"CLOVER",desc:"100% Crit Chance",
 debuff:"⚠️ BUT -20x Crit Damage (minimum x1)"
 };
-
-/* FORMAT */
-function fmt(n){
-if(n<1000)return Math.floor(n).toString();
-if(n<10000)return n.toLocaleString("en-US",{maximumFractionDigits:0});
-const units=["","k","M","B","T","Qa","Qi"];
-let u=0,val=n;
-while(val>=1000&&u<units.length-1){val/=1000;u++}
-return (val>=100?val.toFixed(0):val>=10?val.toFixed(1):val.toFixed(2))
-.replace(/\.0+$/,"").replace(/(\.\d*?)0+$/,"$1")+units[u];
-}
-
-function capCritChance(value){
-return Math.max(0,Math.min(100,Number(value)||0));
-}
 
 /* MAIN MENU */
 function startGame(){
 document.getElementById("mainMenu").style.display="none";
 document.getElementById("main").style.display="flex";
 document.getElementById("bottomBar").style.display="flex";
-update();
-playClick();
+update();playClick();
 }
-
 function returnToMenu(){
 if(isChoosing)return;
 document.getElementById("main").style.display="none";
@@ -688,34 +592,20 @@ playClick();
 /* LOCAL TIME AND WEEKLY RESET */
 function getPhilippineDateParts(){
 let parts=new Intl.DateTimeFormat("en-US",{
-timeZone:"Asia/Manila",
-year:"numeric",month:"2-digit",day:"2-digit"
+timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit"
 }).formatToParts(new Date());
-
-let result={};
-parts.forEach(p=>result[p.type]=p.value);
-return {
-year:Number(result.year),
-month:Number(result.month),
-day:Number(result.day)
-};
+let result={};parts.forEach(p=>result[p.type]=p.value);
+return {year:Number(result.year),month:Number(result.month),day:Number(result.day)};
 }
-
 function getWeeklyKey(){
 let d=getPhilippineDateParts();
 let date=new Date(Date.UTC(d.year,d.month-1,d.day));
 let daysSinceSaturday=(date.getUTCDay()+1)%7;
 date.setUTCDate(date.getUTCDate()-daysSinceSaturday);
-
-return date.getUTCFullYear()+"-"+
-String(date.getUTCMonth()+1).padStart(2,"0")+"-"+
-String(date.getUTCDate()).padStart(2,"0");
+return date.getUTCFullYear()+"-"+String(date.getUTCMonth()+1).padStart(2,"0")+"-"+String(date.getUTCDate()).padStart(2,"0");
 }
-
 function checkWeeklyReset(){
-let currentWeek=getWeeklyKey();
-let savedWeek=localStorage.getItem(WEEK_KEY);
-
+let currentWeek=getWeeklyKey(),savedWeek=localStorage.getItem(WEEK_KEY);
 if(savedWeek!==currentWeek){
 localStorage.setItem(WEEK_KEY,currentWeek);
 localStorage.setItem(WEEK_SCORES_KEY,"[]");
@@ -724,147 +614,85 @@ localStorage.setItem(WEEK_SCORES_KEY,"[]");
 
 /* LEADERBOARD */
 let leaderboardTab="weekly";
-
 function getLeaderboard(){
-try{
-let data=JSON.parse(localStorage.getItem(LEADER_KEY));
-return Array.isArray(data)?data:[];
-}catch(e){return []}
+try{let data=JSON.parse(localStorage.getItem(LEADER_KEY));return Array.isArray(data)?data:[]}catch(e){return []}
 }
-
 function getWeeklyLeaderboard(){
 checkWeeklyReset();
-try{
-let data=JSON.parse(localStorage.getItem(WEEK_SCORES_KEY));
-return Array.isArray(data)?data:[];
-}catch(e){return []}
+try{let data=JSON.parse(localStorage.getItem(WEEK_SCORES_KEY));return Array.isArray(data)?data:[]}catch(e){return []}
 }
-
-function saveLeaderboard(data){
-localStorage.setItem(LEADER_KEY,JSON.stringify(data));
-}
-
-function saveWeeklyLeaderboard(data){
-localStorage.setItem(WEEK_SCORES_KEY,JSON.stringify(data));
-}
-
+function saveLeaderboard(data){localStorage.setItem(LEADER_KEY,JSON.stringify(data))}
+function saveWeeklyLeaderboard(data){localStorage.setItem(WEEK_SCORES_KEY,JSON.stringify(data))}
 function openLeaderboard(){
 checkWeeklyReset();
 document.getElementById("leaderboardModal").style.display="flex";
 document.getElementById("leaderMessage").innerText="";
-showLeaderboardTab("weekly");
-playClick();
+showLeaderboardTab("weekly");playClick();
 }
-
-function closeLeaderboard(){
-document.getElementById("leaderboardModal").style.display="none";
-playClick();
-}
-
+function closeLeaderboard(){document.getElementById("leaderboardModal").style.display="none";playClick()}
 function showLeaderboardTab(tab){
 leaderboardTab=tab;
 document.getElementById("weeklyTab").classList.toggle("active",tab==="weekly");
 document.getElementById("allTimeTab").classList.toggle("active",tab==="all");
 renderLeaderboard();
 }
-
 function renderLeaderboard(){
 checkWeeklyReset();
-
 let list=document.getElementById("leaderboardList");
-let entries=leaderboardTab==="weekly"
-?getWeeklyLeaderboard():getLeaderboard();
-
-entries.sort((a,b)=>b.score-a.score);
+let entries=leaderboardTab==="weekly"?getWeeklyLeaderboard():getLeaderboard();
+entries.sort((a,b)=>big(b.score)>big(a.score)?1:big(b.score)<big(a.score)?-1:0);
 list.innerHTML="";
-
 if(entries.length===0){
 let empty=document.createElement("p");
-empty.style.textAlign="center";
-empty.style.color="#aaa";
+empty.style.textAlign="center";empty.style.color="#aaa";
 empty.textContent="No players yet. Submit your score!";
-list.appendChild(empty);
-return;
+list.appendChild(empty);return;
 }
-
 entries.slice(0,10).forEach((player,index)=>{
-let div=document.createElement("div");
-div.className="leader-entry";
-
+let div=document.createElement("div");div.className="leader-entry";
 let name=document.createElement("span");
-name.textContent=
-(index===0?"🥇":index===1?"🥈":index===2?"🥉":"#"+(index+1))+
-" "+player.name;
-
-let points=document.createElement("b");
-points.textContent=fmt(player.score);
-
-div.appendChild(name);
-div.appendChild(points);
-list.appendChild(div);
+name.textContent=(index===0?"🥇":index===1?"🥈":index===2?"🥉":"#"+(index+1))+" "+player.name;
+let points=document.createElement("b");points.textContent=fmt(player.score);
+div.appendChild(name);div.appendChild(points);list.appendChild(div);
 });
 }
-
 function submitLeaderboardScore(){
 checkWeeklyReset();
-
 let name=document.getElementById("leaderName").value.trim();
-
 if(!name){
 document.getElementById("leaderMessage").innerText="Enter a player name first!";
-playError();
-return;
+playError();return;
 }
-
 name=name.slice(0,16);
-
-let all=getLeaderboard();
-let weekly=getWeeklyLeaderboard();
-
+let all=getLeaderboard(),weekly=getWeeklyLeaderboard();
 function updatePlayer(entries){
-let existing=entries.find(
-p=>p.name.toLowerCase()===name.toLowerCase()
-);
-
+let existing=entries.find(p=>p.name.toLowerCase()===name.toLowerCase());
 if(existing){
-existing.score=Math.max(Number(existing.score)||0,score);
-}else{
-entries.push({name:name,score:score});
+if(big(score)>big(existing.score))existing.score=score.toString();
+}else entries.push({name:name,score:score.toString()});
 }
+updatePlayer(all);updatePlayer(weekly);
+saveLeaderboard(all);saveWeeklyLeaderboard(weekly);
+document.getElementById("leaderMessage").innerText="✓ Your score has been recorded!";
+renderLeaderboard();playBuy();
 }
-
-updatePlayer(all);
-updatePlayer(weekly);
-
-saveLeaderboard(all);
-saveWeeklyLeaderboard(weekly);
-
-document.getElementById("leaderMessage").innerText=
-"✓ Your score has been recorded!";
-
-renderLeaderboard();
-playBuy();
-}
-
 setInterval(checkWeeklyReset,30000);
 
 /* MANUAL SAVE */
 function saveGame(){
 if(isChoosing){
-document.getElementById("saveStatus").innerText=
-"Finish choosing your chest card before saving.";
-playError();
-return;
+document.getElementById("saveStatus").innerText="Finish choosing your chest card before saving.";
+playError();return;
 }
-
 const saveData={
-score,coins,clickPower,autoPower,
-critChance,critDamage,autoCritChance,autoCritDamage,
+score:score.toString(),coins:coins.toString(),clickPower:clickPower.toString(),
+autoPower:autoPower.toString(),critChance,critDamage:critDamage.toString(),
+autoCritChance,autoCritDamage:autoCritDamage.toString(),
 buyAmount,normalChests,mythicalChests,
-nextChestAt,nextMythicalAt,
-prices,counts,cardClaimMode,soundOn
+nextChestAt:nextChestAt.toString(),nextMythicalAt:nextMythicalAt.toString(),
+prices:Object.fromEntries(Object.entries(prices).map(([k,v])=>[k,v.toString()])),
+counts,cardClaimMode,soundOn,soundVolume
 };
-
 try{
 localStorage.setItem(SAVE_KEY,JSON.stringify(saveData));
 document.getElementById("saveStatus").innerText="✓ Progress saved successfully!";
@@ -875,37 +703,26 @@ document.getElementById("saveStatus").innerText="Unable to save. Storage may be 
 playError();
 }
 }
-
 function loadGame(){
 try{
-const saved=localStorage.getItem(SAVE_KEY);
-if(!saved)return;
-
+const saved=localStorage.getItem(SAVE_KEY);if(!saved)return;
 const data=JSON.parse(saved);
-
-score=Number(data.score)||0;
-coins=Number(data.coins)||0;
-clickPower=Number(data.clickPower)||1;
-autoPower=Number(data.autoPower)||0;
-
-critChance=capCritChance(data.critChance);
-critDamage=Number(data.critDamage)||2;
-autoCritChance=capCritChance(data.autoCritChance);
-autoCritDamage=Number(data.autoCritDamage)||2;
-
+score=big(data.score);coins=big(data.coins);
+clickPower=big(data.clickPower)||1n;autoPower=big(data.autoPower);
+critChance=capCritChance(data.critChance);critDamage=big(data.critDamage)||2n;
+autoCritChance=capCritChance(data.autoCritChance);autoCritDamage=big(data.autoCritDamage)||2n;
 buyAmount=[1,10,100].includes(Number(data.buyAmount))?Number(data.buyAmount):1;
-normalChests=Number(data.normalChests)||0;
-mythicalChests=Number(data.mythicalChests)||0;
-
-nextChestAt=Number(data.nextChestAt)||50000;
-nextMythicalAt=Number(data.nextMythicalAt)||1000000;
-
-if(data.prices&&typeof data.prices==="object")prices={...initialPrices,...data.prices};
+normalChests=Number(data.normalChests)||0;mythicalChests=Number(data.mythicalChests)||0;
+nextChestAt=big(data.nextChestAt)||50000n;
+nextMythicalAt=big(data.nextMythicalAt)||1000000n;
+if(data.prices&&typeof data.prices==="object"){
+prices={...initialPrices};
+Object.keys(initialPrices).forEach(k=>{if(data.prices[k]!==undefined)prices[k]=big(data.prices[k])});
+}
 if(data.counts&&typeof data.counts==="object")counts={...counts,...data.counts};
-
 cardClaimMode=data.cardClaimMode==="automatic"?"automatic":"manual";
 soundOn=data.soundOn!==false;
-
+soundVolume=Math.max(0,Math.min(100,Number(data.soundVolume??70)));
 document.getElementById("saveStatus").innerText="✓ Saved progress loaded.";
 }catch(error){
 document.getElementById("saveStatus").innerText="Could not load saved progress.";
@@ -914,13 +731,14 @@ document.getElementById("saveStatus").innerText="Could not load saved progress."
 
 /* SOUND */
 function playSound(freq,duration,type="sine",volume=.05){
-if(!soundOn)return;
+if(!soundOn||soundVolume<=0)return;
 try{
 if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
 let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
 osc.connect(gain);gain.connect(audioCtx.destination);
 osc.type=type;osc.frequency.value=freq;
-gain.gain.setValueAtTime(volume,audioCtx.currentTime);
+let finalVolume=volume*(soundVolume/100);
+gain.gain.setValueAtTime(finalVolume,audioCtx.currentTime);
 gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
 osc.start();osc.stop(audioCtx.currentTime+duration);
 }catch(e){}
@@ -932,23 +750,24 @@ function playBuy(){playSound(660,.09);setTimeout(()=>playSound(990,.12),70)}
 function playError(){playSound(180,.08)}
 function playLevelUp(){
 playSound(523,.15);setTimeout(()=>playSound(659,.15),120);
-setTimeout(()=>playSound(784,.25),240)
+setTimeout(()=>playSound(784,.25),240);
 }
 function playMythical(){
 playSound(523,.2);setTimeout(()=>playSound(659,.2),150);
-setTimeout(()=>playSound(784,.2),300);
-setTimeout(()=>playSound(1046,.4),450)
+setTimeout(()=>playSound(784,.2),300);setTimeout(()=>playSound(1046,.4),450);
 }
 function playShuffle(){
 playSound(300,.08);setTimeout(()=>playSound(400,.08),150);
-setTimeout(()=>playSound(500,.08),300)
+setTimeout(()=>playSound(500,.08),300);
 }
-
 function toggleSound(){
 soundOn=!soundOn;
 document.getElementById("soundToggleBtn").innerText=soundOn?"ON 🔊":"OFF 🔇";
 }
-
+function setSoundVolume(value){
+soundVolume=Math.max(0,Math.min(100,Number(value)||0));
+document.getElementById("soundVolumeText").innerText=soundVolume+"%";
+}
 function setCardMode(mode){
 if(isChoosing)return;
 cardClaimMode=mode;
@@ -958,18 +777,13 @@ document.getElementById("modeDescription").innerText=
 mode==="manual"?"Choose one card manually for every chest.":"Cards are randomly selected and applied automatically.";
 playClick();
 }
-
 function openSettings(){
 if(isChoosing)return;
 settingsFromMenu=document.getElementById("mainMenu").style.display!=="none";
 document.getElementById("settingsModal").style.display="flex";
 playClick();
 }
-
-function closeSettings(){
-document.getElementById("settingsModal").style.display="none";
-playClick();
-}
+function closeSettings(){document.getElementById("settingsModal").style.display="none";playClick()}
 
 /* CHESTS */
 function showChestNotif(isMythical){
@@ -983,120 +797,65 @@ notif.classList.remove("mythical");
 }
 notif.style.display="block";
 }
-function hideChestNotif(){
-document.getElementById("chestNotif").style.display="none";
-}
-function hideBottomUI(){
-document.getElementById("bottomBar").style.display="none";
-hideChestNotif();
-}
+function hideChestNotif(){document.getElementById("chestNotif").style.display="none"}
+function hideBottomUI(){document.getElementById("bottomBar").style.display="none";hideChestNotif()}
 function showBottomUI(){
 document.getElementById("bottomBar").style.display="flex";
 if(normalChests+mythicalChests>0)document.getElementById("chestNotif").style.display="block";
 }
-
 function openChestMenu(){
 if(isChoosing)return;
 hideChestNotif();
-
 if(normalChests===0&&mythicalChests===0){
-document.getElementById("message").innerText=
-"No chests yet! Reach "+fmt(nextChestAt)+" to earn one!";
+document.getElementById("message").innerText="No chests yet! Reach "+fmt(nextChestAt)+" to earn one!";
 playError();return;
 }
-refreshChestMenu();
-document.getElementById("chestModal").style.display="flex";
-playClick();
+refreshChestMenu();document.getElementById("chestModal").style.display="flex";playClick();
 }
-
 function refreshChestMenu(){
-document.getElementById("chestMenuText").innerText=
-"You have "+normalChests+" normal + "+mythicalChests+" mythical";
+document.getElementById("chestMenuText").innerText="You have "+normalChests+" normal + "+mythicalChests+" mythical";
 document.getElementById("normalChestCount").innerText="Owned: "+normalChests;
 document.getElementById("mythChestCount").innerText="Owned: "+mythicalChests;
 }
-
-function closeChestMenu(){
-document.getElementById("chestModal").style.display="none";
-}
-
+function closeChestMenu(){document.getElementById("chestModal").style.display="none"}
 function openNormalChest(){startChestClaim("normal",1)}
 function openMythicalChest(){startChestClaim("mythical",1)}
-
-function claimFromSettings(type,amount){
-if(isChoosing)return;
-startChestClaim(type,amount);
-}
+function claimFromSettings(type,amount){if(isChoosing)return;startChestClaim(type,amount)}
 
 /* SELL CHESTS */
 function sellChests(type,amount){
 if(isChoosing)return;
-
-let owned=type==="normal"?normalChests:mythicalChests;
-
-if(owned<=0){
-playError();
-return;
-}
-
-let quantity=amount==="all"?owned:1;
-let reward=type==="normal"?20:100;
-
-if(type==="normal")normalChests-=quantity;
-else mythicalChests-=quantity;
-
-let totalReward=quantity*reward;
-clickPower+=totalReward;
-
-document.getElementById("message").innerText=
-"Sold "+quantity+" "+type+" chest(s)! +"+
-fmt(totalReward)+" Click Power!";
-
-refreshChestMenu();
-update();
-playBuy();
-}
-
-function startChestClaim(type,amount){
-if(isChoosing){playError();return}
-
 let owned=type==="normal"?normalChests:mythicalChests;
 if(owned<=0){playError();return}
-
+let quantity=amount==="all"?owned:1;
+let reward=type==="normal"?20n:100n;
+if(type==="normal")normalChests-=quantity;else mythicalChests-=quantity;
+let totalReward=BigInt(quantity)*reward;
+clickPower+=totalReward;
+document.getElementById("message").innerText="Sold "+quantity+" "+type+" chest(s)! +"+fmt(totalReward)+" Click Power!";
+refreshChestMenu();update();playBuy();
+}
+function startChestClaim(type,amount){
+if(isChoosing){playError();return}
+let owned=type==="normal"?normalChests:mythicalChests;
+if(owned<=0){playError();return}
 let quantity=amount==="all"?owned:Math.min(amount,owned);
 if(quantity<=0)return;
-
-if(type==="normal")normalChests-=quantity;
-else mythicalChests-=quantity;
-
+if(type==="normal")normalChests-=quantity;else mythicalChests-=quantity;
 chestQueue=Array(quantity).fill(type);
-currentChestType=null;
-pendingBuff=null;
-pendingMythBuff=null;
-
-closeChestMenu();
-document.getElementById("settingsModal").style.display="none";
-hideChestNotif();
-
-update();
-
-if(cardClaimMode==="automatic"){
-processAutomaticQueue();
-}else{
-isChoosing=true;
-processNextManualChest();
+currentChestType=null;pendingBuff=null;pendingMythBuff=null;
+closeChestMenu();document.getElementById("settingsModal").style.display="none";
+hideChestNotif();update();
+if(cardClaimMode==="automatic")processAutomaticQueue();
+else{isChoosing=true;processNextManualChest()}
 }
-}
-
 function shuffleCards(pool){
 let cards=[...pool];
 for(let i=cards.length-1;i>0;i--){
-let j=Math.floor(Math.random()*(i+1));
-[cards[i],cards[j]]=[cards[j],cards[i]];
+let j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];
 }
 return cards.slice(0,3);
 }
-
 function getMythicalChoices(){
 let choices=shuffleCards(mythicalPool);
 if(Math.random()<.001){
@@ -1108,237 +867,141 @@ return choices;
 
 /* CARD EFFECTS */
 function applyNormalBuff(buff){
-if(buff.id==="god")clickPower=Math.floor(clickPower*1.25);
-if(buff.id==="nuke")critDamage+=2;
-if(buff.id==="factory")autoPower+=20;
-if(buff.id==="titan")clickPower+=50;
-
+if(buff.id==="god")clickPower=multiplyBig(clickPower,125n,100n);
+if(buff.id==="nuke")critDamage+=2n;
+if(buff.id==="factory")autoPower+=20n;
+if(buff.id==="titan")clickPower+=50n;
 if(buff.id==="greed"){
-clickPower=Math.max(1,clickPower-20);
-autoPower=Math.floor(autoPower*1.1)+5;
-critDamage=Math.max(1,Math.floor(critDamage*1.1));
-autoCritDamage=Math.max(1,Math.floor(autoCritDamage*1.1));
+clickPower=clickPower>20n?clickPower-20n:1n;
+autoPower=multiplyBig(autoPower,110n,100n)+5n;
+critDamage=multiplyBig(critDamage,110n,100n);
+autoCritDamage=multiplyBig(autoCritDamage,110n,100n);
+if(critDamage<1n)critDamage=1n;
+if(autoCritDamage<1n)autoCritDamage=1n;
 }
 }
-
 function applyMythicalBuff(buff){
-if(buff.id==="godmode")clickPower=Math.floor(clickPower*2);
-if(buff.id==="infinity")autoPower=Math.floor(autoPower*2)+25;
-if(buff.id==="critgod")critDamage+=5;
-if(buff.id==="diamond")clickPower+=1000;
-
+if(buff.id==="godmode")clickPower*=2n;
+if(buff.id==="infinity")autoPower=autoPower*2n+25n;
+if(buff.id==="critgod")critDamage+=5n;
+if(buff.id==="diamond")clickPower+=1000n;
 if(buff.id==="overdrive"){
-clickPower=Math.floor(clickPower*1.25);
-autoPower=Math.floor(autoPower*1.25);
-critDamage=Math.max(1,Math.floor(critDamage*1.25));
-autoCritDamage=Math.max(1,Math.floor(autoCritDamage*1.25));
-clickPower=Math.max(1,Math.floor(clickPower/3));
+clickPower=multiplyBig(clickPower,125n,100n);
+autoPower=multiplyBig(autoPower,125n,100n);
+critDamage=multiplyBig(critDamage,125n,100n);
+autoCritDamage=multiplyBig(autoCritDamage,125n,100n);
+clickPower=clickPower/3n;
+if(clickPower<1n)clickPower=1n;
+if(critDamage<1n)critDamage=1n;
+if(autoCritDamage<1n)autoCritDamage=1n;
 }
-
 if(buff.id==="clover"){
 critChance=100;
-critDamage=Math.max(1,critDamage-20);
+critDamage=critDamage>20n?critDamage-20n:1n;
 }
 }
-
 function applyCard(type,buff){
-if(type==="normal")applyNormalBuff(buff);
-else applyMythicalBuff(buff);
-
+if(type==="normal")applyNormalBuff(buff);else applyMythicalBuff(buff);
 document.getElementById("message").innerText=
-(type==="mythical"?"MYTHICAL! ":"YOU GOT ")+
-buff.name+" - "+buff.desc+(buff.debuff?" "+buff.debuff:"");
+(type==="mythical"?"MYTHICAL! ":"YOU GOT ")+buff.name+" - "+buff.desc+(buff.debuff?" "+buff.debuff:"");
 }
 
 /* AUTOMATIC CLAIM */
 function processAutomaticQueue(){
 isChoosing=false;
-
 while(chestQueue.length>0){
 let type=chestQueue.shift();
 let choices=type==="normal"?shuffleCards(buffPool):getMythicalChoices();
 let selected=choices[Math.floor(Math.random()*choices.length)];
 applyCard(type,selected);
 }
-
-currentChestType=null;
-pendingBuff=null;
-pendingMythBuff=null;
-
-playBuy();
-update();
-showBottomUI();
+currentChestType=null;pendingBuff=null;pendingMythBuff=null;
+playBuy();update();showBottomUI();
 }
 
 /* MANUAL CLAIM */
 function processNextManualChest(){
-if(chestQueue.length===0){
-finishChestQueue();
-return;
-}
-
-currentChestType=chestQueue[0];
-pendingBuff=null;
-pendingMythBuff=null;
-playShuffle();
-
+if(chestQueue.length===0){finishChestQueue();return}
+currentChestType=chestQueue[0];pendingBuff=null;pendingMythBuff=null;playShuffle();
 if(currentChestType==="normal"){
 document.getElementById("choiceTitle").innerText="🎁 CHOOSE ONE CARD";
 document.getElementById("choiceText").innerText="Pick one card out of three!";
 document.getElementById("collectBtn").style.display="none";
-
 let container=document.getElementById("cardsContainer");
 container.innerHTML="";
 shuffleCards(buffPool).forEach(card=>container.appendChild(createCardElement(card,false)));
-
 document.getElementById("choiceModal").style.display="flex";
 document.getElementById("mythicalModal").style.display="none";
 }else{
 document.getElementById("mythicalTitle").innerText="✨ CHOOSE ONE CARD";
 document.getElementById("mythicalText").innerText="Pick one legendary card out of three!";
 document.getElementById("collectMythBtn").style.display="none";
-
 let container=document.getElementById("mythicalContainer");
 container.innerHTML="";
 getMythicalChoices().forEach(card=>container.appendChild(createCardElement(card,true)));
-
 document.getElementById("mythicalModal").style.display="flex";
 document.getElementById("choiceModal").style.display="none";
 }
 }
-
 function finishChestQueue(){
-isChoosing=false;
-currentChestType=null;
-pendingBuff=null;
-pendingMythBuff=null;
-
+isChoosing=false;currentChestType=null;pendingBuff=null;pendingMythBuff=null;
 document.getElementById("choiceModal").style.display="none";
 document.getElementById("mythicalModal").style.display="none";
 document.getElementById("message").innerText="🎁 All selected chest rewards collected!";
-
-update();
-showBottomUI();
+update();showBottomUI();
 }
-
 function chooseCard(card,element,isMythical){
 if(!isChoosing)return;
-
-if((isMythical&&currentChestType!=="mythical")||
-(!isMythical&&currentChestType!=="normal"))return;
-
-if(isMythical)pendingMythBuff=card;
-else pendingBuff=card;
-
-let container=document.getElementById(
-isMythical?"mythicalContainer":"cardsContainer"
-);
-
+if((isMythical&&currentChestType!=="mythical")||(!isMythical&&currentChestType!=="normal"))return;
+if(isMythical)pendingMythBuff=card;else pendingBuff=card;
+let container=document.getElementById(isMythical?"mythicalContainer":"cardsContainer");
 [...container.children].forEach(child=>{
-child.classList.remove("selected");
-child.classList.add("not-selected");
+child.classList.remove("selected");child.classList.add("not-selected");
 });
-
-element.classList.remove("not-selected");
-element.classList.add("selected");
-
-document.getElementById(
-isMythical?"mythicalText":"choiceText"
-).innerText="Selected: "+card.name+"!";
-
-document.getElementById(
-isMythical?"collectMythBtn":"collectBtn"
-).style.display="block";
-
+element.classList.remove("not-selected");element.classList.add("selected");
+document.getElementById(isMythical?"mythicalText":"choiceText").innerText="Selected: "+card.name+"!";
+document.getElementById(isMythical?"collectMythBtn":"collectBtn").style.display="block";
 playClick();
 }
-
 function createCardElement(card,isMythical){
 let div=document.createElement("div");
 div.className=isMythical?"myth-card":"card";
-
 if(card.id==="clover")div.classList.add("clover-card");
-
-div.innerHTML=
-`<div class="emoji">${card.emoji}</div>
-<b>${card.name}</b>
-<p>${card.desc}</p>
-<span class="debuff">${card.debuff||""}</span>`;
-
+div.innerHTML=`<div class="emoji">${card.emoji}</div><b>${card.name}</b><p>${card.desc}</p><span class="debuff">${card.debuff||""}</span>`;
 div.addEventListener("click",()=>chooseCard(card,div,isMythical));
 return div;
 }
-
 function collectCard(){
 if(!pendingBuff||currentChestType!=="normal")return;
-
-let buff=pendingBuff;
-applyCard("normal",buff);
-pendingBuff=null;
-
-playBuy();
-chestQueue.shift();
-update();
-processNextManualChest();
+let buff=pendingBuff;applyCard("normal",buff);pendingBuff=null;
+playBuy();chestQueue.shift();update();processNextManualChest();
 }
-
 function collectMythCard(){
 if(!pendingMythBuff||currentChestType!=="mythical")return;
-
-let buff=pendingMythBuff;
-applyCard("mythical",buff);
-pendingMythBuff=null;
-
-playMythical();
-chestQueue.shift();
-update();
-processNextManualChest();
+let buff=pendingMythBuff;applyCard("mythical",buff);pendingMythBuff=null;
+playMythical();chestQueue.shift();update();processNextManualChest();
 }
 
 /* UPDATE DISPLAY */
 function update(){
 critChance=capCritChance(critChance);
 autoCritChance=capCritChance(autoCritChance);
-
 let gotNewChest=false,gotMythical=false;
-
-while(score>=nextChestAt){
-normalChests++;
-nextChestAt+=50000;
-gotNewChest=true;
-}
-
-while(score>=nextMythicalAt){
-mythicalChests++;
-nextMythicalAt+=1000000;
-gotMythical=true;
-}
-
+while(score>=nextChestAt){normalChests++;nextChestAt+=50000n;gotNewChest=true}
+while(score>=nextMythicalAt){mythicalChests++;nextMythicalAt+=1000000n;gotMythical=true}
 document.getElementById("score").innerText="Score: "+fmt(score);
 document.getElementById("coins").innerText="Coins: "+fmt(coins);
-document.getElementById("power").innerText=
-"Per Click: "+fmt(clickPower)+" | Auto: "+fmt(autoPower)+"/sec";
-
-document.getElementById("critInfo").innerText=
-"CRIT: "+critChance.toFixed(1)+"% Chance | x"+fmt(critDamage)+" Damage";
-
-document.getElementById("autoCritInfo").innerText=
-"AUTO CRIT: "+autoCritChance.toFixed(1)+"% Chance | x"+fmt(autoCritDamage)+" Damage";
-
-document.getElementById("chestInfo").innerText=
-"🎁 Chests: "+normalChests+" | ✨ Mythical: "+mythicalChests+
-" | Next Chest at "+fmt(nextChestAt);
-
+document.getElementById("power").innerText="Per Click: "+fmt(clickPower)+" | Auto: "+fmt(autoPower)+"/sec";
+document.getElementById("critInfo").innerText="CRIT: "+critChance.toFixed(1)+"% Chance | x"+fmt(critDamage)+" Damage";
+document.getElementById("autoCritInfo").innerText="AUTO CRIT: "+autoCritChance.toFixed(1)+"% Chance | x"+fmt(autoCritDamage)+" Damage";
+document.getElementById("chestInfo").innerText="🎁 Chests: "+normalChests+" | ✨ Mythical: "+mythicalChests+" | Next Chest at "+fmt(nextChestAt);
 document.getElementById("settingsNormalCount").innerText=normalChests;
 document.getElementById("settingsMythCount").innerText=mythicalChests;
-document.getElementById("settingsChestCount").innerText=
-normalChests+" normal + "+mythicalChests+" mythical";
-
+document.getElementById("settingsChestCount").innerText=normalChests+" normal + "+mythicalChests+" mythical";
 document.getElementById("claimNormalOne").disabled=normalChests<1||isChoosing;
 document.getElementById("claimNormalAll").disabled=normalChests<1||isChoosing;
 document.getElementById("claimMythOne").disabled=mythicalChests<1||isChoosing;
 document.getElementById("claimMythAll").disabled=mythicalChests<1||isChoosing;
-
 document.getElementById("price1").innerText=fmt(getTotalCost(prices.double));
 document.getElementById("price2").innerText=fmt(getTotalCost(prices.triple));
 document.getElementById("price3").innerText=fmt(getTotalCost(prices.mega));
@@ -1347,18 +1010,15 @@ document.getElementById("priceCritChance").innerText=fmt(getTotalCost(prices.cri
 document.getElementById("priceCritDmg").innerText=fmt(getTotalCost(prices.critDmg));
 document.getElementById("priceAutoCritChance").innerText=fmt(getTotalCost(prices.autoCritChance));
 document.getElementById("priceAutoCritDmg").innerText=fmt(getTotalCost(prices.autoCritDmg));
-
-document.getElementById("desc1").innerText="Each click = +"+fmt(buyAmount);
-document.getElementById("desc2").innerText="Each click = +"+fmt(4*buyAmount);
-document.getElementById("desc3").innerText="Each click = +"+fmt(10*buyAmount);
+document.getElementById("desc1").innerText="Each click = +"+fmt(BigInt(buyAmount));
+document.getElementById("desc2").innerText="Each click = +"+fmt(4n*BigInt(buyAmount));
+document.getElementById("desc3").innerText="Each click = +"+fmt(10n*BigInt(buyAmount));
 document.getElementById("descCritChance").innerText="+"+(0.1*buyAmount).toFixed(1)+"% Crit Chance";
 document.getElementById("descCritDmg").innerText="+"+buyAmount+"x Crit Damage";
-document.getElementById("descAuto").innerText="+"+fmt(5*buyAmount)+" per second";
+document.getElementById("descAuto").innerText="+"+fmt(5n*BigInt(buyAmount))+" per second";
 document.getElementById("descAutoCritChance").innerText="+"+(0.1*buyAmount).toFixed(1)+"% Auto Crit Chance";
 document.getElementById("descAutoCritDmg").innerText="+"+buyAmount+"x Auto Crit Damage";
-
 document.querySelectorAll(".buyLabel").forEach(el=>el.innerText=buyAmount);
-
 document.getElementById("count1").innerText=counts.double;
 document.getElementById("count2").innerText=counts.triple;
 document.getElementById("count3").innerText=counts.mega;
@@ -1367,42 +1027,29 @@ document.getElementById("countCritChance").innerText=counts.critChance;
 document.getElementById("countCritDmg").innerText=counts.critDmg;
 document.getElementById("countAutoCritChance").innerText=counts.autoCritChance;
 document.getElementById("countAutoCritDmg").innerText=counts.autoCritDmg;
-
 document.getElementById("soundToggleBtn").innerText=soundOn?"ON 🔊":"OFF 🔇";
+document.getElementById("soundVolumeSlider").value=soundVolume;
+document.getElementById("soundVolumeText").innerText=soundVolume+"%";
 document.getElementById("manualModeBtn").classList.toggle("active",cardClaimMode==="manual");
 document.getElementById("autoModeBtn").classList.toggle("active",cardClaimMode==="automatic");
-
-document.getElementById("modeDescription").innerText=
-cardClaimMode==="manual"
-?"Choose one card manually for every chest."
-:"Cards are randomly selected and applied automatically.";
-
+document.getElementById("modeDescription").innerText=cardClaimMode==="manual"?"Choose one card manually for every chest.":"Cards are randomly selected and applied automatically.";
 if(gotMythical){
 document.getElementById("message").innerText="✨ NEW MYTHICAL CHEST!";
-playMythical();
-showChestNotif(true);
+playMythical();showChestNotif(true);
 }else if(gotNewChest){
 document.getElementById("message").innerText="🎁 NEW CHEST! Open it at bottom!";
-playLevelUp();
-showChestNotif(false);
+playLevelUp();showChestNotif(false);
 }
-
 let total=normalChests+mythicalChests;
-let chestBtn=document.getElementById("chestBtn");
-let badge=document.getElementById("chestBadge");
-
+let chestBtn=document.getElementById("chestBtn"),badge=document.getElementById("chestBadge");
 if(total>0){
 chestBtn.disabled=false;
 chestBtn.className=mythicalChests>0?"bottomBtn has-mythical":"bottomBtn has-chest";
-badge.style.display="flex";
-badge.innerText=total;
+badge.style.display="flex";badge.innerText=total;
 }else{
-chestBtn.disabled=true;
-chestBtn.className="bottomBtn";
-badge.style.display="none";
-hideChestNotif();
+chestBtn.disabled=true;chestBtn.className="bottomBtn";
+badge.style.display="none";hideChestNotif();
 }
-
 refreshChestMenu();
 }
 
@@ -1414,173 +1061,96 @@ document.getElementById("amt10").className=n===10?"active":"";
 document.getElementById("amt100").className=n===100?"active":"";
 update();
 }
-
 function getTotalCost(basePrice){
-let total=0,temp=basePrice;
-for(let i=0;i<buyAmount;i++){
-total+=temp;
-temp=Math.floor(temp*1.5);
-}
+let total=0n,temp=big(basePrice);
+for(let i=0;i<buyAmount;i++){total+=temp;temp=multiplyBig(temp,3n,2n)}
 return total;
 }
-
 function buy(type){
 let totalCost=getTotalCost(prices[type]);
-
 if(coins>=totalCost){
 coins-=totalCost;
-
 for(let i=0;i<buyAmount;i++){
-clickPower+=powerUps[type];
-counts[type]++;
-prices[type]=Math.floor(prices[type]*1.5);
+clickPower+=powerUps[type];counts[type]++;
+prices[type]=multiplyBig(prices[type],3n,2n);
 }
-
 playBuy();
-document.getElementById("message").innerText=
-"Bought x"+buyAmount+"! Per click = "+fmt(clickPower);
+document.getElementById("message").innerText="Bought x"+buyAmount+"! Per click = "+fmt(clickPower);
 update();
 }else{
-playError();
-document.getElementById("message").innerText=
-"Need "+fmt(totalCost)+" coins for x"+buyAmount+"!";
+playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins for x"+buyAmount+"!";
 }
 }
-
 function buyCritChance(){
 let totalCost=getTotalCost(prices.critChance);
-
 if(coins>=totalCost){
 coins-=totalCost;
-
 for(let i=0;i<buyAmount;i++){
 critChance=capCritChance(Math.round((critChance+.1)*10)/10);
-counts.critChance++;
-prices.critChance=Math.floor(prices.critChance*1.5);
+counts.critChance++;prices.critChance=multiplyBig(prices.critChance,3n,2n);
 }
-
-playBuy();
-document.getElementById("message").innerText="Crit Chance UP! Now "+critChance.toFixed(1)+"%";
-update();
-}else{
-playError();
-document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!";
+playBuy();document.getElementById("message").innerText="Crit Chance UP! Now "+critChance.toFixed(1)+"%";update();
+}else{playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!"}
 }
-}
-
 function buyCritDamage(){
 let totalCost=getTotalCost(prices.critDmg);
-
 if(coins>=totalCost){
 coins-=totalCost;
-
 for(let i=0;i<buyAmount;i++){
-critDamage++;
-counts.critDmg++;
-prices.critDmg=Math.floor(prices.critDmg*1.5);
+critDamage++;counts.critDmg++;prices.critDmg=multiplyBig(prices.critDmg,3n,2n);
 }
-
-playBuy();
-document.getElementById("message").innerText="Crit Damage UP! Now x"+fmt(critDamage);
-update();
-}else{
-playError();
-document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!";
+playBuy();document.getElementById("message").innerText="Crit Damage UP! Now x"+fmt(critDamage);update();
+}else{playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!"}
 }
-}
-
 function buyAuto(){
 let totalCost=getTotalCost(prices.auto);
-
 if(coins>=totalCost){
 coins-=totalCost;
-
 for(let i=0;i<buyAmount;i++){
-autoPower+=5;
-counts.auto++;
-prices.auto=Math.floor(prices.auto*1.5);
+autoPower+=5n;counts.auto++;prices.auto=multiplyBig(prices.auto,3n,2n);
 }
-
-playBuy();
-document.getElementById("message").innerText="Auto ON! +"+fmt(autoPower)+"/sec";
-update();
-}else{
-playError();
-document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!";
+playBuy();document.getElementById("message").innerText="Auto ON! +"+fmt(autoPower)+"/sec";update();
+}else{playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!"}
 }
-}
-
 function buyAutoCritChance(){
 let totalCost=getTotalCost(prices.autoCritChance);
-
 if(coins>=totalCost){
 coins-=totalCost;
-
 for(let i=0;i<buyAmount;i++){
 autoCritChance=capCritChance(Math.round((autoCritChance+.1)*10)/10);
-counts.autoCritChance++;
-prices.autoCritChance=Math.floor(prices.autoCritChance*1.5);
+counts.autoCritChance++;prices.autoCritChance=multiplyBig(prices.autoCritChance,3n,2n);
 }
-
-playBuy();
-document.getElementById("message").innerText="Auto Crit Chance UP! Now "+autoCritChance.toFixed(1)+"%";
-update();
-}else{
-playError();
-document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!";
+playBuy();document.getElementById("message").innerText="Auto Crit Chance UP! Now "+autoCritChance.toFixed(1)+"%";update();
+}else{playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!"}
 }
-}
-
 function buyAutoCritDamage(){
 let totalCost=getTotalCost(prices.autoCritDmg);
-
 if(coins>=totalCost){
 coins-=totalCost;
-
 for(let i=0;i<buyAmount;i++){
-autoCritDamage++;
-counts.autoCritDmg++;
-prices.autoCritDmg=Math.floor(prices.autoCritDmg*1.5);
+autoCritDamage++;counts.autoCritDmg++;prices.autoCritDmg=multiplyBig(prices.autoCritDmg,3n,2n);
 }
-
-playBuy();
-document.getElementById("message").innerText="Auto Crit Damage UP! Now x"+fmt(autoCritDamage);
-update();
-}else{
-playError();
-document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!";
-}
+playBuy();document.getElementById("message").innerText="Auto Crit Damage UP! Now x"+fmt(autoCritDamage);update();
+}else{playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!"}
 }
 
 /* COOKIE CLICK */
 function clickMe(event){
 if(isChoosing)return;
-
 let isCrit=Math.random()*100<critChance;
 let gain=clickPower;
 if(isCrit)gain=clickPower*critDamage;
-
-score+=gain;
-coins+=gain;
-update();
-
-if(isCrit)playCrit();
-else playClick();
-
+score+=gain;coins+=gain;update();
+if(isCrit)playCrit();else playClick();
 let btn=document.getElementById("clickBtn");
-btn.classList.remove("cookie-bounce","crit-hit");
-void btn.offsetWidth;
+btn.classList.remove("cookie-bounce","crit-hit");void btn.offsetWidth;
 btn.classList.add(isCrit?"crit-hit":"cookie-bounce");
-
 let span=document.createElement("div");
 span.innerText=isCrit?"CRIT! +"+fmt(gain):"+"+fmt(gain);
 span.className=isCrit?"float-crit":"float-text";
-span.style.left=(event.clientX-20)+"px";
-span.style.top=(event.clientY-20)+"px";
-document.body.appendChild(span);
-setTimeout(()=>span.remove(),900);
+span.style.left=(event.clientX-20)+"px";span.style.top=(event.clientY-20)+"px";
+document.body.appendChild(span);setTimeout(()=>span.remove(),900);
 }
-
 function showAutoPopup(gain,isCrit){
 let rect=document.getElementById("clickBtn").getBoundingClientRect();
 let span=document.createElement("div");
@@ -1588,28 +1158,23 @@ span.innerText=isCrit?"AUTO CRIT! +"+fmt(gain):"+"+fmt(gain);
 span.className=isCrit?"float-auto-crit":"float-auto";
 span.style.left=(rect.left+Math.random()*100-20)+"px";
 span.style.top=(rect.top+Math.random()*30)+"px";
-document.body.appendChild(span);
-setTimeout(()=>span.remove(),900);
+document.body.appendChild(span);setTimeout(()=>span.remove(),900);
 }
 
 /* SHOP MODAL */
 function openShop(){
 if(isChoosing)return;
 document.getElementById("shopModal").style.display="flex";
-hideBottomUI();
-playClick();
+hideBottomUI();playClick();
 }
-
 function closeShop(){
 document.getElementById("shopModal").style.display="none";
-showBottomUI();
-playClick();
+showBottomUI();playClick();
 }
 
 /* RESET GAME */
 function resetGame(){
 if(isChoosing){playError();return}
-
 if(!confirm(
 "RESET COOKIE VOID?\n\n"+
 "This will erase your score, coins, upgrades, and chest progress.\n"+
@@ -1617,67 +1182,37 @@ if(!confirm(
 "Your leaderboard rankings will NOT be deleted.\n\n"+
 "This action cannot be undone."
 ))return;
-
-score=0;coins=0;clickPower=1;autoPower=0;
-critChance=0;critDamage=2;
-autoCritChance=0;autoCritDamage=2;
-buyAmount=1;
-
-normalChests=0;mythicalChests=0;
-nextChestAt=50000;nextMythicalAt=1000000;
-
+score=0n;coins=0n;clickPower=1n;autoPower=0n;
+critChance=0;critDamage=2n;autoCritChance=0;autoCritDamage=2n;
+buyAmount=1;normalChests=0;mythicalChests=0;
+nextChestAt=50000n;nextMythicalAt=1000000n;
 prices={...initialPrices};
-counts={
-double:0,triple:0,mega:0,auto:0,
-critChance:0,critDmg:0,
-autoCritChance:0,autoCritDmg:0
-};
-
-chestQueue=[];
-currentChestType=null;
-isChoosing=false;
-pendingBuff=null;
-pendingMythBuff=null;
-
+counts={double:0,triple:0,mega:0,auto:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0};
+chestQueue=[];currentChestType=null;isChoosing=false;pendingBuff=null;pendingMythBuff=null;
 localStorage.removeItem(SAVE_KEY);
-
 document.getElementById("settingsModal").style.display="none";
 document.getElementById("chestModal").style.display="none";
 document.getElementById("shopModal").style.display="none";
 document.getElementById("choiceModal").style.display="none";
 document.getElementById("mythicalModal").style.display="none";
-
 document.getElementById("collectBtn").style.display="none";
 document.getElementById("collectMythBtn").style.display="none";
-
 document.getElementById("amt1").className="active";
 document.getElementById("amt10").className="";
 document.getElementById("amt100").className="";
-
 document.getElementById("message").innerText="Game has been reset!";
 document.getElementById("saveStatus").innerText="No saved progress.";
-
-hideChestNotif();
-showBottomUI();
-update();
-playLevelUp();
+hideChestNotif();showBottomUI();update();playLevelUp();
 }
 
 /* AUTO CLICKER */
 setInterval(function(){
 if(isChoosing)return;
-
-if(autoPower>0){
+if(autoPower>0n){
 let isAutoCrit=Math.random()*100<autoCritChance;
 let gain=autoPower;
-
 if(isAutoCrit)gain=autoPower*autoCritDamage;
-
-score+=gain;
-coins+=gain;
-
-showAutoPopup(gain,isAutoCrit);
-
+score+=gain;coins+=gain;showAutoPopup(gain,isAutoCrit);
 if(isAutoCrit)playAutoCrit();
 update();
 }
@@ -1687,11 +1222,9 @@ update();
 checkWeeklyReset();
 loadGame();
 setCardMode(cardClaimMode);
-
 document.getElementById("amt1").className=buyAmount===1?"active":"";
 document.getElementById("amt10").className=buyAmount===10?"active":"";
 document.getElementById("amt100").className=buyAmount===100?"active":"";
-
 update();
 </script>
 </body>
