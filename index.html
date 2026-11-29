@@ -836,7 +836,7 @@ const buffPool=[
 {id:"god",emoji:"🍪",name:"Cookie God",desc:"Per Click +25%",debuff:""},
 {id:"nuke",emoji:"💥",name:"Nuke",desc:"+2x Crit Damage",debuff:""},
 {id:"factory",emoji:"🤖",name:"Factory",desc:"+20 Auto / sec",debuff:""},
-{id:"greed",emoji:"💰",name:"Greed",desc:"ALL +10% (Click+Auto+Crit)",debuff:"⚠️ BUT Click -20"},
+{id:"greed",emoji:"💰",name:"Greed",desc:"Auto +10%, Tap/Auto Crit Chance +10%, Tap/Auto Crit Damage +10%",debuff:"⚠️ BUT Click -20"},
 {id:"titan",emoji:"🦾",name:"Titan Fist",desc:"+50 Per Click",debuff:""}
 ];
 const mythicalPool=[
@@ -844,7 +844,7 @@ const mythicalPool=[
 {id:"infinity",emoji:"🌌",name:"INFINITY AUTO",desc:"Auto x2 +25",debuff:""},
 {id:"critgod",emoji:"🔥",name:"CRIT GOD",desc:"+5% Crit Chance and +2x Crit Damage",debuff:""},
 {id:"diamond",emoji:"💎",name:"DIAMOND TOUCH",desc:"+1,000 Per Click",debuff:""},
-{id:"overdrive",emoji:"⚡",name:"OVERDRIVE",desc:"ALL +25% (Click+Auto+Crit)",debuff:"⚠️ BUT Click ÷3"}
+{id:"overdrive",emoji:"⚡",name:"OVERDRIVE",desc:"Click/Auto +25%, Tap/Auto Crit Chance +25%, Tap/Auto Crit Damage +25%",debuff:"⚠️ BUT Click ÷3"}
 ];
 const cloverCard={
 id:"clover",emoji:"🍀",name:"CLOVER",desc:"100% Crit Chance",
@@ -1786,6 +1786,8 @@ if(buff.id==="titan")clickPower+=50n;
 if(buff.id==="greed"){
 clickPower=clickPower>20n?clickPower-20n:1n;
 autoPower=multiplyBig(autoPower,110n,100n)+5n;
+critChance=capCritChance(critChance*1.10);
+autoCritChance=capCritChance(autoCritChance*1.10);
 critDamage=multiplyBig(critDamage,110n,100n);
 autoCritDamage=multiplyBig(autoCritDamage,110n,100n);
 if(critDamage<1n)critDamage=1n;
@@ -1800,6 +1802,8 @@ if(buff.id==="diamond")clickPower+=1000n;
 if(buff.id==="overdrive"){
 clickPower=multiplyBig(clickPower,125n,100n);
 autoPower=multiplyBig(autoPower,125n,100n);
+critChance=capCritChance(critChance*1.25);
+autoCritChance=capCritChance(autoCritChance*1.25);
 critDamage=multiplyBig(critDamage,125n,100n);
 autoCritDamage=multiplyBig(autoCritDamage,125n,100n);
 clickPower=clickPower/3n;
