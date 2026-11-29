@@ -410,7 +410,10 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <div id="mainMenu">
 <h1>✦ COOKIE VOID ✦</h1>
 <div class="menu-version">UPDATE 2.0</div>
+<div id="onlinePlayerCount" style="color:#aaa;font-size:13px">🌐 Registered players: …</div>
+<div id="accountStatusMenu" style="color:#c9aaff;font-size:13px;text-align:center">Not signed in</div>
 <button class="menu-btn" id="playMenuBtn" onclick="startGame()">▶ PLAY</button>
+<button class="menu-btn" onclick="openAccount()" style="font-size:19px;background:#17172a;border-color:#8b5cff">👤 ACCOUNT / SIGN IN</button>
 <button class="menu-btn" onclick="openGuide()" style="font-size:18px;padding:12px;background:#211b38;border-color:#8b5cff">📖 HOW TO PLAY</button>
 <div id="menuBottomButtons">
 <button class="menu-btn" onclick="openSettings()">⚙️ SETTINGS</button>
@@ -422,6 +425,7 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <h1>✦ COOKIE VOID ✦</h1>
 
 <div class="glass">
+<p id="accountStatusGame" style="font-size:13px;color:#c9aaff;margin:0">👤 Guest mode</p>
 <p id="score">Score: 0</p>
 <p id="coins">Coins: 0</p>
 <p id="power">Per Click: 1</p>
@@ -605,6 +609,24 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <button id="collectMythBtn" onclick="collectMythCard()">COLLECT ✨</button>
 </div>
 
+
+<div id="accountModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:90;justify-content:center;align-items:center;padding:14px">
+  <div class="modal-box" style="border:1px solid #8b5cff;max-width:380px">
+    <button class="closeBtn" onclick="closeAccount()">X</button>
+    <h2 style="color:#dfc6ff;text-align:center">👤 COOKIE VOID ACCOUNT</h2>
+    <p style="color:#aaa;font-size:13px;text-align:center">Create an account or sign in to use the online leaderboard.</p>
+    <label for="accountUsername">Username</label>
+    <input id="accountUsername" class="leader-input" maxlength="16" autocomplete="username" placeholder="3–16 letters, numbers or _">
+    <label for="accountPassword">Password</label>
+    <input id="accountPassword" class="leader-input" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
+    <button class="leader-action" onclick="registerAccount()">CREATE ACCOUNT</button>
+    <button class="leader-action" style="background:#29213d;color:white;border:1px solid #8b5cff" onclick="loginAccount()">SIGN IN</button>
+    <button class="leader-action" style="background:#333;color:white" onclick="logoutAccount()">SIGN OUT</button>
+    <p id="accountMessage" style="font-size:13px;color:#c9aaff;text-align:center;min-height:36px"></p>
+    <p style="font-size:11px;color:#888;line-height:1.45">This game uses a generated internal sign-in address so players do not enter personal email addresses. Passwords are handled by Supabase Auth and are not stored in the game database.</p>
+  </div>
+</div>
+
 <div id="leaderboardModal">
 <div class="leaderboard-box">
 <button class="closeBtn" onclick="closeLeaderboard()">X</button>
@@ -620,10 +642,11 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <button class="leader-action" onclick="submitLeaderboardScore()">SAVE MY SCORE</button>
 <p id="leaderMessage" style="text-align:center;color:#aaa"></p>
 <p class="leader-reset-info">Weekly leaderboard resets every Saturday at 12:00 AM Philippine Time (UTC+8).</p>
-<p class="leader-reset-info">Local leaderboard: scores are saved on this device only.</p>
+<p class="leader-reset-info">Online leaderboard: sign in to submit scores across devices.</p>
 </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* BIG NUMBER SYSTEM */
 const BIG_UNITS=[
@@ -1267,69 +1290,251 @@ localStorage.setItem(WEEK_SCORES_KEY,"[]");
 }
 }
 
-/* LEADERBOARD */
+/* SUPABASE ONLINE ACCOUNTS + LEADERBOARD
+   Uses public.players and public.player_leaderboard.
+   Passwords are managed by Supabase Auth, never stored in this table. */
+const SUPABASE_URL = "https://awwgfytdznivcxiozato.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_wSdRPOmhOZQxm0cFxAwuSQ_8NQ6HiXC";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let currentUser = null;
+let currentUsername = null;
+
+function usernameToInternalEmail(username){
+  return username.trim().toLowerCase() + "@cookievoid.invalid";
+}
+function validUsername(username){
+  return /^[a-zA-Z0-9_]{3,16}$/.test(username);
+}
+function setAccountMessage(message, isError=false){
+  const el=document.getElementById("accountMessage");
+  if(el){el.innerText=message;el.style.color=isError?"#ff8b8b":"#c9aaff";}
+}
+function updateAccountDisplay(){
+  const label=currentUser ? "👤 "+currentUsername : "👤 Guest mode";
+  const menu=document.getElementById("accountStatusMenu");
+  const game=document.getElementById("accountStatusGame");
+  if(menu)menu.innerText=currentUser ? "Signed in as "+currentUsername : "Not signed in";
+  if(game)game.innerText=label;
+  const accountButton=document.querySelector('#mainMenu button[onclick="openAccount()"]');
+  if(accountButton)accountButton.innerText=currentUser ? "👤 ACCOUNT: "+currentUsername : "👤 ACCOUNT / SIGN IN";
+}
+async function refreshRegisteredPlayerCount(){
+  const el=document.getElementById("onlinePlayerCount");
+  if(!el)return;
+  try{
+    const {count,error}=await supabaseClient.from("players").select("id",{count:"exact",head:true});
+    if(error)throw error;
+    el.innerText="🌐 Registered players: "+(count??0);
+  }catch(error){
+    el.innerText="🌐 Registered players: unavailable";
+    console.error("Player count error:",error);
+  }
+}
+async function refreshAuthSession(){
+  try{
+    const {data,error}=await supabaseClient.auth.getSession();
+    if(error)throw error;
+    currentUser=data.session?.user||null;
+    if(currentUser){
+      const {data:profile,error:profileError}=await supabaseClient.from("players").select("username").eq("id",currentUser.id).maybeSingle();
+      if(profileError)throw profileError;
+      currentUsername=profile?.username||currentUser.user_metadata?.username||"Player";
+    }else currentUsername=null;
+  }catch(error){
+    console.error("Session error:",error);
+    currentUser=null;currentUsername=null;
+  }
+  updateAccountDisplay();
+  refreshRegisteredPlayerCount();
+}
+supabaseClient.auth.onAuthStateChange((_event,session)=>{
+  currentUser=session?.user||null;
+  if(!currentUser){currentUsername=null;updateAccountDisplay();}
+  else{
+    setTimeout(async()=>{
+      const {data,error}=await supabaseClient.from("players").select("username").eq("id",currentUser.id).maybeSingle();
+      if(error)console.error("Profile lookup error:",error);
+      currentUsername=data?.username||currentUser.user_metadata?.username||"Player";
+      updateAccountDisplay();
+      refreshRegisteredPlayerCount();
+    },0);
+  }
+});
+
+function openAccount(){
+  document.getElementById("accountModal").style.display="flex";
+  setAccountMessage(currentUser ? "Signed in as "+currentUsername : "Choose CREATE ACCOUNT or SIGN IN.");
+  playClick();
+}
+function closeAccount(){
+  document.getElementById("accountModal").style.display="none";
+  playClick();
+}
+async function registerAccount(){
+  const username=document.getElementById("accountUsername").value.trim();
+  const password=document.getElementById("accountPassword").value;
+  if(!validUsername(username)){
+    setAccountMessage("Username must be 3–16 characters: letters, numbers or underscores.",true);return;
+  }
+  if(password.length<8){
+    setAccountMessage("Use a password with at least 8 characters.",true);return;
+  }
+  setAccountMessage("Creating your account…");
+  try{
+    const email=usernameToInternalEmail(username);
+    const {data,error}=await supabaseClient.auth.signUp({
+      email,password,options:{data:{username}}
+    });
+    if(error)throw error;
+    if(!data.session||!data.user){
+      setAccountMessage("Supabase requires email confirmation. In Supabase Authentication settings, turn OFF Confirm email for this username-only prototype, then register again.",true);
+      return;
+    }
+    const user=data.user;
+    const {error:profileError}=await supabaseClient.from("players").insert({
+      id:user.id,username,total_points:0,highest_score:0,games_played:0,
+      weekly_score:0,weekly_updated_at:null
+    });
+    if(profileError)throw profileError;
+    currentUser=user;currentUsername=username;
+    updateAccountDisplay();refreshRegisteredPlayerCount();
+    setAccountMessage("Account created! You are now signed in.");
+    document.getElementById("accountPassword").value="";
+    playBuy();
+  }catch(error){
+    console.error(error);
+    setAccountMessage(error.message||"Could not create account.",true);
+    playError();
+  }
+}
+async function loginAccount(){
+  const username=document.getElementById("accountUsername").value.trim();
+  const password=document.getElementById("accountPassword").value;
+  if(!validUsername(username)||!password){
+    setAccountMessage("Enter your username and password.",true);return;
+  }
+  setAccountMessage("Signing in…");
+  try{
+    const {data,error}=await supabaseClient.auth.signInWithPassword({
+      email:usernameToInternalEmail(username),password
+    });
+    if(error)throw error;
+    currentUser=data.user;
+    const {data:profile,error:profileError}=await supabaseClient.from("players").select("username").eq("id",data.user.id).single();
+    if(profileError)throw profileError;
+    currentUsername=profile.username;
+    updateAccountDisplay();refreshRegisteredPlayerCount();
+    setAccountMessage("Welcome back, "+currentUsername+"!");
+    document.getElementById("accountPassword").value="";
+    playBuy();
+  }catch(error){
+    setAccountMessage(error.message||"Login failed.",true);
+    playError();
+  }
+}
+async function logoutAccount(){
+  try{
+    const {error}=await supabaseClient.auth.signOut();
+    if(error)throw error;
+    currentUser=null;currentUsername=null;updateAccountDisplay();
+    setAccountMessage("Signed out. Your local game save remains on this device.");
+    playClick();
+  }catch(error){
+    setAccountMessage(error.message||"Could not sign out.",true);
+  }
+}
+
 let leaderboardTab="weekly";
-function getLeaderboard(){
-try{let data=JSON.parse(localStorage.getItem(LEADER_KEY));return Array.isArray(data)?data:[]}catch(e){return []}
-}
-function getWeeklyLeaderboard(){
-checkWeeklyReset();
-try{let data=JSON.parse(localStorage.getItem(WEEK_SCORES_KEY));return Array.isArray(data)?data:[]}catch(e){return []}
-}
-function saveLeaderboard(data){localStorage.setItem(LEADER_KEY,JSON.stringify(data))}
-function saveWeeklyLeaderboard(data){localStorage.setItem(WEEK_SCORES_KEY,JSON.stringify(data))}
+function getLeaderboard(){return []}
+function getWeeklyLeaderboard(){return []}
 function openLeaderboard(){
-checkWeeklyReset();
-document.getElementById("leaderboardModal").style.display="flex";
-document.getElementById("leaderMessage").innerText="";
-showLeaderboardTab("weekly");playClick();
+  checkWeeklyReset();
+  document.getElementById("leaderboardModal").style.display="flex";
+  document.getElementById("leaderMessage").innerText="";
+  showLeaderboardTab("weekly");
+  playClick();
 }
 function closeLeaderboard(){document.getElementById("leaderboardModal").style.display="none";playClick()}
 function showLeaderboardTab(tab){
-leaderboardTab=tab;
-document.getElementById("weeklyTab").classList.toggle("active",tab==="weekly");
-document.getElementById("allTimeTab").classList.toggle("active",tab==="all");
-renderLeaderboard();
+  leaderboardTab=tab;
+  document.getElementById("weeklyTab").classList.toggle("active",tab==="weekly");
+  document.getElementById("allTimeTab").classList.toggle("active",tab==="all");
+  renderLeaderboard();
 }
-function renderLeaderboard(){
-checkWeeklyReset();
-let list=document.getElementById("leaderboardList");
-let entries=leaderboardTab==="weekly"?getWeeklyLeaderboard():getLeaderboard();
-entries.sort((a,b)=>big(b.score)>big(a.score)?1:big(b.score)<big(a.score)?-1:0);
-list.innerHTML="";
-if(entries.length===0){
-let empty=document.createElement("p");
-empty.style.textAlign="center";empty.style.color="#aaa";
-empty.textContent="No players yet. Submit your score!";
-list.appendChild(empty);return;
+function currentWeekTimestamp(){
+  return new Date(getWeeklyKey()+"T00:00:00+08:00").toISOString();
 }
-entries.slice(0,10).forEach((player,index)=>{
-let div=document.createElement("div");div.className="leader-entry";
-let name=document.createElement("span");
-name.textContent=(index===0?"🥇":index===1?"🥈":index===2?"🥉":"#"+(index+1))+" "+player.name;
-let points=document.createElement("b");points.textContent=fmt(player.score);
-div.appendChild(name);div.appendChild(points);list.appendChild(div);
-});
+async function renderLeaderboard(){
+  checkWeeklyReset();
+  const list=document.getElementById("leaderboardList");
+  list.innerHTML="";
+  const loading=document.createElement("p");
+  loading.style.textAlign="center";loading.style.color="#aaa";
+  loading.textContent="Loading online leaderboard…";
+  list.appendChild(loading);
+  try{
+    const fields="username,total_points,highest_score,games_played,weekly_score,weekly_updated_at";
+    const {data,error}=await supabaseClient.from("player_leaderboard").select(fields);
+    if(error)throw error;
+    let entries=(data||[]).map(p=>({
+      name:p.username,
+      score:leaderboardTab==="weekly" ?
+        ((p.weekly_updated_at && p.weekly_updated_at>=currentWeekTimestamp()) ? p.weekly_score : "0") :
+        p.total_points
+    })).filter(p=>big(p.score)>0n);
+    entries.sort((a,b)=>big(b.score)>big(a.score)?1:big(b.score)<big(a.score)?-1:0);
+    list.innerHTML="";
+    if(entries.length===0){
+      const empty=document.createElement("p");
+      empty.style.textAlign="center";empty.style.color="#aaa";
+      empty.textContent="No online scores yet. Sign in and submit your score!";
+      list.appendChild(empty);return;
+    }
+    entries.slice(0,10).forEach((player,index)=>{
+      const div=document.createElement("div");div.className="leader-entry";
+      const name=document.createElement("span");
+      name.textContent=(index===0?"🥇":index===1?"🥈":index===2?"🥉":"#"+(index+1))+" "+player.name;
+      const points=document.createElement("b");points.textContent=fmt(player.score);
+      div.appendChild(name);div.appendChild(points);list.appendChild(div);
+    });
+  }catch(error){
+    console.error("Leaderboard error:",error);
+    list.innerHTML="";
+    const msg=document.createElement("p");
+    msg.style.textAlign="center";msg.style.color="#ff8b8b";
+    msg.textContent="Could not load online leaderboard. Check the players table, view and RLS policies.";
+    list.appendChild(msg);
+  }
 }
-function submitLeaderboardScore(){
-checkWeeklyReset();
-let name=document.getElementById("leaderName").value.trim();
-if(!name){
-document.getElementById("leaderMessage").innerText="Enter a player name first!";
-playError();return;
-}
-name=name.slice(0,16);
-let all=getLeaderboard(),weekly=getWeeklyLeaderboard();
-function updatePlayer(entries){
-let existing=entries.find(p=>p.name.toLowerCase()===name.toLowerCase());
-if(existing){
-if(big(score)>big(existing.score))existing.score=score.toString();
-}else entries.push({name:name,score:score.toString()});
-}
-updatePlayer(all);updatePlayer(weekly);
-saveLeaderboard(all);saveWeeklyLeaderboard(weekly);
-document.getElementById("leaderMessage").innerText="✓ Your score has been recorded!";
-renderLeaderboard();playBuy();
+async function submitLeaderboardScore(){
+  if(!currentUser){
+    document.getElementById("leaderMessage").innerText="Please create an account or sign in first.";
+    playError();return;
+  }
+  document.getElementById("leaderMessage").innerText="Submitting online score…";
+  try{
+    const {data:existing,error:readError}=await supabaseClient.from("players")
+      .select("username,total_points,highest_score,games_played,weekly_score,weekly_updated_at")
+      .eq("id",currentUser.id).single();
+    if(readError)throw readError;
+    const submitted=score.toString();
+    const sameWeek=existing.weekly_updated_at && existing.weekly_updated_at>=currentWeekTimestamp();
+    const bestAll=big(existing.total_points||0)>score?String(existing.total_points):submitted;
+    const bestWeek=sameWeek && big(existing.weekly_score||0)>score?String(existing.weekly_score):submitted;
+    const {error}=await supabaseClient.from("players").update({
+      total_points:bestAll,
+      highest_score:big(existing.highest_score||0)>score?String(existing.highest_score):submitted,
+      weekly_score:bestWeek,
+      weekly_updated_at:new Date().toISOString()
+    }).eq("id",currentUser.id);
+    if(error)throw error;
+    document.getElementById("leaderMessage").innerText="✓ Your score has been submitted to the online leaderboard!";
+    renderLeaderboard();playBuy();
+  }catch(error){
+    console.error("Score submit error:",error);
+    document.getElementById("leaderMessage").innerText=error.message||"Could not submit score. Check the database setup.";
+    playError();
+  }
 }
 setInterval(checkWeeklyReset,30000);
 
@@ -1989,6 +2194,7 @@ update();
 /* INITIALIZATION */
 checkWeeklyReset();
 loadGame();
+refreshAuthSession();
 setCardMode(cardClaimMode);
 document.getElementById("amt1").className=buyAmount===1?"active":"";
 document.getElementById("amt10").className=buyAmount===10?"active":"";
@@ -1997,4 +2203,4 @@ update();
 showFirstTimeIntro();
 </script>
 </body>
-</html>
+  </html>
