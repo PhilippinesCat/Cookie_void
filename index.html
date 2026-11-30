@@ -1466,69 +1466,127 @@ async function renderLeaderboard(){
   loading.style.textAlign="center";loading.style.color="#aaa";
   loading.textContent="Loading online leaderboard…";
   list.appendChild(loading);
+
   try{
-    const fields="username,score,weekly_score,weekly_updated_at";
-    const {data,error}=await supabaseClient.from("leaderboard").select(fields);
+    // Read from the actual Cookie Void database table: public.players.
+    const {data,error}=await supabaseClient
+      .from("players")
+      .select("id,username,total_points,weekly_score,weekly_updated_at")
+      .limit(500);
+
     if(error)throw error;
-    let entries=(data||[]).map(p=>({
-      name:p.username,
-      score:leaderboardTab==="weekly" ?
-        ((p.weekly_updated_at && p.weekly_updated_at>=currentWeekTimestamp()) ? p.weekly_score : "0") :
-        p.score
-    })).filter(p=>big(p.score)>0n);
-    entries.sort((a,b)=>big(b.score)>big(a.score)?1:big(b.score)<big(a.score)?-1:0);
+
+    const weekStart=new Date(currentWeekTimestamp()).getTime();
+    let entries=(data||[]).map(player=>{
+      const weeklyIsCurrent=player.weekly_updated_at &&
+        new Date(player.weekly_updated_at).getTime()>=weekStart;
+
+      return {
+        name:player.username||"Unknown Player",
+        score:leaderboardTab==="weekly"
+          ? (weeklyIsCurrent ? player.weekly_score : "0")
+          : player.total_points
+      };
+    }).filter(player=>big(player.score)>0n);
+
+    entries.sort((a,b)=>
+      big(b.score)>big(a.score)?1:
+      big(b.score)<big(a.score)?-1:0
+    );
+
     list.innerHTML="";
     if(entries.length===0){
       const empty=document.createElement("p");
       empty.style.textAlign="center";empty.style.color="#aaa";
-      empty.textContent="No online scores yet. Sign in and submit your score!";
-      list.appendChild(empty);return;
+      empty.textContent=leaderboardTab==="weekly"
+        ? "No weekly points recorded yet. Play and submit a score!"
+        : "No all-time scores recorded yet. Sign in and submit a score!";
+      list.appendChild(empty);
+      return;
     }
+
     entries.slice(0,10).forEach((player,index)=>{
-      const div=document.createElement("div");div.className="leader-entry";
+      const div=document.createElement("div");
+      div.className="leader-entry";
+
       const name=document.createElement("span");
-      name.textContent=(index===0?"🥇":index===1?"🥈":index===2?"🥉":"#"+(index+1))+" "+player.name;
-      const points=document.createElement("b");points.textContent=fmt(player.score);
-      div.appendChild(name);div.appendChild(points);list.appendChild(div);
+      name.textContent=
+        (index===0?"🥇":index===1?"🥈":index===2?"🥉":"#"+(index+1))
+        +" "+player.name;
+
+      const points=document.createElement("b");
+      points.textContent=fmt(player.score);
+
+      div.appendChild(name);
+      div.appendChild(points);
+      list.appendChild(div);
     });
   }catch(error){
     console.error("Leaderboard error:",error);
     list.innerHTML="";
     const msg=document.createElement("p");
     msg.style.textAlign="center";msg.style.color="#ff8b8b";
-    msg.textContent="Could not load online leaderboard. Check the SQL setup and internet connection.";
+    msg.textContent="Could not load public.players. Check its SELECT permission and make sure the table exists.";
     list.appendChild(msg);
   }
 }
+
 async function submitLeaderboardScore(){
   if(!currentUser){
     document.getElementById("leaderMessage").innerText="Please create an account or sign in first.";
-    playError();return;
+    playError();
+    return;
   }
+
   document.getElementById("leaderMessage").innerText="Submitting online score…";
+
   try{
-    const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("username").eq("id",currentUser.id).single();
+    const {data:profile,error:profileError}=await supabaseClient
+      .from("profiles")
+      .select("username")
+      .eq("id",currentUser.id)
+      .single();
+
     if(profileError)throw profileError;
-    const {data:existing,error:readError}=await supabaseClient.from("leaderboard").select("score,weekly_score,weekly_updated_at").eq("user_id",currentUser.id).maybeSingle();
+
+    // public.players.id uses the same UUID as auth.users.id.
+    const {data:existing,error:readError}=await supabaseClient
+      .from("players")
+      .select("total_points,highest_score,games_played")
+      .eq("id",currentUser.id)
+      .maybeSingle();
+
     if(readError)throw readError;
-    const safeScore=score.toString();
-    const sameWeek=existing?.weekly_updated_at && existing.weekly_updated_at>=currentWeekTimestamp();
-    const bestAll=big(existing?.score||0)>score?String(existing.score):safeScore;
-    const bestWeek=sameWeek && big(existing?.weekly_score||0)>score?String(existing.weekly_score):safeScore;
-    const {error}=await supabaseClient.from("leaderboard").upsert({
-      user_id:currentUser.id,
-      username:profile.username,
-      score:bestAll,
-      weekly_score:bestWeek,
-      weekly_updated_at:currentWeekTimestamp(),
-      updated_at:new Date().toISOString()
-    },{onConflict:"user_id"});
-    if(error)throw error;
-    document.getElementById("leaderMessage").innerText="✓ Your score has been submitted to the online leaderboard!";
-    renderLeaderboard();playBuy();
+
+    const submittedScore=score.toString();
+    const bestAll=big(existing?.total_points||0)>score
+      ? String(existing.total_points)
+      : submittedScore;
+
+    const bestHigh=big(existing?.highest_score||0)>score
+      ? String(existing.highest_score)
+      : submittedScore;
+
+    const {error:saveError}=await supabaseClient
+      .from("players")
+      .upsert({
+        id:currentUser.id,
+        username:profile.username,
+        total_points:bestAll,
+        highest_score:bestHigh,
+        games_played:existing?.games_played||0
+      },{onConflict:"id"});
+
+    if(saveError)throw saveError;
+
+    document.getElementById("leaderMessage").innerText=
+      "✓ Your score has been saved to the online leaderboard!";
+    await renderLeaderboard();
+    playBuy();
   }catch(error){
     console.error("Score submit error:",error);
-    document.getElementById("leaderMessage").innerText=error.message||"Could not submit score. Check the database setup.";
+    document.getElementById("leaderMessage").innerText=
+      error.message||"Could not submit score. Check the players table and its permissions.";
     playError();
   }
 }
