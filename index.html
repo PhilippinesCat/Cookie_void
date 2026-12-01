@@ -663,6 +663,22 @@ function multiplyBig(value,numerator,denominator=1n){
 return (big(value)*BigInt(numerator))/BigInt(denominator);
 }
 function capCritChance(value){return Math.max(0,Math.min(100,Number(value)||0))}
+function addCritChance(amount,isAuto=false){
+  const current=isAuto?autoCritChance:critChance;
+  const total=current+Math.max(0,Number(amount)||0);
+  const overflow=Math.max(0,total-100);
+  if(isAuto){
+    autoCritChance=Math.min(100,total);
+    autoCritDamageBonusPercent=Math.round((autoCritDamageBonusPercent+overflow)*1000000)/1000000;
+  }else{
+    critChance=Math.min(100,total);
+    critDamageBonusPercent=Math.round((critDamageBonusPercent+overflow)*1000000)/1000000;
+  }
+}
+function scaleCritChance(factor,isAuto=false){
+  const current=isAuto?autoCritChance:critChance;
+  addCritChance(current*(Number(factor)-1),isAuto);
+}
 
 /* SPACE */
 (function buildSpace(){
@@ -693,6 +709,7 @@ let score=0n,coins=0n,clickPower=1n,autoPower=0n;
 let autoSpeedLevel=0;
 let autoTimer=null;
 let critChance=0,critDamage=2n,autoCritChance=0,autoCritDamage=2n;
+let critDamageBonusPercent=0,autoCritDamageBonusPercent=0;
 let coinBonusPercent=0,coinBonusRemainder=0;
 let buyAmount=1,soundOn=true,soundVolume=70,audioCtx=null;
 let normalChests=0,mythicalChests=0;
@@ -1621,8 +1638,8 @@ playError();return;
 const saveData={
 score:score.toString(),coins:coins.toString(),clickPower:clickPower.toString(),
 autoPower:autoPower.toString(),autoSpeedLevel,
-critChance,critDamage:critDamage.toString(),
-autoCritChance,autoCritDamage:autoCritDamage.toString(),coinBonusPercent,coinBonusRemainder,
+critChance,critDamage:critDamage.toString(),critDamageBonusPercent,
+autoCritChance,autoCritDamage:autoCritDamage.toString(),autoCritDamageBonusPercent,coinBonusPercent,coinBonusRemainder,
 buyAmount,normalChests,mythicalChests,
 prices:Object.fromEntries(Object.entries(prices).map(([k,v])=>[k,v.toString()])),
 counts,cardClaimMode,soundOn,soundVolume,
@@ -1654,7 +1671,9 @@ score=big(data.score);coins=big(data.coins);
 clickPower=big(data.clickPower)||1n;autoPower=big(data.autoPower);
 autoSpeedLevel=Math.max(0,Math.min(14,Math.floor(Number(data.autoSpeedLevel)||0)));
 critChance=capCritChance(data.critChance);critDamage=big(data.critDamage)||2n;
+critDamageBonusPercent=Math.max(0,Number(data.critDamageBonusPercent)||0);
 autoCritChance=capCritChance(data.autoCritChance);autoCritDamage=big(data.autoCritDamage)||2n;
+autoCritDamageBonusPercent=Math.max(0,Number(data.autoCritDamageBonusPercent)||0);
 coinBonusPercent=Math.max(0,Math.min(1000000,Math.floor(Number(data.coinBonusPercent)||0)));
 coinBonusRemainder=Math.max(0,Math.min(99,Math.floor(Number(data.coinBonusRemainder)||0)));
 buyAmount=[1,10,100].includes(Number(data.buyAmount))?Number(data.buyAmount):1;
@@ -1884,7 +1903,7 @@ if(buff.id==="god")clickPower=multiplyBig(clickPower,125n,100n);
 if(buff.id==="nuke")critDamage+=2n;
 if(buff.id==="factory")autoPower+=20n;
 if(buff.id==="autoSurge")autoPower=multiplyBig(autoPower,125n,100n);
-if(buff.id==="autoFocus")autoCritChance=capCritChance(autoCritChance+5);
+if(buff.id==="autoFocus")addCritChance(5,true);
 if(buff.id==="autoFury")autoCritDamage=multiplyBig(autoCritDamage,3n,2n);
 if(buff.id==="titan")clickPower+=50n;
 if(buff.id==="greed")coinBonusPercent=Math.min(1000000,coinBonusPercent+1);
@@ -1892,15 +1911,15 @@ if(buff.id==="greed")coinBonusPercent=Math.min(1000000,coinBonusPercent+1);
 function applyMythicalBuff(buff){
 if(buff.id==="godmode")clickPower*=2n;
 if(buff.id==="infinity")autoPower=autoPower*2n+25n;
-if(buff.id==="critgod"){critChance=capCritChance(critChance+5);critDamage+=2n;}
+if(buff.id==="critgod"){addCritChance(5);critDamage+=2n;}
 if(buff.id==="diamond")clickPower+=1000n;
 if(buff.id==="humanizeV"){clickPower=multiplyBig(clickPower,150n,100n);critDamage=multiplyBig(critDamage,150n,100n);}
-if(buff.id==="automationX"){autoPower=multiplyBig(autoPower,150n,100n);autoCritChance=capCritChance(autoCritChance+50);}
+if(buff.id==="automationX"){autoPower=multiplyBig(autoPower,150n,100n);addCritChance(50,true);}
 if(buff.id==="overdrive"){
 clickPower=multiplyBig(clickPower,125n,100n);
 autoPower=multiplyBig(autoPower,125n,100n);
-critChance=capCritChance(critChance*1.25);
-autoCritChance=capCritChance(autoCritChance*1.25);
+scaleCritChance(1.25);
+scaleCritChance(1.25,true);
 critDamage=multiplyBig(critDamage,125n,100n);
 autoCritDamage=multiplyBig(autoCritDamage,125n,100n);
 clickPower=clickPower/3n;
@@ -2022,8 +2041,8 @@ document.getElementById("score").innerText="Score: "+fmt(score);
 document.getElementById("coins").innerText="Coins: "+fmt(coins);
 document.getElementById("power").innerText="Per Click: "+fmt(clickPower)+" | Auto: "+fmt(autoPower)+"/tap ("+(autoIntervalMs()/1000).toFixed(1)+"s)";
 document.getElementById("priceAutoSpeed").innerText=fmt(getTotalCost(prices.autoSpeed));
-document.getElementById("critInfo").innerText="CRIT: "+critChance.toFixed(1)+"% Chance | x"+fmt(critDamage)+" Damage";
-document.getElementById("autoCritInfo").innerText="AUTO CRIT: "+autoCritChance.toFixed(1)+"% Chance | x"+fmt(autoCritDamage)+" Damage";
+document.getElementById("critInfo").innerText="CRIT: "+critChance.toFixed(1)+"% Chance | x"+fmt(critDamage)+" Damage"+(critDamageBonusPercent>0?" ( +"+critDamageBonusPercent.toFixed(1)+"% bonus )":"");
+document.getElementById("autoCritInfo").innerText="AUTO CRIT: "+autoCritChance.toFixed(1)+"% Chance | x"+fmt(autoCritDamage)+" Damage"+(autoCritDamageBonusPercent>0?" ( +"+autoCritDamageBonusPercent.toFixed(1)+"% bonus )":"");
 document.getElementById("chestInfo").innerText="🎁 Chests: "+normalChests+" | ✨ Mythical: "+mythicalChests;
 
 document.getElementById("settingsNormalCount").innerText=normalChests;
@@ -2130,7 +2149,7 @@ let totalCost=getTotalCost(prices.critChance);
 if(coins>=totalCost){
 coins-=totalCost;
 for(let i=0;i<buyAmount;i++){
-critChance=capCritChance(Math.round((critChance+.1)*10)/10);
+addCritChance(0.1);
 counts.critChance++;prices.critChance=multiplyBig(prices.critChance,3n,2n);
 }
 recordShopPurchase(buyAmount);
@@ -2178,7 +2197,7 @@ let totalCost=getTotalCost(prices.autoCritChance);
 if(coins>=totalCost){
 coins-=totalCost;
 for(let i=0;i<buyAmount;i++){
-autoCritChance=capCritChance(Math.round((autoCritChance+.1)*10)/10);
+addCritChance(0.1,true);
 counts.autoCritChance++;prices.autoCritChance=multiplyBig(prices.autoCritChance,3n,2n);
 }
 recordShopPurchase(buyAmount);
@@ -2213,7 +2232,7 @@ totalCookieTaps++;
 let isCrit=Math.random()*100<critChance;
 let gain=clickPower;
 if(isCrit){
-gain=clickPower*critDamage;
+gain=(clickPower*critDamage*BigInt(Math.round((100+critDamageBonusPercent)*1000000)))/100000000n;
 totalCriticalHits++;
 }
 score+=gain;addEarnedCoins(gain);lifetimePoints+=gain;update();
@@ -2264,7 +2283,7 @@ if(!confirm(
 score=0n;coins=0n;clickPower=1n;autoPower=0n;
 autoSpeedLevel=0;
 if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null}
-critChance=0;critDamage=2n;autoCritChance=0;autoCritDamage=2n;coinBonusPercent=0;coinBonusRemainder=0;
+critChance=0;critDamage=2n;autoCritChance=0;autoCritDamage=2n;critDamageBonusPercent=0;autoCritDamageBonusPercent=0;coinBonusPercent=0;coinBonusRemainder=0;
 buyAmount=1;normalChests=0;mythicalChests=0;
 lifetimePoints=0n;totalCookieTaps=0;totalCriticalHits=0;totalAutoTaps=0;totalAutoCriticalHits=0;
 totalUpgradeLevels=0;totalShopPurchases=0;
@@ -2310,7 +2329,7 @@ function performAutoTap(){
 if(autoPower<=0n)return;
 totalAutoTaps++;
 let isAutoCrit=Math.random()*100<autoCritChance;
-let gain=isAutoCrit?autoPower*autoCritDamage:autoPower;
+let gain=isAutoCrit?(autoPower*autoCritDamage*BigInt(Math.round((100+autoCritDamageBonusPercent)*1000000)))/100000000n:autoPower;
 if(isAutoCrit)totalAutoCriticalHits++;
 score+=gain;addEarnedCoins(gain);lifetimePoints+=gain;
 showAutoPopup(gain,isAutoCrit);
