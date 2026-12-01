@@ -955,9 +955,9 @@ function getAchievementRequirement(category,index){
 let value=category.base;
 for(let i=0;i<index;i++)value=Math.ceil(value*category.growth);
 
-/* COOKIE TAPPER + AUTO CLICKER: 20% lower requirement at every stage */
+/* COOKIE TAPPER + AUTO CLICKER: 50% lower requirement at every stage */
 if(category.id==="tapper"||category.id==="autoTapper"){
-value=Math.ceil(value*0.8);
+value=Math.ceil(value*0.5);
 }
 return BigInt(value);
 }
@@ -987,7 +987,7 @@ function hasUnlockedAchievement(){
 return achievementCategories.some(category=>{
 let index=getCurrentAchievementIndex(category.id);
 if(category.id==="tapper"&&index>=15){
-let required=BigInt(tapperEndlessBase)+BigInt((tapperEndlessClaims+1)*500);
+let required=BigInt(tapperEndlessBase)+BigInt((tapperEndlessClaims+1)*250);
 return BigInt(totalCookieTaps)>=required;
 }
 if(index>=15)return false;
@@ -1049,12 +1049,12 @@ wrapper.appendChild(description);
 if(category.id==="tapper"&&currentIndex>=15){
 let waiting=achievementAwaitingContinue.tapper;
 let questNumber=waiting?tapperEndlessClaims:tapperEndlessClaims+1;
-let required=BigInt(tapperEndlessBase)+BigInt(questNumber*500);
-let previous=BigInt(tapperEndlessBase)+BigInt((questNumber-1)*500);
+let required=BigInt(tapperEndlessBase)+BigInt(questNumber*250);
+let previous=BigInt(tapperEndlessBase)+BigInt((questNumber-1)*250);
 let current=BigInt(totalCookieTaps);
-let progress=waiting?500n:(current>previous?current-previous:0n);
-if(progress>500n)progress=500n;
-let percent=Number(progress*100n/500n);
+let progress=waiting?250n:(current>previous?current-previous:0n);
+if(progress>250n)progress=500n;
+let percent=Number(progress*100n/250n);
 
 let card=document.createElement("div");
 card.className="achievement-level "+(waiting?"completed":"available");
@@ -1070,14 +1070,14 @@ levelName.textContent="ENDLESS #"+questNumber;
 let status=document.createElement("span");
 status.className="level-status";
 status.textContent=waiting?"✓ REWARD CLAIMED":
-(progress>=500n?"READY TO CLAIM":"IN PROGRESS");
+(progress>=250n?"READY TO CLAIM":"IN PROGRESS");
 
 top.append(levelName,status);
 card.appendChild(top);
 
 let descriptionLine=document.createElement("div");
 descriptionLine.className="level-description";
-descriptionLine.textContent="Goal: 500 additional manual cookie taps";
+descriptionLine.textContent="Goal: 250 additional manual cookie taps";
 card.appendChild(descriptionLine);
 
 let progressBar=document.createElement("div");
@@ -1091,7 +1091,7 @@ card.appendChild(progressBar);
 
 let progressText=document.createElement("div");
 progressText.className="level-description";
-progressText.textContent=progress+" / 500 taps";
+progressText.textContent=progress+" / 250 taps";
 card.appendChild(progressText);
 
 let rewardText=document.createElement("div");
@@ -1107,8 +1107,8 @@ action.textContent="CONTINUE?";
 action.classList.add("continue");
 action.onclick=()=>continueAchievement("tapper");
 }else{
-action.textContent=progress>=500n?"CLAIM":"NOT COMPLETED";
-action.disabled=progress<500n;
+action.textContent=progress>=250n?"CLAIM":"NOT COMPLETED";
+action.disabled=progress<250n;
 action.onclick=()=>claimAchievement("tapper",currentIndex);
 }
 
@@ -1217,7 +1217,7 @@ if(achievementAwaitingContinue[categoryId])return;
 if(categoryId==="tapper"&&index>=15){
 if(index!==15+tapperEndlessClaims)return;
 
-let required=BigInt(tapperEndlessBase)+BigInt((tapperEndlessClaims+1)*500);
+let required=BigInt(tapperEndlessBase)+BigInt((tapperEndlessClaims+1)*250);
 if(BigInt(totalCookieTaps)<required){
 playError();
 return;
