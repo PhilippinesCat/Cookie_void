@@ -191,6 +191,7 @@ text-align:center;cursor:pointer;border-radius:16px
 .myth-card b{color:gold}
 .myth-card p{color:white}
 .clover-card{border-color:#00ff88!important;box-shadow:0 0 25px #00ff88!important;background:#06351b!important}
+.rare-clover-card{border-color:#7cff9b!important;box-shadow:0 0 18px #00c853!important;background:#092817!important}
 #collectBtn,#collectMythBtn{
 display:none;padding:12px 25px;font-size:22px;
 background:gold;border:none;border-radius:10px;font-weight:bold
@@ -566,7 +567,8 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <div class="shop"><b>Mega Tap</b><br><span id="desc3">Each click = +10</span><br>Owned: <span id="count3">0</span><br>Cost: <span id="price3">500</span> Coins<br><button onclick="buy('mega')">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop" style="border-color:#00e5ff"><b>🎯 CRIT CHANCE</b><br><span id="descCritChance">+0.1% Crit Chance</span><br>Owned: <span id="countCritChance">0</span><br>Cost: <span id="priceCritChance">100</span> Coins<br><button onclick="buyCritChance()">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop" style="border-color:red"><b>💥 CRIT DAMAGE</b><br><span id="descCritDmg">+1x Crit Damage</span><br>Owned: <span id="countCritDmg">0</span><br>Cost: <span id="priceCritDmg">150</span> Coins<br><button onclick="buyCritDamage()">BUY x<span class="buyLabel">1</span></button></div>
-<div class="shop"><b>Auto Tapper</b><br><span id="descAuto">+5 per second</span><br>Owned: <span id="countAuto">0</span><br>Cost: <span id="priceAuto">300</span> Coins<br><button onclick="buyAuto()">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop"><b>Auto Tapper</b><br><span id="descAuto">+5 per tap</span><br>Owned: <span id="countAuto">0</span><br>Cost: <span id="priceAuto">300</span> Coins<br><button onclick="buyAuto()">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop" style="border-color:#00e5ff;background:rgba(0,229,255,.08)"><b>⏱️ AUTO TAP SPEED</b><br><span id="descAutoSpeed">Interval: 1.5 seconds</span><br>Owned: <span id="countAutoSpeed">0</span><br>Cost: <span id="priceAutoSpeed">1,000</span> Coins<br><button onclick="buyAutoSpeed()">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop" style="border-color:#00e5ff;background:rgba(0,229,255,.08)"><b>🤖 AUTO CRIT CHANCE</b><br><span id="descAutoCritChance">+0.1% Auto Crit Chance</span><br>Owned: <span id="countAutoCritChance">0</span><br>Cost: <span id="priceAutoCritChance">500k</span> Coins<br><button onclick="buyAutoCritChance()">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop" style="border-color:#00e5ff;background:rgba(0,229,255,.08)"><b>💙 AUTO CRIT DAMAGE</b><br><span id="descAutoCritDmg">+1x Auto Crit Damage</span><br>Owned: <span id="countAutoCritDmg">0</span><br>Cost: <span id="priceAutoCritDmg">500k</span> Coins<br><button onclick="buyAutoCritDamage()">BUY x<span class="buyLabel">1</span></button></div>
 </div>
@@ -689,6 +691,8 @@ shoot.style.top="12%";shoot.style.left="80%";space.appendChild(shoot);
 
 /* GAME VARIABLES */
 let score=0n,coins=0n,clickPower=1n,autoPower=0n;
+let autoSpeedLevel=0,autoBarrageUnlocked=false,autoCycleCount=0;
+let autoTimer=null,autoBurstActive=false;
 let critChance=0,critDamage=2n,autoCritChance=0,autoCritDamage=2n;
 let buyAmount=1,soundOn=true,soundVolume=70,audioCtx=null;
 let normalChests=0,mythicalChests=0;
@@ -814,8 +818,22 @@ const buffPool=[
 {id:"nuke",emoji:"💥",name:"Nuke",desc:"+2x Crit Damage",debuff:""},
 {id:"factory",emoji:"🤖",name:"Factory",desc:"+20 Auto / sec",debuff:""},
 {id:"greed",emoji:"💰",name:"Greed",desc:"Auto +10%, Tap/Auto Crit Chance +10%, Tap/Auto Crit Damage +10%",debuff:"⚠️ BUT Click -20"},
-{id:"titan",emoji:"🦾",name:"Titan Fist",desc:"+50 Per Click",debuff:""}
+{id:"titan",emoji:"🦾",name:"Titan Fist",desc:"+50 Per Click",debuff:""},
+{id:"barrageClover",emoji:"🍀",name:"BARRAGE CLOVER",desc:"Unlocks Auto Barrage: every 8 Auto cycles trigger 5 rapid taps!",debuff:"RARE • Auto Tapper required"}
 ];
+const barrageCloverCard={
+id:"barrageClover",emoji:"🍀",name:"BARRAGE CLOVER",
+desc:"Unlocks Auto Barrage: every 8 Auto cycles trigger 5 rapid taps!",
+debuff:"RARE • Auto Tapper required"
+};
+function getNormalChoices(){
+let choices=shuffleCards(buffPool);
+if(Math.random()<0.05){
+let replaceIndex=Math.floor(Math.random()*choices.length);
+choices[replaceIndex]=barrageCloverCard;
+}
+return choices;
+}
 const mythicalPool=[
 {id:"godmode",emoji:"👑",name:"GOD MODE",desc:"Per Click x2",debuff:""},
 {id:"infinity",emoji:"🌌",name:"INFINITY AUTO",desc:"Auto x2 +25",debuff:""},
@@ -1577,7 +1595,8 @@ playError();return;
 }
 const saveData={
 score:score.toString(),coins:coins.toString(),clickPower:clickPower.toString(),
-autoPower:autoPower.toString(),critChance,critDamage:critDamage.toString(),
+autoPower:autoPower.toString(),autoSpeedLevel,autoBarrageUnlocked,autoCycleCount,
+critChance,critDamage:critDamage.toString(),
 autoCritChance,autoCritDamage:autoCritDamage.toString(),
 buyAmount,normalChests,mythicalChests,
 prices:Object.fromEntries(Object.entries(prices).map(([k,v])=>[k,v.toString()])),
@@ -1607,6 +1626,9 @@ const data=JSON.parse(saved);
 
 score=big(data.score);coins=big(data.coins);
 clickPower=big(data.clickPower)||1n;autoPower=big(data.autoPower);
+autoSpeedLevel=Math.max(0,Math.min(14,Math.floor(Number(data.autoSpeedLevel)||0)));
+autoBarrageUnlocked=data.autoBarrageUnlocked===true;
+autoCycleCount=Math.max(0,Math.floor(Number(data.autoCycleCount)||0));
 critChance=capCritChance(data.critChance);critDamage=big(data.critDamage)||2n;
 autoCritChance=capCritChance(data.autoCritChance);autoCritDamage=big(data.autoCritDamage)||2n;
 buyAmount=[1,10,100].includes(Number(data.buyAmount))?Number(data.buyAmount):1;
@@ -1818,6 +1840,10 @@ if(buff.id==="god")clickPower=multiplyBig(clickPower,125n,100n);
 if(buff.id==="nuke")critDamage+=2n;
 if(buff.id==="factory")autoPower+=20n;
 if(buff.id==="titan")clickPower+=50n;
+if(buff.id==="barrageClover"){
+autoBarrageUnlocked=true;
+autoCycleCount=0;
+}
 if(buff.id==="greed"){
 clickPower=clickPower>20n?clickPower-20n:1n;
 autoPower=multiplyBig(autoPower,110n,100n)+5n;
@@ -1862,7 +1888,7 @@ function processAutomaticQueue(){
 isChoosing=false;
 while(chestQueue.length>0){
 let type=chestQueue.shift();
-let choices=type==="normal"?shuffleCards(buffPool):getMythicalChoices();
+let choices=type==="normal"?getNormalChoices():getMythicalChoices();
 let selected;
 
 if(type==="mythical"&&tapperCloverGuaranteePending){
@@ -1888,7 +1914,7 @@ document.getElementById("choiceText").innerText="Pick one card out of three!";
 document.getElementById("collectBtn").style.display="none";
 let container=document.getElementById("cardsContainer");
 container.innerHTML="";
-shuffleCards(buffPool).forEach(card=>container.appendChild(createCardElement(card,false)));
+getNormalChoices().forEach(card=>container.appendChild(createCardElement(card,false)));
 document.getElementById("choiceModal").style.display="flex";
 document.getElementById("mythicalModal").style.display="none";
 }else{
@@ -1933,6 +1959,7 @@ function createCardElement(card,isMythical){
 let div=document.createElement("div");
 div.className=isMythical?"myth-card":"card";
 if(card.id==="clover")div.classList.add("clover-card");
+if(card.id==="barrageClover")div.classList.add("rare-clover-card");
 div.innerHTML=`<div class="emoji">${card.emoji}</div><b>${card.name}</b><p>${card.desc}</p><span class="debuff">${card.debuff||""}</span>`;
 div.addEventListener("click",()=>chooseCard(card,div,isMythical));
 return div;
@@ -1955,7 +1982,8 @@ autoCritChance=capCritChance(autoCritChance);
 
 document.getElementById("score").innerText="Score: "+fmt(score);
 document.getElementById("coins").innerText="Coins: "+fmt(coins);
-document.getElementById("power").innerText="Per Click: "+fmt(clickPower)+" | Auto: "+fmt(autoPower)+"/sec";
+document.getElementById("power").innerText="Per Click: "+fmt(clickPower)+" | Auto: "+fmt(autoPower)+"/tap ("+(autoIntervalMs()/1000).toFixed(1)+"s)"+(autoBarrageUnlocked?" | 🍀 BARRAGE READY":"");
+document.getElementById("priceAutoSpeed").innerText=fmt(getTotalCost(prices.autoSpeed));
 document.getElementById("critInfo").innerText="CRIT: "+critChance.toFixed(1)+"% Chance | x"+fmt(critDamage)+" Damage";
 document.getElementById("autoCritInfo").innerText="AUTO CRIT: "+autoCritChance.toFixed(1)+"% Chance | x"+fmt(autoCritDamage)+" Damage";
 document.getElementById("chestInfo").innerText="🎁 Chests: "+normalChests+" | ✨ Mythical: "+mythicalChests;
@@ -1972,6 +2000,7 @@ document.getElementById("price1").innerText=fmt(getTotalCost(prices.double));
 document.getElementById("price2").innerText=fmt(getTotalCost(prices.triple));
 document.getElementById("price3").innerText=fmt(getTotalCost(prices.mega));
 document.getElementById("priceAuto").innerText=fmt(getTotalCost(prices.auto));
+document.getElementById("priceAutoSpeed").innerText=fmt(getTotalCost(prices.autoSpeed));
 document.getElementById("priceCritChance").innerText=fmt(getTotalCost(prices.critChance));
 document.getElementById("priceCritDmg").innerText=fmt(getTotalCost(prices.critDmg));
 document.getElementById("priceAutoCritChance").innerText=fmt(getTotalCost(prices.autoCritChance));
@@ -1982,7 +2011,8 @@ document.getElementById("desc2").innerText="Each click = +"+fmt(4n*BigInt(buyAmo
 document.getElementById("desc3").innerText="Each click = +"+fmt(10n*BigInt(buyAmount));
 document.getElementById("descCritChance").innerText="+"+(0.1*buyAmount).toFixed(1)+"% Crit Chance";
 document.getElementById("descCritDmg").innerText="+"+buyAmount+"x Crit Damage";
-document.getElementById("descAuto").innerText="+"+fmt(5n*BigInt(buyAmount))+" per second";
+document.getElementById("descAuto").innerText="+"+fmt(5n*BigInt(buyAmount))+" per tap";
+document.getElementById("descAutoSpeed").innerText="Interval: "+(autoIntervalMs()/1000).toFixed(1)+"s → "+(Math.max(100,autoIntervalMs()-100)/1000).toFixed(1)+"s per level (minimum 0.1s)";
 document.getElementById("descAutoCritChance").innerText="+"+(0.1*buyAmount).toFixed(1)+"% Auto Crit Chance";
 document.getElementById("descAutoCritDmg").innerText="+"+buyAmount+"x Auto Crit Damage";
 
@@ -1991,6 +2021,7 @@ document.getElementById("count1").innerText=counts.double;
 document.getElementById("count2").innerText=counts.triple;
 document.getElementById("count3").innerText=counts.mega;
 document.getElementById("countAuto").innerText=counts.auto;
+document.getElementById("countAutoSpeed").innerText=counts.autoSpeed;
 document.getElementById("countCritChance").innerText=counts.critChance;
 document.getElementById("countCritDmg").innerText=counts.critDmg;
 document.getElementById("countAutoCritChance").innerText=counts.autoCritChance;
@@ -2090,6 +2121,20 @@ recordShopPurchase(buyAmount);
 playBuy();document.getElementById("message").innerText="Auto ON! +"+fmt(autoPower)+"/sec";update();
 }else{playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!"}
 }
+function buyAutoSpeed(){
+let available=Math.min(buyAmount,14-autoSpeedLevel);
+if(available<=0){playError();document.getElementById("message").innerText="Auto Tap Speed is already at its maximum!";return}
+let totalCost=0n,temp=prices.autoSpeed;
+for(let i=0;i<available;i++){totalCost+=temp;temp=multiplyBig(temp,3n,2n)}
+if(coins<totalCost){playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins for the speed upgrade!";return}
+coins-=totalCost;
+for(let i=0;i<available;i++){
+autoSpeedLevel++;counts.autoSpeed++;prices.autoSpeed=multiplyBig(prices.autoSpeed,3n,2n);
+}
+recordShopPurchase(available);
+document.getElementById("message").innerText="Auto Tap interval: "+(autoIntervalMs()/1000).toFixed(1)+" seconds!";
+playBuy();update();restartAutoScheduler();
+}
 function buyAutoCritChance(){
 let totalCost=getTotalCost(prices.autoCritChance);
 if(coins>=totalCost){
@@ -2170,6 +2215,8 @@ if(!confirm(
 ))return;
 
 score=0n;coins=0n;clickPower=1n;autoPower=0n;
+autoSpeedLevel=0;autoBarrageUnlocked=false;autoCycleCount=0;
+if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null}autoBurstActive=false;
 critChance=0;critDamage=2n;autoCritChance=0;autoCritDamage=2n;
 buyAmount=1;normalChests=0;mythicalChests=0;
 lifetimePoints=0n;totalCookieTaps=0;totalCriticalHits=0;
@@ -2189,7 +2236,7 @@ achievementPanelOpen=false;
 document.getElementById("achievementModal").style.display="none";
 
 prices={...initialPrices};
-counts={double:0,triple:0,mega:0,auto:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0};
+counts={double:0,triple:0,mega:0,auto:0,autoSpeed:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0};
 chestQueue=[];currentChestType=null;isChoosing=false;pendingBuff=null;pendingMythBuff=null;
 
 localStorage.removeItem(SAVE_KEY);
@@ -2206,25 +2253,49 @@ document.getElementById("amt10").className="";
 document.getElementById("amt100").className="";
 document.getElementById("message").innerText="Game has been reset!";
 document.getElementById("saveStatus").innerText="No saved progress.";
-hideChestNotif();showBottomUI();update();playLevelUp();
+hideChestNotif();showBottomUI();update();restartAutoScheduler();playLevelUp();
 }
 
-/* AUTO CLICKER */
-setInterval(function(){
-if(isChoosing)return;
-if(autoPower>0n){
+/* RELIABLE AUTO TAPPER */
+function autoIntervalMs(){return Math.max(100,1500-autoSpeedLevel*100)}
+function performAutoTap(){
+if(autoPower<=0n)return;
 let isAutoCrit=Math.random()*100<autoCritChance;
-let gain=autoPower;
-if(isAutoCrit){
-gain=autoPower*autoCritDamage;
-totalCriticalHits++;
-}
+let gain=isAutoCrit?autoPower*autoCritDamage:autoPower;
+if(isAutoCrit)totalCriticalHits++;
 score+=gain;coins+=gain;lifetimePoints+=gain;
 showAutoPopup(gain,isAutoCrit);
 if(isAutoCrit)playAutoCrit();
 update();
 }
-},1000);
+function runAutoBarrage(remaining){
+if(remaining<=0){autoBurstActive=false;scheduleAutoTap();return}
+if(isChoosing){autoTimer=setTimeout(()=>runAutoBarrage(remaining),150);return}
+performAutoTap();
+autoTimer=setTimeout(()=>runAutoBarrage(remaining-1),120);
+}
+function scheduleAutoTap(){
+if(autoTimer!==null)clearTimeout(autoTimer);
+autoTimer=setTimeout(()=>{
+autoTimer=null;
+if(isChoosing){scheduleAutoTap();return}
+if(autoPower<=0n){scheduleAutoTap();return}
+autoCycleCount++;
+if(autoBarrageUnlocked&&autoCycleCount%8===0){
+autoBurstActive=true;
+runAutoBarrage(5);
+}else{
+performAutoTap();
+scheduleAutoTap();
+}
+},autoIntervalMs());
+}
+function restartAutoScheduler(){
+if(autoTimer!==null)clearTimeout(autoTimer);
+autoTimer=null;
+if(!autoBurstActive)scheduleAutoTap();
+}
+scheduleAutoTap();
 
 /* INITIALIZATION */
 checkWeeklyReset();
