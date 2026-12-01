@@ -952,9 +952,14 @@ return tierNames[tier]+" "+["I","II","III","IV","V"][level-1];
 }
 function getAchievementTier(index){return Math.floor(index/5)}
 function getAchievementRequirement(category,index){
-/* ALL ACHIEVEMENTS: start at 50% of base, then increase by 10% per level */
-let value=category.base*Math.pow(1.1,index);
-value=Math.ceil(value*0.5);
+/* Each tier has 5 levels: 20%, 40%, 60%, 80%, then 100%.
+   Bronze, Silver, and Gold each scale from the category's tier growth.
+   No 50% reduction is applied. */
+let tier=Math.floor(index/5);
+let level=(index%5)+1;
+let levelPercent=level*0.2;
+let tierBase=category.base*Math.pow(category.growth,tier);
+let value=Math.ceil(tierBase*levelPercent);
 return BigInt(value);
 }
 function getAchievementReward(index){
