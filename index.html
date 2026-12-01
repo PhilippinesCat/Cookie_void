@@ -694,6 +694,7 @@ let score=0n,coins=0n,clickPower=1n,autoPower=0n;
 let autoSpeedLevel=0,autoBarrageUnlocked=false,autoCycleCount=0;
 let autoTimer=null,autoBurstActive=false;
 let critChance=0,critDamage=2n,autoCritChance=0,autoCritDamage=2n;
+let coinBonusPercent=0,coinBonusRemainder=0;
 let buyAmount=1,soundOn=true,soundVolume=70,audioCtx=null;
 let normalChests=0,mythicalChests=0;
 let isChoosing=false,pendingBuff=null,pendingMythBuff=null;
@@ -821,7 +822,10 @@ const buffPool=[
 {id:"god",emoji:"🍪",name:"Cookie God",desc:"Per Click +25%",debuff:""},
 {id:"nuke",emoji:"💥",name:"Nuke",desc:"+2x Crit Damage",debuff:""},
 {id:"factory",emoji:"🤖",name:"Factory",desc:"+20 Auto / sec",debuff:""},
-{id:"greed",emoji:"💰",name:"Greed",desc:"Auto +10%, Tap/Auto Crit Chance +10%, Tap/Auto Crit Damage +10%",debuff:"⚠️ BUT Click -20"},
+{id:"autoSurge",emoji:"⚙️",name:"AUTO SURGE",desc:"Auto Power +25%",debuff:""},
+{id:"autoFocus",emoji:"🎯",name:"AUTO FOCUS",desc:"+5% Auto Crit Chance",debuff:""},
+{id:"autoFury",emoji:"💢",name:"AUTO FURY",desc:"Auto Crit Damage x1.5",debuff:""},
+{id:"greed",emoji:"💰",name:"GREED",desc:"+1% extra cookie coins per pick (STACKS)",debuff:""},
 {id:"titan",emoji:"🦾",name:"Titan Fist",desc:"+50 Per Click",debuff:""},
 {id:"barrageClover",emoji:"🍀",name:"BARRAGE CLOVER",desc:"Unlocks Auto Barrage: every 8 Auto cycles trigger 5 rapid taps!",debuff:"RARE • Auto Tapper required"}
 ];
@@ -843,7 +847,8 @@ const mythicalPool=[
 {id:"infinity",emoji:"🌌",name:"INFINITY AUTO",desc:"Auto x2 +25",debuff:""},
 {id:"critgod",emoji:"🔥",name:"CRIT GOD",desc:"+5% Crit Chance and +2x Crit Damage",debuff:""},
 {id:"diamond",emoji:"💎",name:"DIAMOND TOUCH",desc:"+1,000 Per Click",debuff:""},
-{id:"overdrive",emoji:"⚡",name:"OVERDRIVE",desc:"Click/Auto +25%, Tap/Auto Crit Chance +25%, Tap/Auto Crit Damage +25%",debuff:"⚠️ BUT Click ÷3"}
+{id:"overdrive",emoji:"⚡",name:"OVERDRIVE",desc:"Click/Auto +25%, Tap/Auto Crit Chance +25%, Tap/Auto Crit Damage +25%",debuff:"⚠️ BUT Click ÷3"},
+{id:"sinsGreed",emoji:"💰",name:"SINS OF GREED",desc:"+10% extra cookie coins per pick (STACKS)",debuff:"⚠️ Tap Crit Damage -20% • Raw Click Damage -10%"}
 ];
 const cloverCard={
 id:"clover",emoji:"🍀",name:"CLOVER",desc:"100% Crit Chance",
@@ -1357,9 +1362,11 @@ supabaseClient.auth.onAuthStateChange((_event,session)=>{
   currentUser=session?.user||null;
   if(!currentUser){currentUsername=null;updateAccountDisplay();}
   else{
+    const authUser=session.user;
     setTimeout(async()=>{
-      const {data}=await supabaseClient.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();
-      currentUsername=data?.username||currentUser.user_metadata?.username||"Player";
+      const {data}=await supabaseClient.from("profiles").select("username").eq("id",authUser.id).maybeSingle();
+      if(currentUser?.id!==authUser.id)return;
+      currentUsername=data?.username||authUser.user_metadata?.username||"Player";
       updateAccountDisplay();
       refreshRegisteredPlayerCount();
     },0);
@@ -1423,9 +1430,9 @@ async function loginAccount(){
     });
     if(error)throw error;
     currentUser=data.user;
-    const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("username").eq("id",data.user.id).single();
-    if(profileError)throw profileError;
-    currentUsername=profile.username;
+    const {data:profile}=await supabaseClient.from("profiles").select("username").eq("id",data.user.id).maybeSingle();
+    // Auth success is the source of truth. A missing/unreadable profile row must not block sign-in.
+    currentUsername=profile?.username||data.user.user_metadata?.username||username;
     updateAccountDisplay();refreshRegisteredPlayerCount();
     setAccountMessage("Welcome back, "+currentUsername+"!");
     document.getElementById("accountPassword").value="";
@@ -1611,7 +1618,7 @@ const saveData={
 score:score.toString(),coins:coins.toString(),clickPower:clickPower.toString(),
 autoPower:autoPower.toString(),autoSpeedLevel,autoBarrageUnlocked,autoCycleCount,
 critChance,critDamage:critDamage.toString(),
-autoCritChance,autoCritDamage:autoCritDamage.toString(),
+autoCritChance,autoCritDamage:autoCritDamage.toString(),coinBonusPercent,coinBonusRemainder,
 buyAmount,normalChests,mythicalChests,
 prices:Object.fromEntries(Object.entries(prices).map(([k,v])=>[k,v.toString()])),
 counts,cardClaimMode,soundOn,soundVolume,
@@ -1645,6 +1652,8 @@ autoBarrageUnlocked=data.autoBarrageUnlocked===true;
 autoCycleCount=Math.max(0,Math.floor(Number(data.autoCycleCount)||0));
 critChance=capCritChance(data.critChance);critDamage=big(data.critDamage)||2n;
 autoCritChance=capCritChance(data.autoCritChance);autoCritDamage=big(data.autoCritDamage)||2n;
+coinBonusPercent=Math.max(0,Math.min(1000000,Math.floor(Number(data.coinBonusPercent)||0)));
+coinBonusRemainder=Math.max(0,Math.min(99,Math.floor(Number(data.coinBonusRemainder)||0)));
 buyAmount=[1,10,100].includes(Number(data.buyAmount))?Number(data.buyAmount):1;
 normalChests=Number(data.normalChests)||0;
 mythicalChests=Number(data.mythicalChests)||0;
@@ -1857,21 +1866,15 @@ function applyNormalBuff(buff){
 if(buff.id==="god")clickPower=multiplyBig(clickPower,125n,100n);
 if(buff.id==="nuke")critDamage+=2n;
 if(buff.id==="factory")autoPower+=20n;
+if(buff.id==="autoSurge")autoPower=multiplyBig(autoPower,125n,100n);
+if(buff.id==="autoFocus")autoCritChance=capCritChance(autoCritChance+5);
+if(buff.id==="autoFury")autoCritDamage=multiplyBig(autoCritDamage,3n,2n);
 if(buff.id==="titan")clickPower+=50n;
 if(buff.id==="barrageClover"){
 autoBarrageUnlocked=true;
 autoCycleCount=0;
 }
-if(buff.id==="greed"){
-clickPower=clickPower>20n?clickPower-20n:1n;
-autoPower=multiplyBig(autoPower,110n,100n)+5n;
-critChance=capCritChance(critChance*1.10);
-autoCritChance=capCritChance(autoCritChance*1.10);
-critDamage=multiplyBig(critDamage,110n,100n);
-autoCritDamage=multiplyBig(autoCritDamage,110n,100n);
-if(critDamage<1n)critDamage=1n;
-if(autoCritDamage<1n)autoCritDamage=1n;
-}
+if(buff.id==="greed")coinBonusPercent=Math.min(1000000,coinBonusPercent+1);
 }
 function applyMythicalBuff(buff){
 if(buff.id==="godmode")clickPower*=2n;
@@ -1893,6 +1896,13 @@ if(autoCritDamage<1n)autoCritDamage=1n;
 if(buff.id==="clover"){
 critChance=100;
 critDamage=critDamage>20n?critDamage-20n:1n;
+}
+if(buff.id==="sinsGreed"){
+coinBonusPercent=Math.min(1000000,coinBonusPercent+10);
+critDamage=multiplyBig(critDamage,80n,100n);
+clickPower=multiplyBig(clickPower,90n,100n);
+if(critDamage<1n)critDamage=1n;
+if(clickPower<1n)clickPower=1n;
 }
 }
 function applyCard(type,buff){
@@ -2178,6 +2188,15 @@ playBuy();document.getElementById("message").innerText="Auto Crit Damage UP! Now
 }
 
 /* COOKIE CLICK */
+function addEarnedCoins(baseGain){
+  let extra=0n;
+  if(coinBonusPercent>0){
+    const bonusTotal=baseGain*BigInt(coinBonusPercent)+BigInt(coinBonusRemainder);
+    extra=bonusTotal/100n;
+    coinBonusRemainder=Number(bonusTotal%100n);
+  }
+  coins+=baseGain+extra;
+}
 function clickMe(event){
 if(isChoosing)return;
 totalCookieTaps++;
@@ -2187,7 +2206,7 @@ if(isCrit){
 gain=clickPower*critDamage;
 totalCriticalHits++;
 }
-score+=gain;coins+=gain;lifetimePoints+=gain;update();
+score+=gain;addEarnedCoins(gain);lifetimePoints+=gain;update();
 if(isCrit)playCrit();else playClick();
 
 let btn=document.getElementById("clickBtn");
@@ -2235,7 +2254,7 @@ if(!confirm(
 score=0n;coins=0n;clickPower=1n;autoPower=0n;
 autoSpeedLevel=0;autoBarrageUnlocked=false;autoCycleCount=0;
 if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null}autoBurstActive=false;
-critChance=0;critDamage=2n;autoCritChance=0;autoCritDamage=2n;
+critChance=0;critDamage=2n;autoCritChance=0;autoCritDamage=2n;coinBonusPercent=0;coinBonusRemainder=0;
 buyAmount=1;normalChests=0;mythicalChests=0;
 lifetimePoints=0n;totalCookieTaps=0;totalCriticalHits=0;totalAutoTaps=0;totalAutoCriticalHits=0;
 totalUpgradeLevels=0;totalShopPurchases=0;
@@ -2282,7 +2301,7 @@ totalAutoTaps++;
 let isAutoCrit=Math.random()*100<autoCritChance;
 let gain=isAutoCrit?autoPower*autoCritDamage:autoPower;
 if(isAutoCrit)totalAutoCriticalHits++;
-score+=gain;coins+=gain;lifetimePoints+=gain;
+score+=gain;addEarnedCoins(gain);lifetimePoints+=gain;
 showAutoPopup(gain,isAutoCrit);
 if(isAutoCrit)playAutoCrit();
 update();
