@@ -191,7 +191,6 @@ text-align:center;cursor:pointer;border-radius:16px
 .myth-card b{color:gold}
 .myth-card p{color:white}
 .clover-card{border-color:#00ff88!important;box-shadow:0 0 25px #00ff88!important;background:#06351b!important}
-.rare-clover-card{border-color:#7cff9b!important;box-shadow:0 0 18px #00c853!important;background:#092817!important}
 #collectBtn,#collectMythBtn{
 display:none;padding:12px 25px;font-size:22px;
 background:gold;border:none;border-radius:10px;font-weight:bold
@@ -691,8 +690,8 @@ shoot.style.top="12%";shoot.style.left="80%";space.appendChild(shoot);
 
 /* GAME VARIABLES */
 let score=0n,coins=0n,clickPower=1n,autoPower=0n;
-let autoSpeedLevel=0,autoBarrageUnlocked=false,autoCycleCount=0;
-let autoTimer=null,autoBurstActive=false;
+let autoSpeedLevel=0;
+let autoTimer=null;
 let critChance=0,critDamage=2n,autoCritChance=0,autoCritDamage=2n;
 let coinBonusPercent=0,coinBonusRemainder=0;
 let buyAmount=1,soundOn=true,soundVolume=70,audioCtx=null;
@@ -798,6 +797,7 @@ autoCritical:false
 let tapperEndlessClaims=0;
 let tapperEndlessBase=0;
 let tapperCloverGuaranteePending=false;
+let humanizeVGuaranteePending=false,automationXGuaranteePending=false;
 
 let achievementPanelOpen=false;
 
@@ -826,21 +826,10 @@ const buffPool=[
 {id:"autoFocus",emoji:"🎯",name:"AUTO FOCUS",desc:"+5% Auto Crit Chance",debuff:""},
 {id:"autoFury",emoji:"💢",name:"AUTO FURY",desc:"Auto Crit Damage x1.5",debuff:""},
 {id:"greed",emoji:"💰",name:"GREED",desc:"+1% extra cookie coins per pick (STACKS)",debuff:""},
-{id:"titan",emoji:"🦾",name:"Titan Fist",desc:"+50 Per Click",debuff:""},
-{id:"barrageClover",emoji:"🍀",name:"BARRAGE CLOVER",desc:"Unlocks Auto Barrage: every 8 Auto cycles trigger 5 rapid taps!",debuff:"RARE • Auto Tapper required"}
+{id:"titan",emoji:"🦾",name:"Titan Fist",desc:"+50 Per Click",debuff:""}
 ];
-const barrageCloverCard={
-id:"barrageClover",emoji:"🍀",name:"BARRAGE CLOVER",
-desc:"Unlocks Auto Barrage: every 8 Auto cycles trigger 5 rapid taps!",
-debuff:"RARE • Auto Tapper required"
-};
 function getNormalChoices(){
-let choices=shuffleCards(buffPool);
-if(Math.random()<0.05){
-let replaceIndex=Math.floor(Math.random()*choices.length);
-choices[replaceIndex]=barrageCloverCard;
-}
-return choices;
+return shuffleCards(buffPool);
 }
 const mythicalPool=[
 {id:"godmode",emoji:"👑",name:"GOD MODE",desc:"Per Click x2",debuff:""},
@@ -1203,6 +1192,10 @@ else mythicalChests+=reward.amount;
 
 achievementClaimed[categoryId].push(index);
 achievementClaimed[categoryId].sort((a,b)=>a-b);
+
+/* Secret mythic cards are guaranteed by completing their matching achievement track. */
+if(categoryId==="tapper"&&index===14)humanizeVGuaranteePending=true;
+if(categoryId==="autoTapper"&&index===14)automationXGuaranteePending=true;
 
 /* Pause this category until the player presses CONTINUE. */
 achievementAwaitingContinue[categoryId]=index<14;
@@ -1627,7 +1620,7 @@ playError();return;
 }
 const saveData={
 score:score.toString(),coins:coins.toString(),clickPower:clickPower.toString(),
-autoPower:autoPower.toString(),autoSpeedLevel,autoBarrageUnlocked,autoCycleCount,
+autoPower:autoPower.toString(),autoSpeedLevel,
 critChance,critDamage:critDamage.toString(),
 autoCritChance,autoCritDamage:autoCritDamage.toString(),coinBonusPercent,coinBonusRemainder,
 buyAmount,normalChests,mythicalChests,
@@ -1639,7 +1632,8 @@ achievementClaimed,
 achievementAwaitingContinue,
 tapperEndlessClaims,
 tapperEndlessBase,
-tapperCloverGuaranteePending
+tapperCloverGuaranteePending,
+humanizeVGuaranteePending,automationXGuaranteePending
 };
 try{
 localStorage.setItem(SAVE_KEY,JSON.stringify(saveData));
@@ -1659,8 +1653,6 @@ const data=JSON.parse(saved);
 score=big(data.score);coins=big(data.coins);
 clickPower=big(data.clickPower)||1n;autoPower=big(data.autoPower);
 autoSpeedLevel=Math.max(0,Math.min(14,Math.floor(Number(data.autoSpeedLevel)||0)));
-autoBarrageUnlocked=data.autoBarrageUnlocked===true;
-autoCycleCount=Math.max(0,Math.floor(Number(data.autoCycleCount)||0));
 critChance=capCritChance(data.critChance);critDamage=big(data.critDamage)||2n;
 autoCritChance=capCritChance(data.autoCritChance);autoCritDamage=big(data.autoCritDamage)||2n;
 coinBonusPercent=Math.max(0,Math.min(1000000,Math.floor(Number(data.coinBonusPercent)||0)));
@@ -1705,6 +1697,8 @@ achievementClaimed[category.id]=sequential;
 tapperEndlessClaims=Math.max(0,Math.floor(Number(data.tapperEndlessClaims)||0));
 tapperEndlessBase=Math.max(0,Math.floor(Number(data.tapperEndlessBase)||0));
 tapperCloverGuaranteePending=data.tapperCloverGuaranteePending===true;
+humanizeVGuaranteePending=data.humanizeVGuaranteePending===true;
+automationXGuaranteePending=data.automationXGuaranteePending===true;
 
 /* Compatibility with older saves that already completed Gold V. */
 if(achievementClaimed.tapper.length>=15&&data.tapperEndlessBase===undefined){
@@ -1858,20 +1852,32 @@ let j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];
 }
 return cards.slice(0,3);
 }
+function getPendingSecretMythic(){
+if(humanizeVGuaranteePending)return humanizeVCard;
+if(automationXGuaranteePending)return automationXCard;
+return null;
+}
+function consumeGuaranteedMythic(card){
+if(card.id==="clover")tapperCloverGuaranteePending=false;
+if(card.id==="humanizeV")humanizeVGuaranteePending=false;
+if(card.id==="automationX")automationXGuaranteePending=false;
+}
+const humanizeVCard={id:"humanizeV",emoji:"🖐️",name:"HUMANIZE V",desc:"+50% Click Damage • +50% Click Crit Damage",debuff:"SECRET MYTHIC"};
+const automationXCard={id:"automationX",emoji:"🤖",name:"AUTOMATION X",desc:"+50% Auto Damage • +50% Auto Crit Chance",debuff:"SECRET MYTHIC"};
 function getMythicalChoices(){
 let choices=shuffleCards(mythicalPool);
-
-/* Guarantee Clover in the first endless Cookie Tapper mythical chest. */
-if(tapperCloverGuaranteePending){
+let guaranteed=tapperCloverGuaranteePending?cloverCard:getPendingSecretMythic();
+if(guaranteed){
 let replaceIndex=Math.floor(Math.random()*choices.length);
-choices[replaceIndex]=cloverCard;
-}else if(Math.random()<.001){
+choices[replaceIndex]=guaranteed;
+}else if(Math.random()<0.003){
+let rareCards=[cloverCard,humanizeVCard,automationXCard];
+let rare=rareCards[Math.floor(Math.random()*rareCards.length)];
 let replaceIndex=Math.floor(Math.random()*choices.length);
-choices[replaceIndex]=cloverCard;
+choices[replaceIndex]=rare;
 }
 return choices;
 }
-
 /* CARD EFFECTS */
 function applyNormalBuff(buff){
 if(buff.id==="god")clickPower=multiplyBig(clickPower,125n,100n);
@@ -1881,10 +1887,6 @@ if(buff.id==="autoSurge")autoPower=multiplyBig(autoPower,125n,100n);
 if(buff.id==="autoFocus")autoCritChance=capCritChance(autoCritChance+5);
 if(buff.id==="autoFury")autoCritDamage=multiplyBig(autoCritDamage,3n,2n);
 if(buff.id==="titan")clickPower+=50n;
-if(buff.id==="barrageClover"){
-autoBarrageUnlocked=true;
-autoCycleCount=0;
-}
 if(buff.id==="greed")coinBonusPercent=Math.min(1000000,coinBonusPercent+1);
 }
 function applyMythicalBuff(buff){
@@ -1892,6 +1894,8 @@ if(buff.id==="godmode")clickPower*=2n;
 if(buff.id==="infinity")autoPower=autoPower*2n+25n;
 if(buff.id==="critgod"){critChance=capCritChance(critChance+5);critDamage+=2n;}
 if(buff.id==="diamond")clickPower+=1000n;
+if(buff.id==="humanizeV"){clickPower=multiplyBig(clickPower,150n,100n);critDamage=multiplyBig(critDamage,150n,100n);}
+if(buff.id==="automationX"){autoPower=multiplyBig(autoPower,150n,100n);autoCritChance=capCritChance(autoCritChance+50);}
 if(buff.id==="overdrive"){
 clickPower=multiplyBig(clickPower,125n,100n);
 autoPower=multiplyBig(autoPower,125n,100n);
@@ -1930,9 +1934,10 @@ let type=chestQueue.shift();
 let choices=type==="normal"?getNormalChoices():getMythicalChoices();
 let selected;
 
-if(type==="mythical"&&tapperCloverGuaranteePending){
-selected=cloverCard;
-tapperCloverGuaranteePending=false;
+if(type==="mythical"){
+let guaranteed=tapperCloverGuaranteePending?cloverCard:getPendingSecretMythic();
+selected=guaranteed||choices[Math.floor(Math.random()*choices.length)];
+if(guaranteed)consumeGuaranteedMythic(guaranteed);
 }else{
 selected=choices[Math.floor(Math.random()*choices.length)];
 }
@@ -1965,11 +1970,6 @@ container.innerHTML="";
 let choices=getMythicalChoices();
 choices.forEach(card=>container.appendChild(createCardElement(card,true)));
 
-/* The guaranteed Clover is now available among the choices. */
-if(tapperCloverGuaranteePending){
-tapperCloverGuaranteePending=false;
-}
-
 document.getElementById("mythicalModal").style.display="flex";
 document.getElementById("choiceModal").style.display="none";
 }
@@ -1998,7 +1998,6 @@ function createCardElement(card,isMythical){
 let div=document.createElement("div");
 div.className=isMythical?"myth-card":"card";
 if(card.id==="clover")div.classList.add("clover-card");
-if(card.id==="barrageClover")div.classList.add("rare-clover-card");
 div.innerHTML=`<div class="emoji">${card.emoji}</div><b>${card.name}</b><p>${card.desc}</p><span class="debuff">${card.debuff||""}</span>`;
 div.addEventListener("click",()=>chooseCard(card,div,isMythical));
 return div;
@@ -2010,7 +2009,7 @@ playBuy();chestQueue.shift();update();processNextManualChest();
 }
 function collectMythCard(){
 if(!pendingMythBuff||currentChestType!=="mythical")return;
-let buff=pendingMythBuff;applyCard("mythical",buff);pendingMythBuff=null;
+let buff=pendingMythBuff;applyCard("mythical",buff);consumeGuaranteedMythic(buff);pendingMythBuff=null;
 playMythical();chestQueue.shift();update();processNextManualChest();
 }
 
@@ -2021,7 +2020,7 @@ autoCritChance=capCritChance(autoCritChance);
 
 document.getElementById("score").innerText="Score: "+fmt(score);
 document.getElementById("coins").innerText="Coins: "+fmt(coins);
-document.getElementById("power").innerText="Per Click: "+fmt(clickPower)+" | Auto: "+fmt(autoPower)+"/tap ("+(autoIntervalMs()/1000).toFixed(1)+"s)"+(autoBarrageUnlocked?" | 🍀 BARRAGE READY":"");
+document.getElementById("power").innerText="Per Click: "+fmt(clickPower)+" | Auto: "+fmt(autoPower)+"/tap ("+(autoIntervalMs()/1000).toFixed(1)+"s)";
 document.getElementById("priceAutoSpeed").innerText=fmt(getTotalCost(prices.autoSpeed));
 document.getElementById("critInfo").innerText="CRIT: "+critChance.toFixed(1)+"% Chance | x"+fmt(critDamage)+" Damage";
 document.getElementById("autoCritInfo").innerText="AUTO CRIT: "+autoCritChance.toFixed(1)+"% Chance | x"+fmt(autoCritDamage)+" Damage";
@@ -2263,8 +2262,8 @@ if(!confirm(
 ))return;
 
 score=0n;coins=0n;clickPower=1n;autoPower=0n;
-autoSpeedLevel=0;autoBarrageUnlocked=false;autoCycleCount=0;
-if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null}autoBurstActive=false;
+autoSpeedLevel=0;
+if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null}
 critChance=0;critDamage=2n;autoCritChance=0;autoCritDamage=2n;coinBonusPercent=0;coinBonusRemainder=0;
 buyAmount=1;normalChests=0;mythicalChests=0;
 lifetimePoints=0n;totalCookieTaps=0;totalCriticalHits=0;totalAutoTaps=0;totalAutoCriticalHits=0;
@@ -2274,6 +2273,7 @@ totalUpgradeLevels=0;totalShopPurchases=0;
 tapperEndlessClaims=0;
 tapperEndlessBase=0;
 tapperCloverGuaranteePending=false;
+humanizeVGuaranteePending=false;automationXGuaranteePending=false;
 
 achievementCategories.forEach(category=>{
 achievementClaimed[category.id]=[];
@@ -2317,32 +2317,20 @@ showAutoPopup(gain,isAutoCrit);
 if(isAutoCrit)playAutoCrit();
 update();
 }
-function runAutoBarrage(remaining){
-if(remaining<=0){autoBurstActive=false;scheduleAutoTap();return}
-if(isChoosing){autoTimer=setTimeout(()=>runAutoBarrage(remaining),150);return}
-performAutoTap();
-autoTimer=setTimeout(()=>runAutoBarrage(remaining-1),120);
-}
 function scheduleAutoTap(){
 if(autoTimer!==null)clearTimeout(autoTimer);
 autoTimer=setTimeout(()=>{
 autoTimer=null;
 if(isChoosing){scheduleAutoTap();return}
 if(autoPower<=0n){scheduleAutoTap();return}
-autoCycleCount++;
-if(autoBarrageUnlocked&&autoCycleCount%8===0){
-autoBurstActive=true;
-runAutoBarrage(5);
-}else{
 performAutoTap();
 scheduleAutoTap();
-}
 },autoIntervalMs());
 }
 function restartAutoScheduler(){
 if(autoTimer!==null)clearTimeout(autoTimer);
 autoTimer=null;
-if(!autoBurstActive)scheduleAutoTap();
+scheduleAutoTap();
 }
 scheduleAutoTap();
 
