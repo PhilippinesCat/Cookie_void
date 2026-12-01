@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>COOKIE VOID 3.3 AUTO REWORK</title>
+<title>COOKIE VOID QA1 - BLACK MARKET</title>
 
 <style>
 *{box-sizing:border-box}
@@ -398,6 +398,24 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 .guide-step b{color:#ffe16b}
 @media(max-width:420px){#bottomBar{gap:5px;width:calc(100% - 12px);max-width:none}.bottomBtn{font-size:14px;padding:10px 6px}}
 
+
+/* BLACK MARKET + INVENTORY */
+#blackMarketButton,#inventoryButton{width:100%;max-width:300px;padding:12px;font-size:20px;font-weight:bold;border-radius:12px}
+#blackMarketButton{background:linear-gradient(135deg,#160909,#3b0909);color:#ff7777;border:1px solid #9d2929;box-shadow:0 0 16px #8b000044}
+#inventoryButton{background:#171722;color:#d8c8ff;border:1px solid #67518e}
+#blackMarketModal,#inventoryModal{display:none;position:fixed;inset:0;z-index:27;background:rgba(0,0,0,.94);backdrop-filter:blur(7px);justify-content:center;align-items:center;padding:12px}
+#blackMarketModal .market-box{width:100%;max-width:390px;max-height:92vh;overflow-y:auto;position:relative;padding:20px;border:1px solid #7b2424;border-radius:16px;background:radial-gradient(ellipse at top,#321010 0%,#100909 48%,#050505 100%);box-shadow:0 0 28px #8b000055;display:flex;flex-direction:column;gap:12px}
+.market-title{text-align:center;color:#ff7777;text-shadow:0 0 12px #b00000;margin:4px 0}
+.market-subtitle{text-align:center;color:#a88b8b;font-size:12px;margin:0 0 8px}
+.market-item{padding:13px;border:1px solid #592626;border-radius:12px;background:linear-gradient(120deg,#1c1111,#0b0808);display:flex;flex-direction:column;gap:6px}
+.market-item b{color:#ffd2a0;font-size:17px}.market-item p{margin:0;color:#bbaaaa;font-size:13px;line-height:1.4}
+.market-item button,.inventory-item button{padding:10px;border:1px solid #8f3636;border-radius:8px;background:#4b1515;color:#fff;font-weight:bold;font-family:inherit}
+.market-item button:disabled{background:#292020;color:#888;border-color:#443333}
+.inventory-box{width:100%;max-width:380px;max-height:90vh;overflow-y:auto;position:relative;padding:20px;border:1px solid #67518e;border-radius:16px;background:linear-gradient(150deg,#171321,#08080e 70%);display:flex;flex-direction:column;gap:12px}
+.inventory-item{padding:13px;border:1px solid #4b3d68;border-radius:10px;background:#171421;display:flex;flex-direction:column;gap:8px}
+.inventory-item b{color:#e3d2ff}.inventory-item p{margin:0;color:#aaa;font-size:13px}
+.inventory-empty{text-align:center;padding:24px;color:#888;border:1px dashed #51445f;border-radius:10px}
+
 </style>
 </head>
 
@@ -409,7 +427,7 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 
 <div id="mainMenu">
 <h1>✦ COOKIE VOID ✦</h1>
-<div class="menu-version">UPDATE 2.0</div>
+<div class="menu-version">UPDATE QA1</div>
 <div id="onlinePlayerCount" style="color:#aaa;font-size:13px">🌐 Registered players: …</div>
 <div id="accountStatusMenu" style="color:#c9aaff;font-size:13px;text-align:center">Not signed in</div>
 <button class="menu-btn" id="playMenuBtn" onclick="startGame()">▶ PLAY</button>
@@ -438,7 +456,29 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 
 <button id="openShopBtn" onclick="openShop()">🛒 OPEN SHOP</button>
 <button id="achievementButton" onclick="openAchievements()">🏆 ACHIEVEMENTS</button>
+<button id="blackMarketButton" onclick="openBlackMarket()">☠️ BLACK MARKET</button>
+<button id="inventoryButton" onclick="openInventory()">🎒 INVENTORY</button>
 <p id="message"></p>
+</div>
+
+
+<div id="blackMarketModal">
+ <div class="market-box">
+  <button class="closeBtn" onclick="closeBlackMarket()">X</button>
+  <h2 class="market-title">☠️ THE BLACK MARKET</h2>
+  <p class="market-subtitle">A place where forbidden power changes hands. No refunds.</p>
+  <div class="market-item"><b>📕 BOOK OF TAPPING</b><p>Unlocks a passive ×2 multiplier for all tap damage. The multiplier is applied after every other tap buff and critical calculation.</p><p>Price: <strong>1,000,000 Coins</strong></p><button id="buyTapBookBtn" onclick="buyBlackMarketBook('tap')">BUY BOOK</button></div>
+  <div class="market-item"><b>📘 BOOK OF AUTOMATIONS</b><p>Unlocks a passive ×2 multiplier for all auto damage. The multiplier is applied after every other auto buff and critical calculation.</p><p>Price: <strong>5,000,000 Coins</strong></p><button id="buyAutoBookBtn" onclick="buyBlackMarketBook('auto')">BUY BOOK</button></div>
+  <p style="color:#765f5f;font-size:11px;text-align:center;margin:0">Purchased books are stored in your Inventory. Each book can be switched ON or OFF.</p>
+ </div>
+</div>
+<div id="inventoryModal">
+ <div class="inventory-box">
+  <button class="closeBtn" onclick="closeInventory()">X</button>
+  <h2 style="text-align:center;color:#d8c8ff;margin:4px 0">🎒 INVENTORY</h2>
+  <p style="text-align:center;color:#8f83a8;font-size:12px;margin:0">Your owned Black Market items</p>
+  <div id="inventoryItems"></div>
+ </div>
 </div>
 
 <div id="achievementModal">
@@ -716,6 +756,8 @@ let normalChests=0,mythicalChests=0;
 let isChoosing=false,pendingBuff=null,pendingMythBuff=null;
 let cardClaimMode="manual",chestQueue=[],currentChestType=null;
 let settingsFromMenu=false;
+let blackMarketBooks={tap:false,auto:false};
+let blackMarketEnabled={tap:false,auto:false};
 
 /* BACKGROUND MUSIC PLAYLIST */
 const backgroundMusic=document.getElementById("backgroundMusic");
@@ -1650,7 +1692,8 @@ achievementAwaitingContinue,
 tapperEndlessClaims,
 tapperEndlessBase,
 tapperCloverGuaranteePending,
-humanizeVGuaranteePending,automationXGuaranteePending
+humanizeVGuaranteePending,automationXGuaranteePending,
+blackMarketBooks,blackMarketEnabled
 };
 try{
 localStorage.setItem(SAVE_KEY,JSON.stringify(saveData));
@@ -1685,6 +1728,8 @@ prices={...initialPrices};
 Object.keys(initialPrices).forEach(k=>{if(data.prices[k]!==undefined)prices[k]=big(data.prices[k])});
 }
 if(data.counts&&typeof data.counts==="object")counts={...counts,...data.counts};
+blackMarketBooks={tap:data.blackMarketBooks?.tap===true,auto:data.blackMarketBooks?.auto===true};
+blackMarketEnabled={tap:blackMarketBooks.tap&&data.blackMarketEnabled?.tap===true,auto:blackMarketBooks.auto&&data.blackMarketEnabled?.auto===true};
 // Migration: players who loaded the earlier Auto Speed build start at the corrected 100k base price until they buy a level.
 if(autoSpeedLevel===0)prices.autoSpeed=initialPrices.autoSpeed;
 
@@ -2032,6 +2077,40 @@ let buff=pendingMythBuff;applyCard("mythical",buff);consumeGuaranteedMythic(buff
 playMythical();chestQueue.shift();update();processNextManualChest();
 }
 
+
+/* BLACK MARKET + INVENTORY */
+const BLACK_MARKET_PRICES={tap:1000000n,auto:5000000n};
+function openBlackMarket(){if(isChoosing)return;document.getElementById("blackMarketModal").style.display="flex";hideBottomUI();renderBlackMarket();playClick()}
+function closeBlackMarket(){document.getElementById("blackMarketModal").style.display="none";showBottomUI();playClick()}
+function openInventory(){if(isChoosing)return;document.getElementById("inventoryModal").style.display="flex";hideBottomUI();renderInventory();playClick()}
+function closeInventory(){document.getElementById("inventoryModal").style.display="none";showBottomUI();playClick()}
+function renderBlackMarket(){
+ const tap=document.getElementById("buyTapBookBtn"),auto=document.getElementById("buyAutoBookBtn");
+ tap.disabled=blackMarketBooks.tap;tap.innerText=blackMarketBooks.tap?"ALREADY OWNED":"BUY — 1,000,000 COINS";
+ auto.disabled=blackMarketBooks.auto;auto.innerText=blackMarketBooks.auto?"ALREADY OWNED":"BUY — 5,000,000 COINS";
+}
+function buyBlackMarketBook(type){
+ if(type!=="tap"&&type!=="auto")return;
+ if(blackMarketBooks[type]){playError();return}
+ const cost=BLACK_MARKET_PRICES[type];
+ if(coins<cost){document.getElementById("message").innerText="Not enough coins for that book!";playError();return}
+ coins-=cost;blackMarketBooks[type]=true;blackMarketEnabled[type]=true;
+ renderBlackMarket();renderInventory();update();saveGame();
+ document.getElementById("message").innerText=(type==="tap"?"Book of Tapping":"Book of Automations")+" purchased and activated!";playBuy();
+}
+function toggleBlackMarketBook(type){
+ if(!blackMarketBooks[type])return;
+ blackMarketEnabled[type]=!blackMarketEnabled[type];renderInventory();update();saveGame();playClick();
+ document.getElementById("message").innerText=(type==="tap"?"Book of Tapping":"Book of Automations")+" turned "+(blackMarketEnabled[type]?"ON":"OFF")+".";
+}
+function renderInventory(){
+ const host=document.getElementById("inventoryItems");if(!host)return;
+ const items=[{id:"tap",name:"📕 BOOK OF TAPPING",desc:"×2 final tap damage multiplier"},{id:"auto",name:"📘 BOOK OF AUTOMATIONS",desc:"×2 final auto damage multiplier"}];
+ const owned=items.filter(item=>blackMarketBooks[item.id]);
+ if(!owned.length){host.innerHTML='<div class="inventory-empty">Your inventory is empty.<br>Visit the Black Market to acquire forbidden power.</div>';return}
+ host.innerHTML=owned.map(item=>`<div class="inventory-item"><b>${item.name}</b><p>${item.desc}</p><p>Status: <strong style="color:${blackMarketEnabled[item.id]?"#71ff9a":"#ff8585"}">${blackMarketEnabled[item.id]?"ON":"OFF"}</strong></p><button onclick="toggleBlackMarketBook('${item.id}')">TURN ${blackMarketEnabled[item.id]?"OFF":"ON"}</button></div>`).join("");
+}
+
 /* UPDATE DISPLAY */
 function update(){
 critChance=capCritChance(critChance);
@@ -2235,6 +2314,7 @@ if(isCrit){
 gain=(clickPower*critDamage*BigInt(Math.round((100+critDamageBonusPercent)*1000000)))/100000000n;
 totalCriticalHits++;
 }
+if(blackMarketBooks.tap&&blackMarketEnabled.tap)gain*=2n;
 score+=gain;addEarnedCoins(gain);lifetimePoints+=gain;update();
 if(isCrit)playCrit();else playClick();
 
@@ -2284,6 +2364,7 @@ score=0n;coins=0n;clickPower=1n;autoPower=0n;
 autoSpeedLevel=0;
 if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null}
 critChance=0;critDamage=2n;autoCritChance=0;autoCritDamage=2n;critDamageBonusPercent=0;autoCritDamageBonusPercent=0;coinBonusPercent=0;coinBonusRemainder=0;
+blackMarketBooks={tap:false,auto:false};blackMarketEnabled={tap:false,auto:false};
 buyAmount=1;normalChests=0;mythicalChests=0;
 lifetimePoints=0n;totalCookieTaps=0;totalCriticalHits=0;totalAutoTaps=0;totalAutoCriticalHits=0;
 totalUpgradeLevels=0;totalShopPurchases=0;
@@ -2331,6 +2412,7 @@ totalAutoTaps++;
 let isAutoCrit=Math.random()*100<autoCritChance;
 let gain=isAutoCrit?(autoPower*autoCritDamage*BigInt(Math.round((100+autoCritDamageBonusPercent)*1000000)))/100000000n:autoPower;
 if(isAutoCrit)totalAutoCriticalHits++;
+if(blackMarketBooks.auto&&blackMarketEnabled.auto)gain*=2n;
 score+=gain;addEarnedCoins(gain);lifetimePoints+=gain;
 showAutoPopup(gain,isAutoCrit);
 if(isAutoCrit)playAutoCrit();
