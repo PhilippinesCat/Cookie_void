@@ -952,10 +952,8 @@ return tierNames[tier]+" "+["I","II","III","IV","V"][level-1];
 }
 function getAchievementTier(index){return Math.floor(index/5)}
 function getAchievementRequirement(category,index){
-let value=category.base;
-for(let i=0;i<index;i++)value=Math.ceil(value*category.growth);
-
-/* ALL ACHIEVEMENTS: 50% lower requirement at every stage */
+/* ALL ACHIEVEMENTS: start at 50% of base, then increase by 10% per level */
+let value=category.base*Math.pow(1.1,index);
 value=Math.ceil(value*0.5);
 return BigInt(value);
 }
