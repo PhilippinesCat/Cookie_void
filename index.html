@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Cookie Void 3.1 The Chest Rework</title>
+<title>COOKIE VOID 3.3 AUTO REWORK</title>
 
 <style>
 *{box-sizing:border-box}
@@ -773,12 +773,14 @@ if(!seen){document.getElementById("welcomeContent").style.display="block";docume
 let lifetimePoints=0n;
 let totalCookieTaps=0;
 let totalCriticalHits=0;
+let totalAutoTaps=0;
+let totalAutoCriticalHits=0;
 let totalUpgradeLevels=0;
 let totalShopPurchases=0;
 
 /* ACHIEVEMENT PROGRESSION */
 const achievementClaimed={
-upgrader:[],shopper:[],points:[],tapper:[],critical:[]
+upgrader:[],shopper:[],points:[],tapper:[],critical:[],autoTapper:[],autoCritical:[]
 };
 
 const achievementAwaitingContinue={
@@ -786,7 +788,9 @@ upgrader:false,
 shopper:false,
 points:false,
 tapper:false,
-critical:false
+critical:false,
+autoTapper:false,
+autoCritical:false
 };
 
 /* COOKIE TAPPER ENDLESS PROGRESSION */
@@ -804,12 +808,12 @@ const WEEK_SCORES_KEY="cookieVoidWeeklyScores_v2";
 const initialPrices={
 double:50n,triple:150n,mega:500n,auto:300n,
 critChance:100n,critDmg:150n,
-autoCritChance:500000n,autoCritDmg:500000n
+autoCritChance:500000n,autoCritDmg:500000n,autoSpeed:100000n
 };
 let prices={...initialPrices};
 let counts={
 double:0,triple:0,mega:0,auto:0,
-critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0
+critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0,autoSpeed:0
 };
 let powerUps={double:1n,triple:4n,mega:10n};
 
@@ -869,9 +873,19 @@ base:100,growth:2.5,metric:()=>BigInt(totalCookieTaps),
 unit:"cookie taps"
 },
 {
-id:"critical",name:"💥 CRITICAL MASTER",description:"Land critical hits with your cookie.",
+id:"critical",name:"💥 CRITICAL MASTER",description:"Land critical hits with your cookie manually.",
 base:5,growth:2.5,metric:()=>BigInt(totalCriticalHits),
-unit:"critical hits"
+unit:"manual critical hits"
+},
+{
+id:"autoTapper",name:"🤖 AUTO CLICKER",description:"Let your Auto Tapper generate taps automatically.",
+base:100,growth:2.5,metric:()=>BigInt(totalAutoTaps),
+unit:"auto taps"
+},
+{
+id:"autoCritical",name:"⚡ AUTO CRIT MASTER",description:"Trigger critical hits using your Auto Tapper.",
+base:5,growth:2.5,metric:()=>BigInt(totalAutoCriticalHits),
+unit:"auto critical hits"
 }
 ];
 
@@ -1602,7 +1616,7 @@ buyAmount,normalChests,mythicalChests,
 prices:Object.fromEntries(Object.entries(prices).map(([k,v])=>[k,v.toString()])),
 counts,cardClaimMode,soundOn,soundVolume,
 lifetimePoints:lifetimePoints.toString(),
-totalCookieTaps,totalCriticalHits,totalUpgradeLevels,totalShopPurchases,
+totalCookieTaps,totalCriticalHits,totalAutoTaps,totalAutoCriticalHits,totalUpgradeLevels,totalShopPurchases,
 achievementClaimed,
 achievementAwaitingContinue,
 tapperEndlessClaims,
@@ -1640,10 +1654,14 @@ prices={...initialPrices};
 Object.keys(initialPrices).forEach(k=>{if(data.prices[k]!==undefined)prices[k]=big(data.prices[k])});
 }
 if(data.counts&&typeof data.counts==="object")counts={...counts,...data.counts};
+// Migration: players who loaded the earlier Auto Speed build start at the corrected 100k base price until they buy a level.
+if(autoSpeedLevel===0)prices.autoSpeed=initialPrices.autoSpeed;
 
 lifetimePoints=big(data.lifetimePoints);
 totalCookieTaps=Number(data.totalCookieTaps)||0;
 totalCriticalHits=Number(data.totalCriticalHits)||0;
+totalAutoTaps=Number(data.totalAutoTaps)||0;
+totalAutoCriticalHits=Number(data.totalAutoCriticalHits)||0;
 totalUpgradeLevels=Number(data.totalUpgradeLevels)||0;
 totalShopPurchases=Number(data.totalShopPurchases)||0;
 
@@ -2219,7 +2237,7 @@ autoSpeedLevel=0;autoBarrageUnlocked=false;autoCycleCount=0;
 if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null}autoBurstActive=false;
 critChance=0;critDamage=2n;autoCritChance=0;autoCritDamage=2n;
 buyAmount=1;normalChests=0;mythicalChests=0;
-lifetimePoints=0n;totalCookieTaps=0;totalCriticalHits=0;
+lifetimePoints=0n;totalCookieTaps=0;totalCriticalHits=0;totalAutoTaps=0;totalAutoCriticalHits=0;
 totalUpgradeLevels=0;totalShopPurchases=0;
 
 /* Reset endless Cookie Tapper progress and Clover guarantee. */
@@ -2260,9 +2278,10 @@ hideChestNotif();showBottomUI();update();restartAutoScheduler();playLevelUp();
 function autoIntervalMs(){return Math.max(100,1500-autoSpeedLevel*100)}
 function performAutoTap(){
 if(autoPower<=0n)return;
+totalAutoTaps++;
 let isAutoCrit=Math.random()*100<autoCritChance;
 let gain=isAutoCrit?autoPower*autoCritDamage:autoPower;
-if(isAutoCrit)totalCriticalHits++;
+if(isAutoCrit)totalAutoCriticalHits++;
 score+=gain;coins+=gain;lifetimePoints+=gain;
 showAutoPopup(gain,isAutoCrit);
 if(isAutoCrit)playAutoCrit();
