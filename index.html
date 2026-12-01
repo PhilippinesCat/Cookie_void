@@ -954,6 +954,11 @@ function getAchievementTier(index){return Math.floor(index/5)}
 function getAchievementRequirement(category,index){
 let value=category.base;
 for(let i=0;i<index;i++)value=Math.ceil(value*category.growth);
+
+/* COOKIE TAPPER + AUTO CLICKER: 20% lower requirement at every stage */
+if(category.id==="tapper"||category.id==="autoTapper"){
+value=Math.ceil(value*0.8);
+}
 return BigInt(value);
 }
 function getAchievementReward(index){
@@ -2447,4 +2452,4 @@ update();
 showFirstTimeIntro();
 </script>
 </body>
-  </html>
+ </html>
