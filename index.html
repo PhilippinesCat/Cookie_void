@@ -1368,6 +1368,72 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_wSdRPOmhOZQxm0cFxAwuSQ_8NQ6HiXC
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 let currentUser = null;
 let currentUsername = null;
+let cloudSaveReadyUserId = null;
+let cloudSaveSyncPromise = null;
+let cloudSaveLastError = null;
+
+// Cloud saves are tied to the Supabase account, not the GitHub Pages URL.
+async function saveCloudGame(saveData){
+  if(!currentUser || cloudSaveReadyUserId!==currentUser.id)return;
+  try{
+    const {error}=await supabaseClient.from("game_saves").upsert({
+      user_id:currentUser.id,
+      save_data:saveData,
+      updated_at:new Date().toISOString()
+    },{onConflict:"user_id"});
+    if(error)throw error;
+    cloudSaveLastError=null;
+    const status=document.getElementById("saveStatus");
+    if(status)status.innerText="✓ Progress saved locally and to your account.";
+  }catch(error){
+    cloudSaveLastError=error;
+    console.error("Cloud save error:",error);
+    const status=document.getElementById("saveStatus");
+    if(status)status.innerText="Saved on this device; cloud save failed. Check the game_saves table setup.";
+  }
+}
+
+async function syncCloudSaveForUser(userId){
+  if(!userId)return;
+  if(cloudSaveSyncPromise)return cloudSaveSyncPromise;
+  cloudSaveSyncPromise=(async()=>{
+    cloudSaveReadyUserId=null;
+    try{
+      const {data:remote,error}=await supabaseClient.from("game_saves")
+        .select("save_data,updated_at").eq("user_id",userId).maybeSingle();
+      if(error)throw error;
+      let localData=null;
+      try{localData=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");}catch(e){}
+      const remoteData=remote?.save_data;
+      const localTime=Number(localData?.savedAt)||0;
+      const remoteTime=Number(remoteData?.savedAt)||new Date(remote?.updated_at||0).getTime()||0;
+      if(remoteData && remoteTime>localTime){
+        localStorage.setItem(SAVE_KEY,JSON.stringify(remoteData));
+        loadGame(remoteData);
+        update();
+        restartAutoScheduler();
+        const status=document.getElementById("saveStatus");
+        if(status)status.innerText="✓ Cloud progress restored to this device.";
+      }else if(localData){
+        cloudSaveReadyUserId=userId;
+        await saveCloudGame(localData);
+      }else if(remoteData){
+        localStorage.setItem(SAVE_KEY,JSON.stringify(remoteData));
+        loadGame(remoteData);update();restartAutoScheduler();
+      }else{
+        cloudSaveReadyUserId=userId;
+        await saveCloudGame(buildSaveData());
+      }
+      cloudSaveReadyUserId=userId;
+    }catch(error){
+      cloudSaveReadyUserId=null;
+      console.error("Cloud save sync error:",error);
+      const status=document.getElementById("saveStatus");
+      if(status)status.innerText="Cloud save unavailable. Your local save still works; check the game_saves SQL setup.";
+    }
+  })();
+  try{await cloudSaveSyncPromise;}finally{cloudSaveSyncPromise=null;}
+}
 
 function usernameToInternalEmail(username){
   return username.trim().toLowerCase() + "@cookievoid.invalid";
@@ -1415,10 +1481,12 @@ async function refreshAuthSession(){
   }
   updateAccountDisplay();
   refreshRegisteredPlayerCount();
+  if(currentUser)await syncCloudSaveForUser(currentUser.id);
+  else cloudSaveReadyUserId=null;
 }
 supabaseClient.auth.onAuthStateChange((_event,session)=>{
   currentUser=session?.user||null;
-  if(!currentUser){currentUsername=null;updateAccountDisplay();}
+  if(!currentUser){currentUsername=null;cloudSaveReadyUserId=null;updateAccountDisplay();}
   else{
     const authUser=session.user;
     setTimeout(async()=>{
@@ -1427,6 +1495,7 @@ supabaseClient.auth.onAuthStateChange((_event,session)=>{
       currentUsername=data?.username||authUser.user_metadata?.username||"Player";
       updateAccountDisplay();
       refreshRegisteredPlayerCount();
+      await syncCloudSaveForUser(authUser.id);
     },0);
   }
 });
@@ -1492,6 +1561,7 @@ async function loginAccount(){
     // Auth success is the source of truth. A missing/unreadable profile row must not block sign-in.
     currentUsername=profile?.username||data.user.user_metadata?.username||username;
     updateAccountDisplay();refreshRegisteredPlayerCount();
+    await syncCloudSaveForUser(data.user.id);
     setAccountMessage("Welcome back, "+currentUsername+"!");
     document.getElementById("accountPassword").value="";
     playBuy();
@@ -1504,7 +1574,7 @@ async function logoutAccount(){
   try{
     const {error}=await supabaseClient.auth.signOut();
     if(error)throw error;
-    currentUser=null;currentUsername=null;updateAccountDisplay();
+    currentUser=null;currentUsername=null;cloudSaveReadyUserId=null;updateAccountDisplay();
     setAccountMessage("Signed out. Your local game save remains on this device.");
     playClick();
   }catch(error){
@@ -1677,13 +1747,9 @@ async function submitLeaderboardScore(){
 }
 setInterval(checkWeeklyReset,30000);
 
-/* MANUAL SAVE */
-function saveGame(){
-if(isChoosing){
-document.getElementById("saveStatus").innerText="Finish choosing your chest card before saving.";
-playError();return;
-}
-const saveData={
+/* LOCAL + CLOUD SAVE */
+function buildSaveData(){
+return {
 score:score.toString(),coins:coins.toString(),clickPower:clickPower.toString(),
 autoPower:autoPower.toString(),autoSpeedLevel,
 critChance,critDamage:critDamage.toString(),critDamageBonusPercent,
@@ -1699,22 +1765,33 @@ tapperEndlessClaims,
 tapperEndlessBase,
 tapperCloverGuaranteePending,
 humanizeVGuaranteePending,automationXGuaranteePending,
-blackMarketBooks,blackMarketEnabled
+blackMarketBooks,blackMarketEnabled,
+savedAt:Date.now()
 };
+}
+function saveGame(showFeedback=true){
+if(isChoosing){
+if(showFeedback){document.getElementById("saveStatus").innerText="Finish choosing your chest card before saving.";playError();}
+return;
+}
+const saveData=buildSaveData();
 try{
 localStorage.setItem(SAVE_KEY,JSON.stringify(saveData));
-document.getElementById("saveStatus").innerText="✓ Progress saved successfully!";
-document.getElementById("message").innerText="💾 Game progress saved!";
-playBuy();
+if(showFeedback){
+ document.getElementById("saveStatus").innerText=currentUser?"✓ Progress saved on this device. Syncing account…":"✓ Progress saved successfully on this device.";
+ document.getElementById("message").innerText="💾 Game progress saved!";
+ playBuy();
+}
+if(currentUser&&cloudSaveReadyUserId===currentUser.id)saveCloudGame(saveData);
 }catch(error){
-document.getElementById("saveStatus").innerText="Unable to save. Storage may be unavailable.";
-playError();
+if(showFeedback){document.getElementById("saveStatus").innerText="Unable to save. Storage may be unavailable.";playError();}
 }
 }
-function loadGame(){
+
+function loadGame(dataOverride=null){
 try{
-const saved=localStorage.getItem(SAVE_KEY);if(!saved)return;
-const data=JSON.parse(saved);
+const saved=localStorage.getItem(SAVE_KEY);if(!saved&&!dataOverride)return;
+const data=dataOverride||JSON.parse(saved);
 
 score=big(data.score);coins=big(data.coins);
 clickPower=big(data.clickPower)||1n;autoPower=big(data.autoPower);
@@ -2441,6 +2518,11 @@ scheduleAutoTap();
 }
 scheduleAutoTap();
 
+/* AUTOMATIC BACKUP: local save every 15 seconds; cloud save when signed in. */
+setInterval(()=>saveGame(false),15000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveGame(false)});
+window.addEventListener("pagehide",()=>saveGame(false));
+
 /* INITIALIZATION */
 checkWeeklyReset();
 loadGame();
@@ -2453,4 +2535,4 @@ update();
 showFirstTimeIntro();
 </script>
 </body>
- </html>
+   </html>
