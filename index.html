@@ -2,62 +2,59 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>COOKIE VOID QA1 - BLACK MARKET</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookie Void Incomplete v10.0</title>
 
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;scroll-behavior:smooth}
 body{
-font-family:'Courier New',monospace;background:#000;color:white;
+font-family:'Courier New',monospace;background:#07140d;color:white;
 min-height:100vh;display:flex;flex-direction:column;align-items:center;
 overflow-x:hidden
 }
 button{font-family:inherit;cursor:pointer}
 #space{
-position:fixed;inset:0;z-index:0;pointer-events:none;
-background:radial-gradient(ellipse at 50% 30%,#0a0a20,#000 70%);
-overflow:hidden
+position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+background:
+ radial-gradient(ellipse at 50% 12%,rgba(255,220,142,.16),transparent 38%),
+ linear-gradient(180deg,#172b25 0%,#10241a 43%,#08170f 75%,#050d09 100%);
 }
-.star{
-position:absolute;background:white;border-radius:50%;
-animation:twinkle var(--dur) ease-in-out infinite alternate;opacity:.3
-}
-@keyframes twinkle{from{opacity:.2;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}
-.shooting{
-position:absolute;width:60px;height:2px;
-background:linear-gradient(90deg,white,transparent);
-transform:rotate(-30deg);animation:shoot 6s linear infinite;opacity:0
-}
-@keyframes shoot{
-0%{opacity:0;transform:translateX(0) translateY(0) rotate(-30deg)}
-5%{opacity:1}
-15%{opacity:0;transform:translateX(-250px) translateY(140px) rotate(-30deg)}
-100%{opacity:0}
-}
+#space:before,#space:after{content:"";position:absolute;inset:0;pointer-events:none}
+#space:before{background:
+ radial-gradient(ellipse at 8% 48%,#29452d 0 7%,transparent 7.5%),
+ radial-gradient(ellipse at 22% 38%,#203e29 0 10%,transparent 10.5%),
+ radial-gradient(ellipse at 82% 40%,#29482e 0 11%,transparent 11.5%),
+ radial-gradient(ellipse at 96% 52%,#1c3826 0 9%,transparent 9.5%),
+ linear-gradient(90deg,rgba(3,10,6,.78),transparent 22%,transparent 78%,rgba(3,10,6,.8));
+ filter:blur(2px)}
+#space:after{background:linear-gradient(180deg,transparent 48%,rgba(5,17,9,.28) 68%,rgba(2,9,5,.78));}
 #mainMenu{
-position:fixed;inset:0;z-index:50;
-background:radial-gradient(ellipse at 50% 30%,#10102c,#000 75%);
-display:flex;flex-direction:column;justify-content:center;align-items:center;
-gap:16px;padding:20px
+position:fixed;inset:0;z-index:50;width:100%;min-height:100vh;min-height:100dvh;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:clamp(10px,2.2vh,18px);padding:24px 18px;
+overflow-y:auto;overflow-x:hidden;text-align:center;
+background:
+ radial-gradient(ellipse at 50% 18%,rgba(170,205,132,.20),transparent 38%),
+ linear-gradient(180deg,rgba(7,22,14,.30),rgba(3,12,8,.82)),
+ radial-gradient(ellipse at 50% 25%,#45613b 0%,#172f20 48%,#07130c 100%);
 }
-#mainMenu h1{
-font-size:clamp(35px,10vw,52px);letter-spacing:4px;
-margin:0 0 8px;text-align:center;text-shadow:0 0 25px white
+#mainMenu h1{width:100%;margin:0 0 4px;font-size:clamp(30px,8vw,48px);line-height:1.25;letter-spacing:clamp(2px,1vw,5px);text-align:center;color:#fff;text-shadow:0 0 18px rgba(220,255,210,.45)}
+#mainMenu .menu-version{font-size:13px;color:#d7dfc9;letter-spacing:2px}
+#onlinePlayerCount,#accountStatusMenu{width:100%;max-width:340px;text-align:center;line-height:1.5}
+#mainMenu .menu-btn{
+display:block;width:min(86vw,340px);min-height:48px;padding:13px 16px;
+border:1px solid rgba(202,220,188,.65);border-radius:8px;
+background:linear-gradient(135deg,#233d2b,#101e16);color:#f4f3e8;
+font: bold 16px 'Courier New',monospace;letter-spacing:1px;text-align:center;
+box-shadow:0 5px 18px rgba(0,0,0,.28);white-space:normal;
 }
-.menu-version{color:#ff00ff;font-size:20px;letter-spacing:4px;margin-bottom:22px}
-.menu-btn{
-width:100%;max-width:290px;padding:17px;border-radius:13px;
-font-size:24px;font-weight:bold;border:1px solid #555;
-background:#191929;color:white
-}
-#playMenuBtn{
-background:#ffd700;color:black;border-color:#ffe766;
-box-shadow:0 5px 0 #a68b00
-}
-#playMenuBtn:active,.menu-btn:active{transform:translateY(3px)}
-#menuBottomButtons{display:flex;gap:10px;width:100%;max-width:290px}
-#menuBottomButtons .menu-btn{flex:1;padding:15px 5px;font-size:19px;background:#17172a}
+#mainMenu #playMenuBtn{min-height:58px;font-size:21px;background:linear-gradient(135deg,#d9e5c9,#879e72);color:#142017;border-color:#e9f4d9}
+#mainMenu button:active{transform:scale(.98)}
+#menuBottomButtons{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;margin-top:4px}
+#menuBottomButtons .menu-btn{font-size:15px}
+@media(min-width:700px){#mainMenu{gap:14px}#mainMenu .menu-btn{width:min(70vw,360px)}}
+
 #main{
 position:relative;z-index:1;width:100%;max-width:420px;display:none;
 flex-direction:column;align-items:center;gap:12px;padding:14px 14px 110px;flex:1
@@ -113,6 +110,25 @@ display:none;
 background:#211b38;color:#ffe16b;border:1px solid #a78bff;
 box-shadow:0 4px 0 #49366d
 }
+
+#marketsButton,#inventoryButton,#rebirthButton,#combatButton,#dailyButton{
+ width:100%;max-width:300px;padding:12px 14px;font: bold 17px 'Courier New',monospace;
+ color:#e8e2d5;background:linear-gradient(145deg,rgba(34,48,39,.92),rgba(15,25,20,.96));
+ border:1px solid rgba(173,197,160,.35);border-radius:12px;
+ box-shadow:inset 0 1px rgba(255,255,255,.07),0 4px 12px rgba(0,0,0,.24);
+ text-shadow:0 1px 2px #000;transition:background .15s,border-color .15s,transform .15s
+}
+#marketsButton{color:#e8dcb7;border-color:rgba(190,165,105,.45)}
+#inventoryButton{color:#d8c8ff;border-color:rgba(167,139,255,.35)}
+#rebirthButton{background:linear-gradient(145deg,rgba(55,35,82,.94),rgba(24,18,39,.98));color:#eadbff;border-color:rgba(167,139,255,.55)}
+#combatButton{color:#ffe3b2;border-color:rgba(210,151,91,.48)}
+#dailyButton{color:#dce8cf}
+#marketsButton:active,#inventoryButton:active,#rebirthButton:active,#combatButton:active,#dailyButton:active{transform:translateY(1px);filter:brightness(1.15)}
+#cookieBossWrap{width:min(92vw,360px);display:flex;flex-direction:column;align-items:center;gap:8px}
+#cookieBossMeter{display:none;width:100%;padding:8px 11px;border:1px solid rgba(255,190,120,.5);border-radius:12px;background:rgba(12,17,14,.82);box-shadow:0 0 15px rgba(255,145,80,.14);font-size:12px;color:#f1dfc7;text-align:center}
+#cookieBossMeter .cv-meter-track{height:9px;margin-top:6px;background:#30332e;border-radius:20px;overflow:hidden}
+#cookieBossMeter .cv-meter-fill{height:100%;width:0;background:linear-gradient(90deg,#d66a45,#ffb16d);transition:width .2s}
+
 #message{min-height:22px;color:#ccc;font-size:18px;text-align:center}
 
 #shopModal,#settingsModal,#chestModal,#leaderboardModal,#achievementModal{
@@ -120,7 +136,8 @@ display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);
 backdrop-filter:blur(4px);z-index:10;justify-content:center;
 align-items:center;padding:12px
 }
-#settingsModal,#chestModal{z-index:25}
+#chestModal{z-index:25}
+#settingsModal{z-index:65}
 #achievementModal{z-index:24}
 #leaderboardModal{z-index:60}
 
@@ -269,26 +286,6 @@ font-size:19px;font-weight:bold
 }
 .leader-reset-info{font-size:13px;color:#aaa;text-align:center}
 
-/* BACKGROUND MUSIC */
-.music-box{
-display:flex;flex-direction:column;gap:10px;
-background:rgba(255,255,255,.06);
-border:1px solid #8b5cff;border-radius:12px;padding:12px
-}
-.music-title{
-display:flex;justify-content:space-between;align-items:center;
-gap:8px;font-weight:bold;font-size:17px
-}
-.music-track{color:#c9aaff;font-size:15px}
-.music-controls{display:flex;gap:8px}
-.music-controls button{
-flex:1;padding:11px;border:0;border-radius:8px;
-font-size:17px;font-weight:bold
-}
-#musicPlayBtn{background:#00c853;color:black}
-#musicStopBtn{background:#c62828;color:white}
-#musicStatus{font-size:13px;color:#aaa;text-align:center;min-height:16px}
-
 /* ACHIEVEMENTS */
 .achievement-heading{text-align:center}
 .achievement-heading h2{margin:4px 0;color:#ffe16b;font-size:25px}
@@ -363,41 +360,7 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 #clickBtn{font-size:110px}
 .shop-box{max-width:420px}
 }
-
-/* MUSIC PLAYER */
-#musicModal,#introModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);backdrop-filter:blur(5px);z-index:70;justify-content:center;align-items:center;padding:14px}
-#musicModal .modal-box,#introModal .modal-box{max-width:390px;border:2px solid #7651b5;box-shadow:0 0 0 3px #171027,0 0 30px #8b5cff44;background:linear-gradient(155deg,#171326,#080811 72%);border-radius:5px}
-#musicModal .modal-box{gap:12px;max-height:88vh;overflow-y:auto}
-#musicModal h2,#introModal h2{margin:0;text-align:center;color:#e0caff;text-shadow:0 0 12px #9c65ff;letter-spacing:2px}
-#musicModal .music-subtitle{text-align:center;color:#8f83a8;font-size:11px;letter-spacing:2px;margin:-5px 0 2px}
-#musicSelect{display:none}
-#musicTrackList{display:flex;flex-direction:column;gap:6px;max-height:245px;overflow-y:auto;padding:3px 4px 3px 1px}
-.music-pick{width:100%;display:flex;align-items:center;gap:9px;text-align:left;padding:10px 9px;background:linear-gradient(90deg,#171426,#10101b);color:#c8c0d8;border:1px solid #39304f;border-left:3px solid #51416e;border-radius:3px;font:inherit;font-size:12px;line-height:1.35;transition:.15s}
-.music-pick:active{transform:scale(.98)}
-.music-pick.selected{background:linear-gradient(90deg,#302047,#171326);border-color:#9b70d5;border-left-color:#d9baff;color:#fff;box-shadow:inset 0 0 14px #9b70d522,0 0 9px #8b5cff22}
-.music-pick .track-num{flex:0 0 22px;color:#8d7aa9;font-weight:bold;font-size:11px}
-.music-pick.selected .track-num{color:#e4c9ff}
-.music-pick .track-name{flex:1;min-width:0;overflow-wrap:anywhere}
-.music-pick .track-mark{color:#baffdc;font-size:13px}
-#musicCurrent{color:#e1c9ff;text-align:center;font-size:12px;overflow-wrap:anywhere;min-height:32px;padding:9px;background:#0c0b14;border:1px solid #3c3152;border-radius:3px}
-#musicModal .music-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-#musicModal .music-controls button{background:#211a31;color:#d9c7f3;border:1px solid #665087;border-radius:3px;padding:10px 3px;font-size:12px}
-#musicPlayBtn{background:#d7b6ff!important;color:#160d22!important;border-color:#e4caff!important}
-#musicStopBtn{background:#49212d!important;color:#ffc5cf!important;border-color:#8b4052!important}
-#musicStatus{font-size:11px;color:#9e91b2;text-align:center;min-height:18px}
-#musicLoopBtn{width:100%;padding:10px;background:#151321;color:#a99abf;border:1px solid #51416e;border-radius:3px;font:inherit;font-size:12px;letter-spacing:1px}
-#musicLoopBtn.active{background:#241a35;color:#dfc6ff;border-color:#a17ad1;box-shadow:0 0 10px #8b5cff22}
-#introModal{z-index:100}
-#introModal .modal-box{max-height:90vh;overflow-y:auto}
-#introModal p{color:#ddd;line-height:1.5;margin:6px 0}
-.intro-actions{display:flex;flex-direction:column;gap:9px;margin-top:10px}
-.intro-actions button{width:100%;padding:13px;border:0;border-radius:9px;font:inherit;font-size:17px;font-weight:bold;background:#ffd700;color:#111}
-.intro-actions button.secondary{background:#25253b;color:white;border:1px solid #555}
-#guideContent{display:none;flex-direction:column;gap:10px}
-.guide-step{padding:10px;background:#ffffff0c;border:1px solid #39304f;border-radius:9px}
-.guide-step b{color:#ffe16b}
 @media(max-width:420px){#bottomBar{gap:5px;width:calc(100% - 12px);max-width:none}.bottomBtn{font-size:14px;padding:10px 6px}}
-
 
 /* BLACK MARKET + INVENTORY */
 #blackMarketButton,#inventoryButton{width:100%;max-width:300px;padding:12px;font-size:20px;font-weight:bold;border-radius:12px}
@@ -415,24 +378,94 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 .inventory-item{padding:13px;border:1px solid #4b3d68;border-radius:10px;background:#171421;display:flex;flex-direction:column;gap:8px}
 .inventory-item b{color:#e3d2ff}.inventory-item p{margin:0;color:#aaa;font-size:13px}
 .inventory-empty{text-align:center;padding:24px;color:#888;border:1px dashed #51445f;border-radius:10px}
+  /* STORY */
+#storyModal{display:none;position:fixed;inset:0;z-index:110;background:#07120c;justify-content:center;align-items:center;padding:0;overflow:hidden}
+.story-frame{width:100%;height:100%;max-width:900px;max-height:100%;overflow:hidden;position:relative;padding:clamp(14px,3vw,28px);background:linear-gradient(180deg,rgba(3,13,8,.12),rgba(2,9,5,.86));display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.story-skip{position:absolute;top:10px;right:10px;z-index:10;padding:8px 14px;background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;font:bold 13px 'Courier New',monospace}
+.story-scene{position:absolute;inset:0 0 25% 0;overflow:hidden;background:linear-gradient(180deg,#9ab7a0 0%,#d1c89a 42%,#687d4e 74%,#1d3821 100%);}
+.story-sunlight{position:absolute;inset:-10%;background:radial-gradient(ellipse at 58% 12%,rgba(255,239,181,.72),rgba(255,227,151,.18) 22%,transparent 52%);animation:sunDrift 12s ease-in-out infinite alternate}
+.story-hills{position:absolute;left:-10%;right:-10%;bottom:0;height:48%;background:linear-gradient(160deg,#63794a,#2c512e 65%,#18351f);clip-path:polygon(0 36%,15% 15%,28% 37%,43% 5%,60% 31%,76% 10%,100% 40%,100% 100%,0 100%)}
+.story-forest{position:absolute;inset:0;bottom:10%;background:
+ radial-gradient(ellipse at 8% 34%,#24452a 0 10%,transparent 10.5%),radial-gradient(ellipse at 18% 30%,#315b35 0 12%,transparent 12.5%),radial-gradient(ellipse at 82% 30%,#315b35 0 13%,transparent 13.5%),radial-gradient(ellipse at 96% 38%,#1d3d27 0 12%,transparent 12.5%);}
+.story-tree{position:absolute;bottom:0;width:12%;height:90%;background:linear-gradient(90deg,#241b13,#60452a 45%,#2c2418);clip-path:polygon(43% 0,58% 0,65% 100%,28% 100%)}
+.story-tree:before{content:"";position:absolute;left:-115%;top:-12%;width:330%;height:58%;background:linear-gradient(135deg,#1c3c25,#42683a 60%,#203c26);clip-path:polygon(50% 0,100% 78%,75% 72%,100% 100%,0 100%,25% 72%,0 78%)}
+.story-tree.left{left:2%;height:112%;width:15%}.story-tree.right{right:1%;height:105%;width:17%}.story-tree.mid{left:24%;height:75%;width:8%;opacity:.75}
+.story-ground{position:absolute;bottom:-2%;left:0;right:0;height:27%;background:linear-gradient(180deg,#536b35,#172d19);clip-path:polygon(0 28%,20% 12%,42% 26%,66% 8%,100% 25%,100% 100%,0 100%)}
+.story-path{position:absolute;bottom:-5%;left:36%;width:34%;height:37%;background:linear-gradient(180deg,#9a8659,#5a5035);clip-path:polygon(43% 0,58% 0,100% 100%,0 100%);opacity:.8}
+.story-firefly{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff2a6;box-shadow:0 0 10px 3px #fff0a0;animation:fireflyFloat 4s ease-in-out infinite alternate}
+.story-firefly.one{left:24%;top:45%}.story-firefly.two{right:24%;top:54%;animation-delay:-2s}.story-firefly.three{left:68%;top:33%;animation-delay:-1s}
+.story-human{position:absolute;z-index:3;bottom:13%;left:43%;width:48px;height:112px;transform-origin:50% 100%;filter:drop-shadow(0 5px 4px #07100888)}
+.human-head{position:absolute;left:17px;top:0;width:17px;height:19px;border-radius:48%;background:#bd906b;box-shadow:inset -4px 0 #80583f}
+.human-hair{position:absolute;left:15px;top:-2px;width:20px;height:9px;border-radius:70% 60% 20% 20%;background:#30251d;z-index:2}
+.human-body{position:absolute;left:11px;top:18px;width:29px;height:43px;background:linear-gradient(90deg,#4b4635,#8b7950,#3d392d);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);border-radius:7px}
+.human-cloak{position:absolute;left:5px;top:28px;width:41px;height:60px;background:linear-gradient(90deg,#342d25,#756344,#302b22);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
+.human-arm{position:absolute;top:24px;width:9px;height:43px;border-radius:8px;background:#6b5940;transform-origin:top center}.human-arm.left{left:9px;transform:rotate(16deg)}.human-arm.right{right:6px;transform:rotate(-18deg)}
+.human-leg{position:absolute;top:79px;width:10px;height:30px;border-radius:5px;background:#302b24;transform-origin:top center}.human-leg.left{left:15px}.human-leg.right{right:12px}
+.story-scene.walking .story-human{animation:humanWalk 1.15s ease-in-out infinite}
+.story-scene.walking .human-leg.left{animation:legWalk 1.15s ease-in-out infinite}.story-scene.walking .human-leg.right{animation:legWalk 1.15s ease-in-out infinite reverse}
+.story-scene.walking .human-arm.left{animation:armWalk 1.15s ease-in-out infinite reverse}.story-scene.walking .human-arm.right{animation:armWalk 1.15s ease-in-out infinite}
+.story-meteor{position:absolute;width:95px;height:8px;top:5%;right:10%;opacity:0;transform:rotate(55deg);border-radius:50%;background:linear-gradient(90deg,transparent,#fff8ce,#ffb45e);filter:drop-shadow(0 0 12px #ffb347)}
+.story-crater{position:absolute;width:150px;height:27px;bottom:15%;left:58%;transform:translateX(-50%);border-radius:50%;background:#1b160f;box-shadow:0 0 18px #ffb45e;opacity:0}
+.story-cookie{position:absolute;z-index:4;left:58%;top:69%;transform:translate(-50%,-50%) scale(.3);font-size:clamp(48px,9vw,76px);opacity:0;filter:drop-shadow(0 0 18px #ffe28a)}
+.story-scene.impact .story-meteor{opacity:1;animation:meteorFall 1.25s cubic-bezier(.2,.7,.3,1) forwards}
+.story-scene.impact .story-crater{opacity:1;animation:craterFlash 1.1s ease-out}
+.story-scene.crater-scene .story-crater{opacity:1}.story-scene.crater-scene .story-cookie,.story-scene.burst .story-cookie,.story-scene.awaken .story-cookie{opacity:1;transform:translate(-50%,-50%) scale(1);transition:transform 1.1s,opacity 1.1s}.story-scene.burst .story-cookie{animation:cookiePulse 1.1s ease-in-out infinite alternate}.story-scene.burst:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 58% 69%,rgba(255,238,168,.72),transparent 48%);animation:burstFlash 1.4s ease-out both;pointer-events:none}
+.story-scene.impact .story-human{animation:humanDodge .8s ease-in-out 2 alternate}
+.story-scene.awaken .story-human{animation:humanAwaken 1.4s ease-out both}
+#storyText{margin:0;min-height:82px;max-width:720px;align-self:center;color:#f2f0df;line-height:1.65;font-size:clamp(14px,3.6vw,17px);text-align:center;text-shadow:0 2px 8px #000;display:flex;align-items:center;justify-content:center;z-index:5}
+.story-reveal{animation:storyFade .85s ease both}
+.story-progress{height:3px;background:#ffffff30;border-radius:8px;overflow:hidden;z-index:5}.story-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#a5c77b,#ffe6a7);transition:width .5s}
+@keyframes storyFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes humanWalk{0%,100%{transform:translateX(0) translateY(0)}50%{transform:translateX(18px) translateY(-2px)}}
+@keyframes legWalk{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+@keyframes armWalk{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(20deg)}}
+@keyframes humanDodge{0%{transform:translateX(0) rotate(0)}100%{transform:translateX(-32px) rotate(-14deg)}}
+@keyframes humanAwaken{0%{transform:translateY(15px) scale(.96);opacity:.4}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes meteorFall{0%{transform:translate(0,0) rotate(55deg);opacity:0}15%{opacity:1}100%{transform:translate(-270px,190px) rotate(55deg);opacity:0}}
+@keyframes craterFlash{0%{box-shadow:0 0 0 #ffb45e}35%{box-shadow:0 0 65px 24px #ffb45e}100%{box-shadow:0 0 18px #ff9d4833}}
+@keyframes fireflyFloat{from{transform:translate(0,0);opacity:.25}to{transform:translate(12px,-18px);opacity:1}}
+@keyframes sunDrift{from{transform:translateX(-3%);opacity:.65}to{transform:translateX(3%);opacity:1}}
+@keyframes cookiePulse{from{filter:drop-shadow(0 0 10px #ffe28a);transform:translate(-50%,-50%) scale(1)}to{filter:drop-shadow(0 0 36px #fff0a0);transform:translate(-50%,-50%) scale(1.13)}}
+@keyframes burstFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+@media(max-height:560px){.story-scene{inset:0 0 32% 0}.story-frame{gap:6px}#storyText{min-height:60px;font-size:13px}}
+@media(max-height:620px){
+ #mainMenu{justify-content:flex-start;padding-top:22px;padding-bottom:22px;gap:8px}
+ #mainMenu .menu-btn{min-height:44px;padding:10px 14px}
+}
 
+/* COOLDOWN BAR */
+#cdWrap{width:100%;max-width:220px;height:8px;background:#222;border-radius:8px;overflow:hidden;border:1px solid #555}
+#cdFill{height:100%;width:100%;background:linear-gradient(90deg,#9b6cff,#ffe16b)}
+#clickBtn.cooling{opacity:.55;filter:grayscale(.5)}
+/* REBIRTH / SKILLS / STATS */
+#rebirthButton{width:100%;max-width:300px;padding:12px;font-size:18px;font-weight:bold;border-radius:12px;background:linear-gradient(135deg,#1a0f2b,#3a1a66);color:#e0c8ff;border:1px solid #9b6cff;box-shadow:0 0 16px #6a3cc844}
+#metaModal{display:none;position:fixed;inset:0;z-index:27;background:rgba(0,0,0,.92);backdrop-filter:blur(5px);justify-content:center;align-items:center;padding:12px}
+.meta-row{display:flex;justify-content:space-between;gap:8px;padding:9px;background:rgba(255,255,255,.06);border-radius:8px;font-size:14px}
+.meta-card{padding:11px;border:1px solid #4b3d68;border-radius:10px;background:#171421;display:flex;flex-direction:column;gap:6px}
+.meta-card button{padding:10px;border:0;border-radius:8px;background:#9b6cff;color:#fff;font:bold 15px 'Courier New',monospace}
+.meta-card button:disabled{background:#444;color:#999}
+/* DELTARUNE-STYLE DIALOGUE */
+#storyHead{position:absolute;top:12px;left:14px;right:90px;z-index:6;text-shadow:0 2px 8px #000}
+#storyChap{display:block;color:#d9d3a2;font-size:10px;letter-spacing:2px}
+#storyTitle{display:block;color:#ffe6a7;font-size:clamp(18px,5vw,26px)}
+#dlg{position:relative;z-index:6;width:100%;max-width:760px;align-self:center;background:#000;border:4px solid #fff;border-radius:2px;box-shadow:inset 0 0 0 3px #000,inset 0 0 0 6px #6a4bd8,0 0 0 4px #000;padding:20px 20px 24px;min-height:150px;cursor:pointer}
+#dlgName{position:absolute;top:-16px;left:14px;background:#000;border:3px solid #fff;padding:1px 10px;font:bold 12px 'Courier New',monospace;color:#ffe16b;letter-spacing:2px}
+#dlgText{font:bold clamp(15px,3.7vw,20px)/1.55 'Courier New',monospace;color:#fff;letter-spacing:1px;white-space:pre-wrap;min-height:110px}
+#dlgArrow{position:absolute;right:16px;bottom:8px;color:#fff;font-size:16px;animation:dlgBlink .7s steps(2) infinite;visibility:hidden}
+@keyframes dlgBlink{50%{opacity:0}}
 </style>
 </head>
 
 <body>
 <div id="space"></div>
 
-<!-- BACKGROUND MUSIC FILE -->
-<audio id="backgroundMusic" preload="none"></audio>
-
 <div id="mainMenu">
 <h1>✦ COOKIE VOID ✦</h1>
-<div class="menu-version">UPDATE QA1</div>
+<div class="menu-version">INCOMPLETE v10.0</div>
 <div id="onlinePlayerCount" style="color:#aaa;font-size:13px">🌐 Registered players: …</div>
 <div id="accountStatusMenu" style="color:#c9aaff;font-size:13px;text-align:center">Not signed in</div>
 <button class="menu-btn" id="playMenuBtn" onclick="startGame()">▶ PLAY</button>
 <button class="menu-btn" onclick="openAccount()" style="font-size:19px;background:#17172a;border-color:#8b5cff">👤 ACCOUNT / SIGN IN</button>
-<button class="menu-btn" onclick="openGuide()" style="font-size:18px;padding:12px;background:#211b38;border-color:#8b5cff">📖 HOW TO PLAY</button>
 <div id="menuBottomButtons">
 <button class="menu-btn" onclick="openSettings()">⚙️ SETTINGS</button>
 <button class="menu-btn" onclick="openLeaderboard()">🏆 LEADERBOARD</button>
@@ -452,15 +485,20 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <p id="chestInfo">🎁 Chests: 0 | ✨ Mythical: 0</p>
 </div>
 
-<div id="gameArea"><button id="clickBtn" onclick="clickMe(event)">🍪</button></div>
+<div id="gameArea"><div id="cookieBossWrap"><div id="cookieBossMeter" aria-live="polite"></div><button id="clickBtn" onclick="clickMe(event)">🍪</button></div></div>
+<div id="cdWrap"><div id="cdFill"></div></div>
 
 <button id="openShopBtn" onclick="openShop()">🛒 OPEN SHOP</button>
+<button id="marketsButton" onclick="openMarkets()" style="display:none">🏪 OTHER MARKETS</button>
 <button id="achievementButton" onclick="openAchievements()">🏆 ACHIEVEMENTS</button>
 <button id="blackMarketButton" onclick="openBlackMarket()">☠️ BLACK MARKET</button>
 <button id="inventoryButton" onclick="openInventory()">🎒 INVENTORY</button>
+<button id="rebirthButton" onclick="openMeta()">♻️ REBIRTH · SKILLS · STATS</button>
+<button id="combatButton" onclick="openCombat()">⚔️ CHALLENGE</button>
+<button id="dailyButton" onclick="openDaily()">📅 MISSIONS & LOGIN</button>
+
 <p id="message"></p>
 </div>
-
 
 <div id="blackMarketModal">
  <div class="market-box">
@@ -472,11 +510,19 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
   <p style="color:#765f5f;font-size:11px;text-align:center;margin:0">Purchased books are stored in your Inventory. Each book can be switched ON or OFF.</p>
  </div>
 </div>
+<div id="metaModal">
+ <div class="modal-box" style="max-width:380px;border:1px solid #9b6cff">
+  <button class="closeBtn" onclick="closeMeta()">X</button>
+  <h2 style="color:#e0c8ff;margin:4px 0;text-align:center">♻️ COOKIE VOID 5.5</h2>
+  <div class="mode-buttons"><button id="mtRebirth" onclick="metaTabSet('rebirth')">REBIRTH</button><button id="mtSkills" onclick="metaTabSet('skills')">SKILLS</button><button id="mtStats" onclick="metaTabSet('stats')">STATS</button></div>
+  <div id="metaBody" style="display:flex;flex-direction:column;gap:8px"></div>
+ </div>
+</div>
 <div id="inventoryModal">
  <div class="inventory-box">
   <button class="closeBtn" onclick="closeInventory()">X</button>
   <h2 style="text-align:center;color:#d8c8ff;margin:4px 0">🎒 INVENTORY</h2>
-  <p style="text-align:center;color:#8f83a8;font-size:12px;margin:0">Your owned Black Market items</p>
+  <p style="text-align:center;color:#8f83a8;font-size:12px;margin:0">Weapons · Armor · Amulets · Potions · Books · Trophies · Titles</p>
   <div id="inventoryItems"></div>
  </div>
 </div>
@@ -510,24 +556,21 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <button class="bottomBtn" onclick="openSettings()">⚙️ SETTINGS</button>
 </div>
 
-<div id="introModal">
-<div class="modal-box">
-<div id="welcomeContent">
-<h2>🍪 WELCOME TO COOKIE VOID!</h2><p>Ready to build your cookie empire?</p>
-<p>Would you like a quick guide before playing?</p>
-<div class="intro-actions">
-<button onclick="showGuide()">YES, SHOW ME THE GUIDE</button>
-<button class="secondary" onclick="skipGuide()">NO, LET'S PLAY!</button>
+<div id="storyModal" aria-label="COOKIE VOID origin story">
+<div class="story-frame">
+<button class="story-skip" onclick="finishStory()">SKIP ▶</button>
+<div class="story-scene" id="storyScene">
+<div class="story-sunlight"></div><div class="story-hills"></div><div class="story-forest"></div>
+<div class="story-tree left"></div><div class="story-tree mid"></div><div class="story-tree right"></div>
+<div class="story-path"></div><div class="story-ground"></div>
+<div class="story-firefly one"></div><div class="story-firefly two"></div><div class="story-firefly three"></div>
+<div class="story-human" id="storyHuman"><div class="human-head"></div><div class="human-hair"></div><div class="human-body"></div><div class="human-cloak"></div><div class="human-arm left"></div><div class="human-arm right"></div><div class="human-leg left"></div><div class="human-leg right"></div></div>
+<div class="story-meteor" id="storyMeteor"></div><div class="story-crater" id="storyCrater"></div><div class="story-cookie" id="storyCookie">🍪</div>
+</div>
+<div id="storyHead"><small id="storyChap"></small><b id="storyTitle"></b></div>
+<div id="dlg"><div id="dlgName">THE CREATOR</div><div id="dlgText"></div><div id="dlgArrow">▼</div></div>
+<div class="story-progress"><span id="storyProgress"></span></div>
 </div></div>
-<div id="guideContent">
-<h2>📖 HOW TO PLAY</h2>
-<div class="guide-step"><b>1. 🍪 CLICK THE COOKIE</b><p>Tap the cookie to earn points and coins. Your click power determines how much you earn.</p></div>
-<div class="guide-step"><b>2. 🛒 BUY UPGRADES</b><p>Spend coins in the Shop to increase click power, critical hits, and automatic income.</p></div>
-<div class="guide-step"><b>3. 🃏 COLLECT CARDS</b><p>Cards from chests give you special boosts. Choose a card when a card selection appears.</p></div>
-<div class="guide-step"><b>4. 🎁 EARN CHESTS</b><p>Complete achievements to earn normal and mythical chests. Open them from the Chest button.</p></div>
-<div class="guide-step"><b>5. 🏆 COMPLETE ACHIEVEMENTS</b><p>Reach goals for tapping, points, and upgrades to claim chest rewards and progress through ranks.</p></div>
-<div class="intro-actions"><button onclick="finishGuide()">▶ START PLAYING</button><button class="secondary" onclick="closeGuideOnly()">CLOSE GUIDE</button></div>
-</div></div></div>
 
 <div id="settingsModal">
 <div class="modal-box">
@@ -547,6 +590,7 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <input class="sound-volume" id="soundVolumeSlider" type="range" min="0" max="100" value="70" oninput="setSoundVolume(this.value)">
 </div>
 
+<div id="gameplayChestSettings">
 <div class="setting-row" style="display:block">
 <div style="margin-bottom:8px">🃏 Card Claim Mode</div>
 <div class="mode-buttons">
@@ -563,6 +607,7 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <button class="setting-action myth" id="claimMythOne" onclick="claimFromSettings('mythical',1)">CLAIM 1 MYTHICAL</button>
 <button class="setting-action myth" id="claimMythAll" onclick="claimFromSettings('mythical','all')">CLAIM ALL MYTHICAL</button>
 <div class="setting-row"><span>🎁 Total Chests</span><b id="settingsChestCount">0</b></div>
+</div>
 <button class="setting-action" onclick="saveGame()">💾 SAVE PROGRESS</button>
 <p id="saveStatus">Progress is only saved when you press Save.</p>
 <button class="setting-action danger" onclick="resetGame()">RESET GAME</button>
@@ -605,11 +650,12 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <div class="shop"><b>Triple Tap</b><br><span id="desc2">Each click = +4</span><br>Owned: <span id="count2">0</span><br>Cost: <span id="price2">150</span> Coins<br><button onclick="buy('triple')">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop"><b>Mega Tap</b><br><span id="desc3">Each click = +10</span><br>Owned: <span id="count3">0</span><br>Cost: <span id="price3">500</span> Coins<br><button onclick="buy('mega')">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop" style="border-color:#00e5ff"><b>🎯 CRIT CHANCE</b><br><span id="descCritChance">+0.1% Crit Chance</span><br>Owned: <span id="countCritChance">0</span><br>Cost: <span id="priceCritChance">100</span> Coins<br><button onclick="buyCritChance()">BUY x<span class="buyLabel">1</span></button></div>
-<div class="shop" style="border-color:red"><b>💥 CRIT DAMAGE</b><br><span id="descCritDmg">+1x Crit Damage</span><br>Owned: <span id="countCritDmg">0</span><br>Cost: <span id="priceCritDmg">150</span> Coins<br><button onclick="buyCritDamage()">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop" style="border-color:red"><b>💥 CRIT DAMAGE</b><br><span id="descCritDmg">+1% Crit Damage</span><br>Owned: <span id="countCritDmg">0</span><br>Cost: <span id="priceCritDmg">150</span> Coins<br><button onclick="buyCritDamage()">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop"><b>Auto Tapper</b><br><span id="descAuto">+5 per tap</span><br>Owned: <span id="countAuto">0</span><br>Cost: <span id="priceAuto">300</span> Coins<br><button onclick="buyAuto()">BUY x<span class="buyLabel">1</span></button></div>
-<div class="shop" style="border-color:#00e5ff;background:rgba(0,229,255,.08)"><b>⏱️ AUTO TAP SPEED</b><br><span id="descAutoSpeed">Interval: 1.5 seconds</span><br>Owned: <span id="countAutoSpeed">0</span><br>Cost: <span id="priceAutoSpeed">1,000</span> Coins<br><button onclick="buyAutoSpeed()">BUY x<span class="buyLabel">1</span></button></div>
-<div class="shop" style="border-color:#00e5ff;background:rgba(0,229,255,.08)"><b>🤖 AUTO CRIT CHANCE</b><br><span id="descAutoCritChance">+0.1% Auto Crit Chance</span><br>Owned: <span id="countAutoCritChance">0</span><br>Cost: <span id="priceAutoCritChance">500k</span> Coins<br><button onclick="buyAutoCritChance()">BUY x<span class="buyLabel">1</span></button></div>
-<div class="shop" style="border-color:#00e5ff;background:rgba(0,229,255,.08)"><b>💙 AUTO CRIT DAMAGE</b><br><span id="descAutoCritDmg">+1x Auto Crit Damage</span><br>Owned: <span id="countAutoCritDmg">0</span><br>Cost: <span id="priceAutoCritDmg">500k</span> Coins<br><button onclick="buyAutoCritDamage()">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop" style="border-color:#ffb35c;background:rgba(255,179,92,.08)"><b>⏱️ CLICK INTERVAL</b><br><span id="descClickSpeed">Interval: 5.0s</span><br>Owned: <span id="countClickSpeed">0</span><br>Cost: <span id="priceClickSpeed">500</span> Coins<br><button onclick="buyClickSpeed()">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop" style="border-color:#00e5ff;background:rgba(0,229,255,.08)"><b>⏱️ AUTO TAP SPEED</b><br><span id="descAutoSpeed">Interval: 1.5 seconds</span><br>Owned: <span id="countAutoSpeed">0</span><br>Cost: <span id="priceAutoSpeed">100K</span> Coins<br><button onclick="buyAutoSpeed()">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop" style="border-color:#00e5ff;background:rgba(0,229,255,.08)"><b>🤖 AUTO CRIT CHANCE</b><br><span id="descAutoCritChance">+0.1% Auto Crit Chance</span><br>Owned: <span id="countAutoCritChance">0</span><br>Cost: <span id="priceAutoCritChance">500K</span> Coins<br><button onclick="buyAutoCritChance()">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop" style="border-color:#00e5ff;background:rgba(0,229,255,.08)"><b>💙 AUTO CRIT DAMAGE</b><br><span id="descAutoCritDmg">+1% Auto Crit Damage</span><br>Owned: <span id="countAutoCritDmg">0</span><br>Cost: <span id="priceAutoCritDmg">500K</span> Coins<br><button onclick="buyAutoCritDamage()">BUY x<span class="buyLabel">1</span></button></div>
 </div>
 </div>
 
@@ -626,7 +672,6 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <div class="cards" id="mythicalContainer"></div>
 <button id="collectMythBtn" onclick="collectMythCard()">COLLECT ✨</button>
 </div>
-
 
 <div id="accountModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:90;justify-content:center;align-items:center;padding:14px">
   <div class="modal-box" style="border:1px solid #8b5cff;max-width:380px">
@@ -656,15 +701,40 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <div id="leaderboardList"></div>
 <hr>
 <h3>SUBMIT YOUR SCORE</h3>
-<input id="leaderName" class="leader-input" maxlength="16" placeholder="Enter player name">
 <button class="leader-action" onclick="submitLeaderboardScore()">SAVE MY SCORE</button>
 <p id="leaderMessage" style="text-align:center;color:#aaa"></p>
-<p class="leader-reset-info">Weekly leaderboard resets every Saturday at 12:00 AM Philippine Time (UTC+8).</p>
+<p class="leader-reset-info">Weekly leaderboard shows points earned this week and resets every Saturday at 12:00 AM Philippine Time (UTC+8).</p>
 <p class="leader-reset-info">Online leaderboard: sign in to submit scores across devices.</p>
 </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* Never-throwing localStorage (private/blocked storage) */
+(function(){
+  try{localStorage.getItem("x")}
+  catch(e){
+    const m={};
+    const s={getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}};
+    try{Object.defineProperty(window,"localStorage",{value:s,configurable:true})}catch(e2){}
+  }
+})();
+/* If the Supabase CDN fails, the game still runs offline */
+if(!window.supabase){
+  const err=()=>({data:null,error:new Error("Online services unavailable"),count:0});
+  const q=new Proxy(function(){},{get:(t,p)=>p==="then"?(res=>res(err())):q,apply:()=>q});
+  const fail=()=>Promise.resolve(err());
+  window.supabase={createClient:()=>({
+    auth:{
+      getSession:()=>Promise.resolve({data:{session:null},error:null}),
+      onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),
+      signUp:fail,signInWithPassword:fail,
+      signOut:()=>Promise.resolve({error:null})
+    },
+    from:()=>q
+  })};
+}
+</script>
 <script>
 /* BIG NUMBER SYSTEM */
 const BIG_UNITS=[
@@ -720,35 +790,11 @@ function scaleCritChance(factor,isAuto=false){
   addCritChance(current*(Number(factor)-1),isAuto);
 }
 
-/* SPACE */
-(function buildSpace(){
-const space=document.getElementById("space");
-for(let i=0;i<90;i++){
-let s=document.createElement("div");s.className="star";
-let size=Math.random()<.1?3:Math.random()<.3?2:1;
-s.style.width=size+"px";s.style.height=size+"px";
-s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";
-s.style.setProperty("--dur",(2+Math.random()*4)+"s");space.appendChild(s);
-}
-for(let c=0;c<4;c++){
-let cx=10+Math.random()*80,cy=5+Math.random()*70;
-for(let i=0;i<12;i++){
-let s=document.createElement("div");s.className="star";
-s.style.width="1.5px";s.style.height="1.5px";
-s.style.left=(cx+(Math.random()-.5)*8)+"%";
-s.style.top=(cy+(Math.random()-.5)*8)+"%";
-s.style.setProperty("--dur",(1.5+Math.random()*3)+"s");
-s.style.background=i%3===0?"#ffe9a8":"#fff";space.appendChild(s);
-}}
-let shoot=document.createElement("div");shoot.className="shooting";
-shoot.style.top="12%";shoot.style.left="80%";space.appendChild(shoot);
-})();
-
 /* GAME VARIABLES */
 let score=0n,coins=0n,clickPower=1n,autoPower=0n;
-let autoSpeedLevel=0;
+let autoSpeedLevel=0,clickSpeedLevel=0;
 let autoTimer=null;
-let critChance=0,critDamage=2n,autoCritChance=0,autoCritDamage=2n;
+let critChance=0,critDamage=0n,autoCritChance=0,autoCritDamage=0n; /* crit damage is a PERCENT BONUS: starts at 0n = +0%, each shop level adds +1% */
 let critDamageBonusPercent=0,autoCritDamageBonusPercent=0;
 let coinBonusPercent=0,coinBonusRemainder=0;
 let buyAmount=1,soundOn=true,soundVolume=70,audioCtx=null;
@@ -758,75 +804,107 @@ let cardClaimMode="manual",chestQueue=[],currentChestType=null;
 let settingsFromMenu=false;
 let blackMarketBooks={tap:false,auto:false};
 let blackMarketEnabled={tap:false,auto:false};
+let rebirthCoins=0,totalRebirths=0,totalPlaySeconds=0,skills={tap:0,auto:0,crit:0,sharp:0,fortune:0};
+/* AUTO NERF: auto damage, auto crit chance and auto crit damage all work at this % (70 = -30%). Change to tune. */
+const AUTO_NERF_PCT=70;
+/* SINS OF GREED weakening: each pick halves your damage and crit damage (click AND auto). */
+let sinsCount=0;
+/* COOKIE VOID expansion systems. New fields are saved with the normal local/cloud save. */
+let expansionState={
+ skillPoints:0,skillTreeUnlocked:false,skillNodes:{},
+ inventory:{weapons:[],armors:[],amulets:[],potions:[],trophies:[],titles:[]},
+ equipped:{weapon:null,armor:null,amulet:null},
+ cardStacks:{},bossKills:0,megaKills:0,bossDamage:"0",boss:null,bossDebuff:null,bossDebuffUntil:0,
+ specialEnemyKills:0,challengeWins:0,axeOwned:false,loginDate:"",missionStart:"",missionDay:0,missionClaims:[],weekMissionComplete:false,
+ totalMarketPurchases:0,secretUnlocked:false,settingsSecretClicks:0,manualUnbuffedTaps:0,earnedTrophies:[],earnedTitles:[],potionsActiveUntil:0,potionDamagePct:0,potionCritPct:0,lastDailyClaimDate:"",milestoneClaims:[]
+};
+function weakenBig(v){if(sinsCount<=0||v<=0n)return v;const r=v>>BigInt(sinsCount);return r<1n?1n:r}
+function weakenCrit(v){return sinsCount<=0?v:v>>BigInt(sinsCount)}
+function autoEff(v){return v*BigInt(AUTO_NERF_PCT)/100n}
+function autoChanceEff(){return autoCritChance*AUTO_NERF_PCT/100}
+function tapCritBonus(){return weakenCrit(critDamage+BigInt(skillCritPct())+BigInt(Date.now()<(expansionState?.potionsActiveUntil||0)?(expansionState?.potionCritPct||0):0))}
+function autoCritBonus(){return weakenCrit(autoEff(autoCritDamage))}
+/* cloud-save helpers: who owns the local save, and a flag to force a cloud write */
+let owner=null,forceCloud=false,lastCloudSave=0;
 
-/* BACKGROUND MUSIC PLAYLIST */
-const backgroundMusic=document.getElementById("backgroundMusic");
-const musicPlaylist=[
-"32. Cutie Mew Mew Magic (DELTARUNE Chapter 5 Soundtrack) - Toby Fox.mp3",
-"20. Raise Up Your Bat (DELTARUNE Chapter 3+4 Soundtrack) - Toby Fox.mp3",
-"Playback ・ Something's Off With My Vocaloid ENGLISH COVER (プレイバック - うちのボカロは様子がおかしい).mp3",
-"アクマバライ feat. 雨衣, Gemini, ミク “Exorcist” ft. Ui, Gemini, Miku.mp3",
-"Machine Love (feat. Kasane Teto).mp3",
-"Hammer of Justice – Deltarune Piano Collections, Vol. 2 (Official Music Video).mp3",
-"It's TV Time! - Deltarune Piano Collections, Vol. 2 [OFFICIAL].mp3"
+/* FIRST-TIME CINEMATIC ORIGIN STORY (change the hero name here) */
+const INTRO_KEY="cookieVoidIntroSeen_v2";
+const storyPages=[
+{chapter:"CHAPTER 1 — THE UNKNOWN METEOR",heading:"An Ordinary Dream",scene:"walking",text:"In a quiet corner of a vast, unfamiliar world, where old forests stretched beyond the horizon, a young man named Arc walked beneath the trees. He was only human, but he carried an extraordinary dream: to become a wizard. In this age, magic was little more than a forgotten legend."},
+{chapter:"CHAPTER 1 — THE UNKNOWN METEOR",heading:"A Curious Mind",scene:"walking",text:"Arc spent his days studying ancient books and searching for answers. He believed that somewhere in the world, magic had to be real. So lost was he in his thoughts that he barely noticed the wind shifting, the birds falling silent, or the strange light growing between the branches."},
+{chapter:"CHAPTER 1 — THE UNKNOWN METEOR",heading:"The Sky Breaks",scene:"impact",text:"A blazing object tore across the sky above the forest. It was no ordinary falling star. The ground trembled as it struck nearby, throwing dirt and leaves into the air. Arc moved just in time to escape the impact. For one impossible moment, an ordinary human had reacted faster than he ever should have been able to."},
+{chapter:"CHAPTER 1 — THE UNKNOWN METEOR",heading:"Something in the Crater",scene:"crater",text:"When the dust settled, curiosity drew him toward the crater. At its center rested a small, unfamiliar cookie. It looked harmless, yet a strange energy surrounded it — something that did not belong to anything he had ever read about."},
+{chapter:"CHAPTER 1 — THE UNKNOWN METEOR",heading:"A Burst of Power",scene:"burst",text:"As Arc approached, the cookie began to glow. Then, without warning, an enormous wave of energy erupted through the forest. The force caught him before he could move. The world faded, and he collapsed unconscious beneath the trees."},
+{chapter:"CHAPTER 1 — THE UNKNOWN METEOR",heading:"A Second Cookie",scene:"awaken",text:"Yet the original cookie remained in the crater, untouched and whole. Something else had happened: a second cookie had formed within Arc. It was only a weaker replica, carrying a small fraction of the original's immense power. A tiny portion of something that had once been beyond understanding."},
+{chapter:"CHAPTER 1 — THE UNKNOWN METEOR",heading:"Changed",scene:"awaken",text:"Much later, Arc opened his eyes. The forest seemed sharper. Sounds reached him from farther away, and his body felt tougher than before. He was still human — but the person who had fallen beneath those trees was not quite the same person who had awakened."},
+{chapter:"THE BEGINNING",heading:"This Was Only the Beginning",scene:"awaken",text:"He had no answers. He did not know what the cookie was, where it came from, or why it had chosen him. He only knew that something inside him had changed. And somewhere in the forest, the original cookie still remained. This was only the beginning."}
 ];
-let currentMusicIndex=0,musicLoop=true;
-function renderMusicTrackList(){
-const list=document.getElementById("musicTrackList");
-if(!list)return;
-const labels=Array.from(document.getElementById("musicSelect").options).map(option=>option.textContent);
-list.innerHTML=labels.map((label,index)=>`<button type="button" class="music-pick ${index===currentMusicIndex?"selected":""}" onclick="selectMusicTrack(${index})"><span class="track-num">${String(index+1).padStart(2,"0")}</span><span class="track-name">${label}</span><span class="track-mark">${index===currentMusicIndex?(backgroundMusic.paused?"◆":"♫"):""}</span></button>`).join("");
+/* Audio files must sit in the same folder as this HTML file. */
+const aAmb=new Audio("forest-ambience.mp3"),aFoot=new Audio("forest-footsteps.mp3"),aBoom=new Audio("Explosion.mp3"),aVoice=new Audio("Deltarune_Susie_Dialogue_Sound.mp3");
+aAmb.loop=true;aFoot.loop=true;aVoice.loop=true;
+[aAmb,aFoot,aBoom,aVoice].forEach(a=>{a.preload="auto"});
+function storyVol(){return soundOn?Math.max(0,Math.min(1,soundVolume/100)):0}
+function applyStoryVol(){const v=storyVol();aAmb.volume=.45*v;aFoot.volume=.6*v;aBoom.volume=v;aVoice.volume=.8*v}
+function aPlay(a){try{a.currentTime=a.loop?a.currentTime:0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function aStop(a){try{a.pause();a.currentTime=0}catch(e){}}
+let typeTimer=null,typing=false,fullText="",typeIndex=0;
+function endType(){
+ typing=false;clearTimeout(typeTimer);typeTimer=null;aVoice.pause();
+ document.getElementById("dlgText").textContent=fullText;
+ document.getElementById("dlgArrow").style.visibility="visible";
 }
-function updateMusicDisplay(){
-document.getElementById("musicSelect").value=String(currentMusicIndex);
-renderMusicTrackList();
-document.getElementById("musicCurrent").innerText="♪ "+musicPlaylist[currentMusicIndex];
-document.getElementById("musicPlayBtn").innerText=backgroundMusic.paused?"▶ PLAY":"▶ PLAYING";
-document.getElementById("musicLoopBtn").classList.toggle("active",musicLoop);
-document.getElementById("musicLoopBtn").innerText="🔁 PLAYLIST LOOP: "+(musicLoop?"ON":"OFF");
+function typeStep(){
+ const el=document.getElementById("dlgText");
+ typeIndex++;el.textContent=fullText.slice(0,typeIndex);
+ if(typeIndex>=fullText.length){endType();return}
+ const ch=fullText[typeIndex-1];let delay=30;
+ if(".!?".includes(ch)){delay=260;aVoice.pause()}
+ else if(",;:".includes(ch)){delay=120;aVoice.pause()}
+ else if(aVoice.paused){applyStoryVol();aPlay(aVoice)}
+ typeTimer=setTimeout(typeStep,delay);
 }
-function openMusic(){document.getElementById("musicModal").style.display="flex";updateMusicDisplay();playClick()}
-function closeMusic(){document.getElementById("musicModal").style.display="none";playClick()}
-function selectMusicTrack(index){
-currentMusicIndex=Math.max(0,Math.min(musicPlaylist.length-1,Number(index)||0));
-backgroundMusic.src=encodeURI(musicPlaylist[currentMusicIndex]);backgroundMusic.load();updateMusicDisplay();
+function typeText(text){
+ clearTimeout(typeTimer);fullText="* "+text;typeIndex=0;typing=true;
+ document.getElementById("dlgText").textContent="";
+ document.getElementById("dlgArrow").style.visibility="hidden";
+ applyStoryVol();aVoice.currentTime=0;aPlay(aVoice);
+ typeTimer=setTimeout(typeStep,200);
 }
-function playBackgroundMusic(){
-if(!backgroundMusic.src)selectMusicTrack(currentMusicIndex);
-backgroundMusic.volume=1;
-backgroundMusic.play().then(()=>{
-document.getElementById("musicStatus").innerText="▶ Playing: "+musicPlaylist[currentMusicIndex];updateMusicDisplay();
-}).catch(()=>{
-document.getElementById("musicStatus").innerText="Could not play this file. Check that the MP3 is uploaded beside Game.html.";updateMusicDisplay();
-});
+let storyIndex=0;
+function renderStoryPage(){
+ const page=storyPages[storyIndex];
+ const scene=document.getElementById("storyScene");
+ scene.className="story-scene";
+ if(page.scene==="walking")scene.classList.add("walking");
+ if(page.scene==="impact")scene.classList.add("impact");
+ if(page.scene==="crater")scene.classList.add("crater-scene");
+ if(page.scene==="burst")scene.classList.add("burst");
+ if(page.scene==="awaken")scene.classList.add("awaken");
+ document.getElementById("storyChap").textContent=page.chapter;
+ document.getElementById("storyTitle").textContent=page.heading;
+ document.getElementById("storyProgress").style.width=((storyIndex+1)/storyPages.length*100)+"%";
+ applyStoryVol();
+ if(page.scene==="walking")aPlay(aFoot);else aStop(aFoot);
+ if(page.scene==="impact"||page.scene==="burst"){aStop(aBoom);aPlay(aBoom)}
+ typeText(page.text);
 }
-function stopBackgroundMusic(){backgroundMusic.pause();backgroundMusic.currentTime=0;document.getElementById("musicStatus").innerText="Music stopped";updateMusicDisplay()}
-function previousMusicTrack(){currentMusicIndex=(currentMusicIndex-1+musicPlaylist.length)%musicPlaylist.length;selectMusicTrack(currentMusicIndex);playBackgroundMusic()}
-function nextMusicTrack(autoplay=true){currentMusicIndex=(currentMusicIndex+1)%musicPlaylist.length;selectMusicTrack(currentMusicIndex);if(autoplay)playBackgroundMusic()}
-function toggleMusicLoop(){musicLoop=!musicLoop;updateMusicDisplay()}
-backgroundMusic.addEventListener("ended",()=>{
-if(currentMusicIndex<musicPlaylist.length-1){nextMusicTrack(true)}
-else if(musicLoop){currentMusicIndex=0;selectMusicTrack(0);playBackgroundMusic()}
-else{document.getElementById("musicStatus").innerText="Playlist finished";updateMusicDisplay()}
-});
-backgroundMusic.addEventListener("play",()=>{document.getElementById("musicStatus").innerText="▶ Playing: "+musicPlaylist[currentMusicIndex];updateMusicDisplay()});
-backgroundMusic.addEventListener("error",()=>{document.getElementById("musicStatus").innerText="Music file not found. Upload the MP3 files to the same folder as Game.html.";updateMusicDisplay()});
-
-/* FIRST-TIME WELCOME AND GUIDE */
-const INTRO_KEY="cookieVoidIntroSeen_v1";
-function openGuide(){
-document.getElementById("welcomeContent").style.display="none";
-document.getElementById("guideContent").style.display="flex";
-document.getElementById("introModal").style.display="flex";playClick();
+function storyAdvance(){
+ if(document.getElementById("storyModal").style.display!=="flex")return;
+ if(typing){endType();return}
+ if(storyIndex<storyPages.length-1){storyIndex++;renderStoryPage()}else finishStory();
 }
-function showGuide(){document.getElementById("welcomeContent").style.display="none";document.getElementById("guideContent").style.display="flex";playClick()}
-function skipGuide(){try{localStorage.setItem(INTRO_KEY,"yes")}catch(e){}document.getElementById("introModal").style.display="none";startGame()}
-function finishGuide(){try{localStorage.setItem(INTRO_KEY,"yes")}catch(e){}document.getElementById("introModal").style.display="none";startGame()}
-function closeGuideOnly(){document.getElementById("introModal").style.display="none";document.getElementById("welcomeContent").style.display="block";document.getElementById("guideContent").style.display="none";playClick()}
-function showFirstTimeIntro(){
-let seen=false;try{seen=localStorage.getItem(INTRO_KEY)==="yes"}catch(e){}
-if(!seen){document.getElementById("welcomeContent").style.display="block";document.getElementById("guideContent").style.display="none";document.getElementById("introModal").style.display="flex"}
+function beginStory(){
+ storyIndex=0;document.getElementById("storyModal").style.display="flex";
+ applyStoryVol();aPlay(aAmb);renderStoryPage();
 }
+function finishStory(){
+ clearTimeout(typeTimer);typing=false;
+ [aAmb,aFoot,aBoom,aVoice].forEach(aStop);
+ try{localStorage.setItem(INTRO_KEY,"yes")}catch(e){}
+ document.getElementById("storyModal").style.display="none";beginGameplay();
+}
+document.getElementById("storyModal").addEventListener("pointerdown",e=>{if(e.target.closest(".story-skip"))return;storyAdvance()});
+document.addEventListener("keydown",e=>{if(["Enter","z","Z"," "].includes(e.key)&&document.getElementById("storyModal").style.display==="flex"){e.preventDefault();storyAdvance()}});
 
 /* LIFETIME STATISTICS FOR ACHIEVEMENTS */
 let lifetimePoints=0n;
@@ -841,105 +919,69 @@ let totalShopPurchases=0;
 const achievementClaimed={
 upgrader:[],shopper:[],points:[],tapper:[],critical:[],autoTapper:[],autoCritical:[]
 };
-
 const achievementAwaitingContinue={
-upgrader:false,
-shopper:false,
-points:false,
-tapper:false,
-critical:false,
-autoTapper:false,
-autoCritical:false
+upgrader:false,shopper:false,points:false,tapper:false,critical:false,autoTapper:false,autoCritical:false
 };
 
-/* COOKIE TAPPER ENDLESS PROGRESSION */
-let tapperEndlessClaims=0;
-let tapperEndlessBase=0;
+/* PROGRESSION FLAGS */
 let tapperCloverGuaranteePending=false;
 let humanizeVGuaranteePending=false,automationXGuaranteePending=false;
 
 let achievementPanelOpen=false;
 
+const LB_SEASON="v10";let lbSeason=LB_SEASON,lbBase=0n; /* leaderboard season: scores count only points earned since the season started */
 const SAVE_KEY="cookieVoidSave_v1";
-const LEADER_KEY="cookieVoidLeaderboard_v2";
 const WEEK_KEY="cookieVoidWeekly_v2";
 const WEEK_SCORES_KEY="cookieVoidWeeklyScores_v2";
+const WEEK_BASE_KEY="cookieVoidWeekBase_v1";
 
 const initialPrices={
 double:50n,triple:150n,mega:500n,auto:300n,
 critChance:100n,critDmg:150n,
-autoCritChance:500000n,autoCritDmg:500000n,autoSpeed:100000n
+autoCritChance:500000n,autoCritDmg:500000n,autoSpeed:100000n,clickSpeed:500n
 };
 let prices={...initialPrices};
 let counts={
 double:0,triple:0,mega:0,auto:0,
-critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0,autoSpeed:0
+critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0,autoSpeed:0,clickSpeed:0
 };
 let powerUps={double:1n,triple:4n,mega:10n};
 
 const buffPool=[
-{id:"god",emoji:"🍪",name:"Cookie God",desc:"Per Click +25%",debuff:""},
-{id:"nuke",emoji:"💥",name:"Nuke",desc:"+2x Crit Damage",debuff:""},
-{id:"factory",emoji:"🤖",name:"Factory",desc:"+20 Auto / sec",debuff:""},
-{id:"autoSurge",emoji:"⚙️",name:"AUTO SURGE",desc:"Auto Power +25%",debuff:""},
-{id:"autoFocus",emoji:"🎯",name:"AUTO FOCUS",desc:"+5% Auto Crit Chance",debuff:""},
-{id:"autoFury",emoji:"💢",name:"AUTO FURY",desc:"Auto Crit Damage x1.5",debuff:""},
-{id:"greed",emoji:"💰",name:"GREED",desc:"+1% extra cookie coins per pick (STACKS)",debuff:""},
-{id:"titan",emoji:"🦾",name:"Titan Fist",desc:"+50 Per Click",debuff:""}
+{id:"god",emoji:"🍪",name:"Cookie God",desc:"+5% Click Damage",debuff:""},
+{id:"nuke",emoji:"💥",name:"Nuke",desc:"+2% Crit Damage",debuff:""},
+{id:"factory",emoji:"🤖",name:"Factory",desc:"+2% of Click Damage as Auto Power",debuff:""},
+{id:"autoSurge",emoji:"⚙️",name:"AUTO SURGE",desc:"+5% Auto Damage",debuff:""},
+{id:"autoFocus",emoji:"🎯",name:"AUTO FOCUS",desc:"+1% Auto Crit Chance",debuff:""},
+{id:"autoFury",emoji:"💢",name:"AUTO FURY",desc:"+5% Auto Crit Damage",debuff:""},
+{id:"greed",emoji:"💰",name:"GREED",desc:"+2% extra cookie coins (diminishing on duplicates)",debuff:""},
+{id:"titan",emoji:"🦾",name:"Titan Fist",desc:"+2% Click Damage",debuff:""}
 ];
 function getNormalChoices(){
 return shuffleCards(buffPool);
 }
 const mythicalPool=[
-{id:"godmode",emoji:"👑",name:"GOD MODE",desc:"Per Click x2",debuff:""},
-{id:"infinity",emoji:"🌌",name:"INFINITY AUTO",desc:"Auto x2 +25",debuff:""},
-{id:"critgod",emoji:"🔥",name:"CRIT GOD",desc:"+5% Crit Chance and +2x Crit Damage",debuff:""},
-{id:"diamond",emoji:"💎",name:"DIAMOND TOUCH",desc:"+1,000 Per Click",debuff:""},
-{id:"overdrive",emoji:"⚡",name:"OVERDRIVE",desc:"Click/Auto +25%, Tap/Auto Crit Chance +25%, Tap/Auto Crit Damage +25%",debuff:"⚠️ BUT Click ÷3"},
-{id:"sinsGreed",emoji:"💰",name:"SINS OF GREED",desc:"+10% extra cookie coins per pick (STACKS)",debuff:"⚠️ Tap Crit Damage -20% • Raw Click Damage -10%"}
+{id:"godmode",emoji:"👑",name:"GOD MODE",desc:"+10% Click Damage (diminishing on duplicates)",debuff:""},
+{id:"infinity",emoji:"🌌",name:"INFINITY AUTO",desc:"+10% Auto Damage (diminishing on duplicates)",debuff:""},
+{id:"critgod",emoji:"🔥",name:"CRIT GOD",desc:"+1% Crit Chance and +2% Crit Damage",debuff:""},
+{id:"diamond",emoji:"💎",name:"DIAMOND TOUCH",desc:"+5% Click Damage",debuff:""},
+{id:"overdrive",emoji:"⚡",name:"OVERDRIVE",desc:"Click/Auto +5%, Crit Chance +1%, Crit Damage +3%",debuff:"⚠️ BUT Click ÷3"},
+{id:"sinsGreed",emoji:"💰",name:"SINS OF GREED",desc:"+5% extra cookie coins (diminishing on duplicates)",debuff:"⚠️ WEAKENS YOU: -20% damage and -20% crit damage, click AND auto (STACKS)"}
 ];
 const cloverCard={
-id:"clover",emoji:"🍀",name:"CLOVER",desc:"100% Crit Chance",
-debuff:"⚠️ BUT -20x Crit Damage (minimum x1)"
+id:"clover",emoji:"🍀",name:"CLOVER",desc:"+5% Crit Chance (diminishing on duplicates)",
+debuff:"⚠️ BUT -10% Crit Damage"
 };
 
 /* ACHIEVEMENT DEFINITIONS */
 const achievementCategories=[
-{
-id:"upgrader",name:"🔧 UPGRADER",description:"Purchase upgrade levels.",
-base:1,growth:2.2,metric:()=>BigInt(totalUpgradeLevels),
-unit:"upgrade levels"
-},
-{
-id:"shopper",name:"🛒 BUYER",description:"Make purchases in the shop.",
-base:1,growth:2,metric:()=>BigInt(totalShopPurchases),
-unit:"shop purchases"
-},
-{
-id:"points",name:"💰 POINT HUNTER",description:"Earn points throughout your playtime.",
-base:1000,growth:2.5,metric:()=>lifetimePoints,
-unit:"lifetime points"
-},
-{
-id:"tapper",name:"👆 COOKIE TAPPER",description:"Tap the cookie yourself.",
-base:100,growth:2.5,metric:()=>BigInt(totalCookieTaps),
-unit:"cookie taps"
-},
-{
-id:"critical",name:"💥 CRITICAL MASTER",description:"Land critical hits with your cookie manually.",
-base:5,growth:2.5,metric:()=>BigInt(totalCriticalHits),
-unit:"manual critical hits"
-},
-{
-id:"autoTapper",name:"🤖 AUTO CLICKER",description:"Let your Auto Tapper generate taps automatically.",
-base:100,growth:2.5,metric:()=>BigInt(totalAutoTaps),
-unit:"auto taps"
-},
-{
-id:"autoCritical",name:"⚡ AUTO CRIT MASTER",description:"Trigger critical hits using your Auto Tapper.",
-base:5,growth:2.5,metric:()=>BigInt(totalAutoCriticalHits),
-unit:"auto critical hits"
-}
+{id:"upgrader",name:"🔧 UPGRADER",description:"Purchase upgrade levels.",base:25,growth:2.5,metric:()=>BigInt(totalUpgradeLevels),unit:"upgrade levels"},
+{id:"shopper",name:"🛒 BUYER",description:"Make purchases in the shop.",base:20,growth:2.5,metric:()=>BigInt(totalShopPurchases),unit:"shop purchases"},
+{id:"points",name:"💰 POINT HUNTER",description:"Earn points throughout your playtime.",base:10000,growth:2.5,metric:()=>lifetimePoints,unit:"lifetime points"},
+{id:"tapper",name:"👆 COOKIE TAPPER",description:"Tap the cookie yourself.",base:1000,growth:2.5,metric:()=>BigInt(totalCookieTaps),unit:"cookie taps"},
+{id:"critical",name:"💥 CRITICAL MASTER",description:"Land critical hits with your cookie manually.",base:100,growth:2.5,metric:()=>BigInt(totalCriticalHits),unit:"manual critical hits"},
+{id:"autoTapper",name:"🤖 AUTO CLICKER",description:"Let your Auto Tapper generate taps automatically.",base:1000,growth:2.5,metric:()=>BigInt(totalAutoTaps),unit:"auto taps"},
+{id:"autoCritical",name:"⚡ AUTO CRIT MASTER",description:"Trigger critical hits using your Auto Tapper.",base:100,growth:2.5,metric:()=>BigInt(totalAutoCriticalHits),unit:"auto critical hits"}
 ];
 
 const tierNames=["Bronze","Silver","Gold"];
@@ -952,21 +994,19 @@ return tierNames[tier]+" "+["I","II","III","IV","V"][level-1];
 }
 function getAchievementTier(index){return Math.floor(index/5)}
 function getAchievementRequirement(category,index){
-/* Each tier has 5 levels: 20%, 40%, 60%, 80%, then 100%.
-   Bronze, Silver, and Gold each scale from the category's tier growth.
-   No 50% reduction is applied. */
 let tier=Math.floor(index/5);
 let level=(index%5)+1;
 let levelPercent=level*0.2;
-let tierBase=category.base*Math.pow(category.growth,tier);
+let tierBase=category.base*Math.pow(category.growth,tier*5);
+// +100% difficulty: double every existing achievement requirement.
 let value=Math.ceil(tierBase*levelPercent);
-return BigInt(value);
+return BigInt(value)*2n;
 }
 function getAchievementReward(index){
 let tier=Math.floor(index/5),level=(index%5)+1;
-if(tier===0)return {type:"normal",amount:level};
-if(tier===1)return {type:"normal",amount:level*2};
-return {type:"mythical",amount:level};
+if(tier===0)return {type:"normal",amount:1};
+if(tier===1)return {type:"normal",amount:1};
+return {type:"mythical",amount:1};
 }
 function isAchievementClaimed(categoryId,index){
 return achievementClaimed[categoryId].includes(index);
@@ -974,38 +1014,24 @@ return achievementClaimed[categoryId].includes(index);
 function getCurrentAchievementIndex(categoryId){
 let index=0;
 while(index<15&&isAchievementClaimed(categoryId,index))index++;
-if(categoryId==="tapper"&&index>=15){
-return 15+tapperEndlessClaims;
-}
 return index;
-}
-function getAchievementProgress(category,index){
-let current=big(category.metric());
-let requirement=getAchievementRequirement(category,index);
-return current>=requirement?100:Number(current*100n/requirement);
 }
 function hasUnlockedAchievement(){
 return achievementCategories.some(category=>{
 let index=getCurrentAchievementIndex(category.id);
-if(category.id==="tapper"&&index>=15){
-let required=BigInt(tapperEndlessBase)+BigInt((tapperEndlessClaims+1)*125);
-return BigInt(totalCookieTaps)>=required;
-}
 if(index>=15)return false;
 return big(category.metric())>=getAchievementRequirement(category,index);
 });
 }
 function hasAnyAchievementClaimed(){
-return achievementCategories.some(category=>achievementClaimed[category.id].length>0)||
-tapperEndlessClaims>0;
+return achievementCategories.some(category=>achievementClaimed[category.id].length>0);
 }
-
-/* ACHIEVEMENT PANEL */
+  /* ACHIEVEMENT PANEL */
 function openAchievements(){
 if(isChoosing)return;
 achievementPanelOpen=true;
 document.getElementById("achievementModal").style.display="flex";
-renderAchievements();
+renderAchievementsNow();
 playClick();
 }
 function closeAchievements(){
@@ -1014,7 +1040,29 @@ document.getElementById("achievementModal").style.display="none";
 playClick();
 }
 
+/* Throttled render: update() runs on every auto tap, so re-drawing the panel each time
+   could swallow CLAIM taps. Re-draw at most once per second, instantly when claims change,
+   and never while a finger is pressed on the list. */
+let lastAchRender=0,achRenderTimer=null,achRenderSig="",achPressed=false;
+(function(){
+const list=document.getElementById("achievementList");
+if(list)list.addEventListener("pointerdown",()=>{achPressed=true});
+["pointerup","pointercancel"].forEach(ev=>document.addEventListener(ev,()=>setTimeout(()=>{achPressed=false},60)));
+})();
 function renderAchievements(){
+if(!achievementPanelOpen)return;
+const sig=JSON.stringify([achievementClaimed,achievementAwaitingContinue]);
+const now=Date.now(),changed=sig!==achRenderSig;
+if(changed||(!achPressed&&now-lastAchRender>=1000)){
+achRenderSig=sig;lastAchRender=now;
+clearTimeout(achRenderTimer);achRenderTimer=null;
+renderAchievementsNow();
+}else if(!achRenderTimer){
+achRenderTimer=setTimeout(()=>{achRenderTimer=null;renderAchievements()},achPressed?120:Math.max(50,1000-(now-lastAchRender)));
+}
+}
+
+function renderAchievementsNow(){
 if(!achievementPanelOpen)return;
 
 let list=document.getElementById("achievementList");
@@ -1034,9 +1082,7 @@ let name=document.createElement("span");
 name.textContent=category.name;
 
 let count=document.createElement("small");
-count.textContent=category.id==="tapper"?
-(completed+tapperEndlessClaims)+" CLAIMED":
-completed+"/15 CLAIMED";
+count.textContent=completed+"/15 CLAIMED";
 
 title.append(name,count);
 wrapper.appendChild(title);
@@ -1045,79 +1091,6 @@ let description=document.createElement("div");
 description.style.cssText="font-size:13px;color:#aaa";
 description.textContent=category.description;
 wrapper.appendChild(description);
-
-/* COOKIE TAPPER ENDLESS QUESTS */
-if(category.id==="tapper"&&currentIndex>=15){
-let waiting=achievementAwaitingContinue.tapper;
-let questNumber=waiting?tapperEndlessClaims:tapperEndlessClaims+1;
-let required=BigInt(tapperEndlessBase)+BigInt(questNumber*125);
-let previous=BigInt(tapperEndlessBase)+BigInt((questNumber-1)*125);
-let current=BigInt(totalCookieTaps);
-let progress=waiting?125n:(current>previous?current-previous:0n);
-if(progress>125n)progress=125n;
-let percent=Number(progress*100n/125n);
-
-let card=document.createElement("div");
-card.className="achievement-level "+(waiting?"completed":"available");
-
-let top=document.createElement("div");
-top.className="level-top";
-
-let levelName=document.createElement("span");
-levelName.className="level-name";
-levelName.style.color="#ff00ff";
-levelName.textContent="ENDLESS #"+questNumber;
-
-let status=document.createElement("span");
-status.className="level-status";
-status.textContent=waiting?"✓ REWARD CLAIMED":
-(progress>=125n?"READY TO CLAIM":"IN PROGRESS");
-
-top.append(levelName,status);
-card.appendChild(top);
-
-let descriptionLine=document.createElement("div");
-descriptionLine.className="level-description";
-descriptionLine.textContent="Goal: 125 additional manual cookie taps";
-card.appendChild(descriptionLine);
-
-let progressBar=document.createElement("div");
-progressBar.className="level-progress";
-
-let fill=document.createElement("div");
-fill.className="level-progress-fill";
-fill.style.width=(waiting?100:percent)+"%";
-progressBar.appendChild(fill);
-card.appendChild(progressBar);
-
-let progressText=document.createElement("div");
-progressText.className="level-description";
-progressText.textContent=progress+" / 125 taps";
-card.appendChild(progressText);
-
-let rewardText=document.createElement("div");
-rewardText.className="level-reward";
-rewardText.textContent="Reward: 1 ✨ Mythical Chest";
-card.appendChild(rewardText);
-
-let action=document.createElement("button");
-action.className="claim-achievement";
-
-if(waiting){
-action.textContent="CONTINUE?";
-action.classList.add("continue");
-action.onclick=()=>continueAchievement("tapper");
-}else{
-action.textContent=progress>=125n?"CLAIM":"NOT COMPLETED";
-action.disabled=progress<125n;
-action.onclick=()=>claimAchievement("tapper",currentIndex);
-}
-
-card.appendChild(action);
-wrapper.appendChild(card);
-list.appendChild(wrapper);
-return;
-}
 
 if(currentIndex>=15){
 let finished=document.createElement("div");
@@ -1139,7 +1112,6 @@ let tier=getAchievementTier(displayIndex);
 
 let card=document.createElement("div");
 card.className="achievement-level";
-
 if(waiting)card.classList.add("completed");
 else card.classList.add("available");
 
@@ -1153,7 +1125,6 @@ levelName.textContent=getAchievementLevelName(displayIndex);
 
 let status=document.createElement("span");
 status.className="level-status";
-
 if(waiting)status.textContent="✓ REWARD CLAIMED";
 else if(progress>=requirement)status.textContent="READY TO CLAIM";
 else status.textContent="IN PROGRESS";
@@ -1168,11 +1139,9 @@ card.appendChild(descriptionLine);
 
 let progressBar=document.createElement("div");
 progressBar.className="level-progress";
-
 let fill=document.createElement("div");
 fill.className="level-progress-fill";
 fill.style.width=(waiting?100:percent)+"%";
-
 progressBar.appendChild(fill);
 card.appendChild(progressBar);
 
@@ -1206,6 +1175,7 @@ card.appendChild(action);
 wrapper.appendChild(card);
 list.appendChild(wrapper);
 });
+if(typeof expansionState!=="undefined"&&expansionState.secretUnlocked){const secret=document.createElement("div");secret.className="achievement-finished";secret.innerHTML="✨ SECRET ACHIEVEMENT UNLOCKED<br><small>Hey only the creator know this · Reward: 1 Mythical Chest</small>";list.appendChild(secret);}
 }
 
 /* CLAIM ACHIEVEMENT REWARD */
@@ -1213,34 +1183,6 @@ function claimAchievement(categoryId,index){
 let category=achievementCategories.find(c=>c.id===categoryId);
 if(!category)return;
 if(achievementAwaitingContinue[categoryId])return;
-
-/* ENDLESS COOKIE TAPPER CLAIM */
-if(categoryId==="tapper"&&index>=15){
-if(index!==15+tapperEndlessClaims)return;
-
-let required=BigInt(tapperEndlessBase)+BigInt((tapperEndlessClaims+1)*125);
-if(BigInt(totalCookieTaps)<required){
-playError();
-return;
-}
-
-mythicalChests++;
-tapperEndlessClaims++;
-
-if(tapperEndlessClaims===1){
-tapperCloverGuaranteePending=true;
-}
-
-achievementAwaitingContinue.tapper=true;
-
-document.getElementById("message").innerText=
-"🍀 COOKIE TAPPER ENDLESS #"+tapperEndlessClaims+" claimed! +1 Mythical Chest!";
-
-playMythical();
-update();
-renderAchievements();
-return;
-}
 
 if(getCurrentAchievementIndex(categoryId)!==index)return;
 
@@ -1261,14 +1203,11 @@ achievementClaimed[categoryId].sort((a,b)=>a-b);
 /* Secret mythic cards are guaranteed by completing their matching achievement track. */
 if(categoryId==="tapper"&&index===14)humanizeVGuaranteePending=true;
 if(categoryId==="autoTapper"&&index===14)automationXGuaranteePending=true;
+if(categoryId==="critical"&&index===14)tapperCloverGuaranteePending=true;
 
 /* Pause this category until the player presses CONTINUE. */
 achievementAwaitingContinue[categoryId]=index<14;
 
-/* Start endless tap counting from the moment Gold V is claimed. */
-if(categoryId==="tapper"&&index===14){
-tapperEndlessBase=totalCookieTaps;
-}
 
 let completedTier=index%5===4;
 let finalAchievement=index===14;
@@ -1298,10 +1237,7 @@ achievementAwaitingContinue[categoryId]=false;
 
 let category=achievementCategories.find(c=>c.id===categoryId);
 if(category){
-if(categoryId==="tapper"&&getCurrentAchievementIndex("tapper")>=15){
-document.getElementById("message").innerText=
-"🏆 COOKIE TAPPER unlocked ENDLESS #"+(tapperEndlessClaims+1)+"!";
-}else{
+{
 let nextIndex=getCurrentAchievementIndex(categoryId);
 document.getElementById("message").innerText=
 "🏆 "+category.name+" unlocked "+getAchievementLevelName(nextIndex)+"!";
@@ -1325,10 +1261,15 @@ playClick();
 
 /* MAIN MENU */
 function startGame(){
+let seen=false;try{seen=localStorage.getItem(INTRO_KEY)==="yes"}catch(e){}
+if(!seen){beginStory();return}
+beginGameplay();
+}
+function beginGameplay(){
 document.getElementById("mainMenu").style.display="none";
 document.getElementById("main").style.display="flex";
 document.getElementById("bottomBar").style.display="flex";
-update();playClick();
+update();cvRenderCombat();playClick();
 }
 function returnToMenu(){
 if(isChoosing)return;
@@ -1360,9 +1301,20 @@ if(savedWeek!==currentWeek){
 localStorage.setItem(WEEK_KEY,currentWeek);
 localStorage.setItem(WEEK_SCORES_KEY,"[]");
 }
+weeklyGain();
+}
+/* Points earned THIS week = lifetime points now minus the baseline saved when the week began. */
+function readWeekBase(){try{return JSON.parse(localStorage.getItem(WEEK_BASE_KEY)||"null")}catch(e){return null}}
+function weeklyGain(){
+const wk=getWeeklyKey();let o=readWeekBase();
+if(!o||o.week!==wk||big(o.base)>lifetimePoints){
+o={week:wk,base:lifetimePoints.toString()};
+try{localStorage.setItem(WEEK_BASE_KEY,JSON.stringify(o))}catch(e){}
+}
+return lifetimePoints-big(o.base);
 }
 
-/* SUPABASE ONLINE ACCOUNTS + LEADERBOARD */
+/* SUPABASE ONLINE ACCOUNTS + CLOUD SAVE */
 const SUPABASE_URL = "https://awwgfytdznivcxiozato.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_wSdRPOmhOZQxm0cFxAwuSQ_8NQ6HiXC";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -1372,9 +1324,13 @@ let cloudSaveReadyUserId = null;
 let cloudSaveSyncPromise = null;
 let cloudSaveLastError = null;
 
-// Cloud saves are tied to the Supabase account, not the GitHub Pages URL.
+/* Cloud writes are limited to once a minute unless forceCloud is set
+   (manual save, login, hiding the app). */
 async function saveCloudGame(saveData){
   if(!currentUser || cloudSaveReadyUserId!==currentUser.id)return;
+  const now=Date.now();
+  if(!forceCloud&&now-lastCloudSave<60000)return;
+  lastCloudSave=now;
   try{
     const {error}=await supabaseClient.from("game_saves").upsert({
       user_id:currentUser.id,
@@ -1393,42 +1349,57 @@ async function saveCloudGame(saveData){
   }
 }
 
+/* Fresh game state, used when a new account signs in on a device that holds someone else's progress. */
+function freshSaveData(){
+  return {
+    prices:Object.fromEntries(Object.entries(initialPrices).map(([k,v])=>[k,v.toString()])),
+    counts:{double:0,triple:0,mega:0,auto:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0,autoSpeed:0,clickSpeed:0},
+    achievementClaimed:{upgrader:[],shopper:[],points:[],tapper:[],critical:[],autoTapper:[],autoCritical:[]},
+    achievementAwaitingContinue:{},blackMarketBooks:{},blackMarketEnabled:{}
+  };
+}
+
+/* Sync never mixes two accounts' progress: local progress is only uploaded if it belongs
+   to this account (or to nobody). */
 async function syncCloudSaveForUser(userId){
   if(!userId)return;
   if(cloudSaveSyncPromise)return cloudSaveSyncPromise;
   cloudSaveSyncPromise=(async()=>{
     cloudSaveReadyUserId=null;
+    const status=document.getElementById("saveStatus");
+    const adopt=d=>{
+      d={...d,ownerId:userId};owner=userId;
+      try{localStorage.setItem(SAVE_KEY,JSON.stringify(d))}catch(e){}
+      loadGame(d);update();restartAutoScheduler();
+    };
+    const push=async d=>{forceCloud=true;try{await saveCloudGame(d)}finally{forceCloud=false}};
     try{
       const {data:remote,error}=await supabaseClient.from("game_saves")
         .select("save_data,updated_at").eq("user_id",userId).maybeSingle();
       if(error)throw error;
-      let localData=null;
-      try{localData=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");}catch(e){}
-      const remoteData=remote?.save_data;
-      const localTime=Number(localData?.savedAt)||0;
-      const remoteTime=Number(remoteData?.savedAt)||new Date(remote?.updated_at||0).getTime()||0;
-      if(remoteData && remoteTime>localTime){
-        localStorage.setItem(SAVE_KEY,JSON.stringify(remoteData));
-        loadGame(remoteData);
-        update();
-        restartAutoScheduler();
-        const status=document.getElementById("saveStatus");
+      let local=null;
+      try{local=JSON.parse(localStorage.getItem(SAVE_KEY)||"null")}catch(e){}
+      const remoteData=remote?.save_data||null;
+      const localOwner=local?.ownerId||null;
+      const localMine=!!local&&(!localOwner||localOwner===userId);
+      const lt=Number(local?.savedAt)||0;
+      const rt=Number(remoteData?.savedAt)||new Date(remote?.updated_at||0).getTime()||0;
+      if(remoteData&&(!localMine||rt>lt)){
+        adopt(remoteData);
         if(status)status.innerText="✓ Cloud progress restored to this device.";
-      }else if(localData){
         cloudSaveReadyUserId=userId;
-        await saveCloudGame(localData);
-      }else if(remoteData){
-        localStorage.setItem(SAVE_KEY,JSON.stringify(remoteData));
-        loadGame(remoteData);update();restartAutoScheduler();
+      }else if(localMine){
+        owner=userId;cloudSaveReadyUserId=userId;
+        await push({...local,ownerId:userId});
       }else{
+        adopt(freshSaveData());
         cloudSaveReadyUserId=userId;
-        await saveCloudGame(buildSaveData());
+        await push(buildSaveData());
       }
       cloudSaveReadyUserId=userId;
     }catch(error){
       cloudSaveReadyUserId=null;
       console.error("Cloud save sync error:",error);
-      const status=document.getElementById("saveStatus");
       if(status)status.innerText="Cloud save unavailable. Your local save still works; check the game_saves SQL setup.";
     }
   })();
@@ -1558,7 +1529,6 @@ async function loginAccount(){
     if(error)throw error;
     currentUser=data.user;
     const {data:profile}=await supabaseClient.from("profiles").select("username").eq("id",data.user.id).maybeSingle();
-    // Auth success is the source of truth. A missing/unreadable profile row must not block sign-in.
     currentUsername=profile?.username||data.user.user_metadata?.username||username;
     updateAccountDisplay();refreshRegisteredPlayerCount();
     await syncCloudSaveForUser(data.user.id);
@@ -1581,10 +1551,8 @@ async function logoutAccount(){
     setAccountMessage(error.message||"Could not sign out.",true);
   }
 }
-
+  /* LEADERBOARD (server-side ordering, weekly = points earned this week) */
 let leaderboardTab="weekly";
-function getLeaderboard(){return []}
-function getWeeklyLeaderboard(){return []}
 function openLeaderboard(){
   checkWeeklyReset();
   document.getElementById("leaderboardModal").style.display="flex";
@@ -1605,143 +1573,79 @@ function currentWeekTimestamp(){
 async function renderLeaderboard(){
   checkWeeklyReset();
   const list=document.getElementById("leaderboardList");
-  list.innerHTML="";
-  const loading=document.createElement("p");
-  loading.style.textAlign="center";loading.style.color="#aaa";
-  loading.textContent="Loading online leaderboard…";
-  list.appendChild(loading);
-
+  const tab=leaderboardTab;
+  list.innerHTML='<p style="text-align:center;color:#aaa">Loading online leaderboard…</p>';
   try{
-    // Read from the actual Cookie Void database table: public.players.
-    const {data,error}=await supabaseClient
-      .from("players")
-      .select("id,username,total_points_text:total_points::text,weekly_score_text:weekly_score::text,weekly_updated_at")
-      .limit(500);
-
+    let q=supabaseClient.from("players").select("username,total_points_text:total_points::text,weekly_score_text:weekly_score::text");
+    if(tab==="weekly")q=q.gte("weekly_updated_at",currentWeekTimestamp()).order("weekly_score",{ascending:false});
+    else q=q.order("total_points",{ascending:false});
+    const {data,error}=await q.limit(10);
     if(error)throw error;
-
-    const weekStart=new Date(currentWeekTimestamp()).getTime();
-    let entries=(data||[]).map(player=>{
-      const weeklyIsCurrent=player.weekly_updated_at &&
-        new Date(player.weekly_updated_at).getTime()>=weekStart;
-
-      return {
-        name:player.username||"Unknown Player",
-        score:leaderboardTab==="weekly"
-          ? (weeklyIsCurrent ? player.weekly_score_text : "0")
-          : player.total_points_text
-      };
-    }).filter(player=>big(player.score)>0n);
-
-    entries.sort((a,b)=>
-      big(b.score)>big(a.score)?1:
-      big(b.score)<big(a.score)?-1:0
-    );
-
+    if(tab!==leaderboardTab)return;
+    const rows=(data||[]).map(p=>({
+      name:p.username||"Unknown Player",
+      score:tab==="weekly"?p.weekly_score_text:p.total_points_text
+    })).filter(p=>big(p.score)>0n);
     list.innerHTML="";
-    if(entries.length===0){
-      const empty=document.createElement("p");
-      empty.style.textAlign="center";empty.style.color="#aaa";
-      empty.textContent=leaderboardTab==="weekly"
+    if(!rows.length){
+      const e=document.createElement("p");
+      e.style.cssText="text-align:center;color:#aaa";
+      e.textContent=tab==="weekly"
         ? "No weekly points recorded yet. Play and submit a score!"
         : "No all-time scores recorded yet. Sign in and submit a score!";
-      list.appendChild(empty);
+      list.appendChild(e);
       return;
     }
-
-    entries.slice(0,10).forEach((player,index)=>{
+    rows.forEach((p,i)=>{
       const div=document.createElement("div");
       div.className="leader-entry";
-
-      const name=document.createElement("span");
-      name.textContent=
-        (index===0?"🥇":index===1?"🥈":index===2?"🥉":"#"+(index+1))
-        +" "+player.name;
-
-      const points=document.createElement("b");
-      points.textContent=fmt(player.score);
-
-      div.appendChild(name);
-      div.appendChild(points);
+      const n=document.createElement("span");
+      n.textContent=(i===0?"🥇":i===1?"🥈":i===2?"🥉":"#"+(i+1))+" "+p.name+(p.name===currentUsername&&expansionState.earnedTrophies.includes("Gold Tap Trophy")?" 🏆":"")+(p.name===currentUsername&&expansionState.earnedTitles.includes("The Tapper")?" · The Tapper":"");
+      const b=document.createElement("b");
+      b.textContent=fmt(p.score);
+      div.append(n,b);
       list.appendChild(div);
     });
   }catch(error){
     console.error("Leaderboard error:",error);
+    if(tab!==leaderboardTab)return;
     list.innerHTML="";
-    const msg=document.createElement("p");
-    msg.style.textAlign="center";msg.style.color="#ff8b8b";
-    msg.textContent="Could not load public.players. Check its SELECT permission and make sure the table exists.";
-    list.appendChild(msg);
+    const m=document.createElement("p");
+    m.style.cssText="text-align:center;color:#ff8b8b";
+    m.textContent="Could not load the leaderboard. Check the players table and its SELECT permission.";
+    list.appendChild(m);
   }
 }
-
 async function submitLeaderboardScore(){
-  if(!currentUser){
-    document.getElementById("leaderMessage").innerText="Please create an account or sign in first.";
-    playError();
-    return;
-  }
-
-  document.getElementById("leaderMessage").innerText="Submitting online score…";
-
+  const msg=document.getElementById("leaderMessage");
+  if(!currentUser){msg.innerText="Please create an account or sign in first.";playError();return}
+  msg.innerText="Submitting online score…";
   try{
-    const {data:profile,error:profileError}=await supabaseClient
-      .from("profiles")
-      .select("username")
-      .eq("id",currentUser.id)
-      .single();
-
-    if(profileError)throw profileError;
-
-    // public.players.id uses the same UUID as auth.users.id.
-    const {data:existing,error:readError}=await supabaseClient
-      .from("players")
+    const username=currentUsername||currentUser.user_metadata?.username;
+    if(!username)throw new Error("Profile not found. Sign out and sign in again.");
+    const {data:ex,error:re}=await supabaseClient.from("players")
       .select("total_points_text:total_points::text,highest_score_text:highest_score::text,weekly_score_text:weekly_score::text,weekly_updated_at,games_played")
-      .eq("id",currentUser.id)
-      .maybeSingle();
-
-    if(readError)throw readError;
-
-    // Keep every large score as a decimal string. Never convert it to Number,
-    // because JavaScript Number cannot represent scores this large exactly.
-    const submittedScore=score.toString();
-    const bestAll=big(existing?.total_points_text||0)>score
-      ? String(existing.total_points_text)
-      : submittedScore;
-
-    const bestHigh=big(existing?.highest_score_text||0)>score
-      ? String(existing.highest_score_text)
-      : submittedScore;
-
-    // Weekly score is the best score submitted during the current Philippine week.
+      .eq("id",currentUser.id).maybeSingle();
+    if(re)throw re;
+    const mx=(a,b)=>big(a)>b?big(a).toString():b.toString();
     const weekStart=new Date(currentWeekTimestamp()).getTime();
-    const weeklyIsCurrent=existing?.weekly_updated_at &&
-      new Date(existing.weekly_updated_at).getTime()>=weekStart;
-    const previousWeekly=weeklyIsCurrent ? big(existing?.weekly_score_text||0) : 0n;
-    const bestWeekly=previousWeekly>score ? previousWeekly.toString() : submittedScore;
-
-    const {error:saveError}=await supabaseClient
-      .from("players")
-      .upsert({
-        id:currentUser.id,
-        username:profile.username,
-        total_points:bestAll,
-        highest_score:bestHigh,
-        weekly_score:bestWeekly,
-        weekly_updated_at:new Date().toISOString(),
-        games_played:existing?.games_played||0
-      },{onConflict:"id"});
-
-    if(saveError)throw saveError;
-
-    document.getElementById("leaderMessage").innerText=
-      "✓ Your score has been saved to the online leaderboard!";
+    const cur=ex?.weekly_updated_at&&new Date(ex.weekly_updated_at).getTime()>=weekStart;
+    const {error:se}=await supabaseClient.from("players").upsert({
+      id:currentUser.id,
+      username,
+      total_points:mx(ex?.total_points_text||0,lifetimePoints-lbBase),
+      highest_score:mx(ex?.highest_score_text||0,score<(lifetimePoints-lbBase)?score:(lifetimePoints-lbBase)),
+      weekly_score:mx(cur?(ex.weekly_score_text||0):0,weeklyGain()),
+      weekly_updated_at:new Date().toISOString(),
+      games_played:ex?.games_played||0
+    },{onConflict:"id"});
+    if(se)throw se;
+    msg.innerText="✓ Your score has been saved to the online leaderboard!";
     await renderLeaderboard();
     playBuy();
   }catch(error){
     console.error("Score submit error:",error);
-    document.getElementById("leaderMessage").innerText=
-      error.message||"Could not submit score. Check the players table and its permissions.";
+    msg.innerText=error.message||"Could not submit score.";
     playError();
   }
 }
@@ -1751,7 +1655,7 @@ setInterval(checkWeeklyReset,30000);
 function buildSaveData(){
 return {
 score:score.toString(),coins:coins.toString(),clickPower:clickPower.toString(),
-autoPower:autoPower.toString(),autoSpeedLevel,
+autoPower:autoPower.toString(),autoSpeedLevel,clickSpeedLevel,
 critChance,critDamage:critDamage.toString(),critDamageBonusPercent,
 autoCritChance,autoCritDamage:autoCritDamage.toString(),autoCritDamageBonusPercent,coinBonusPercent,coinBonusRemainder,
 buyAmount,normalChests,mythicalChests,
@@ -1761,11 +1665,12 @@ lifetimePoints:lifetimePoints.toString(),
 totalCookieTaps,totalCriticalHits,totalAutoTaps,totalAutoCriticalHits,totalUpgradeLevels,totalShopPurchases,
 achievementClaimed,
 achievementAwaitingContinue,
-tapperEndlessClaims,
-tapperEndlessBase,
 tapperCloverGuaranteePending,
 humanizeVGuaranteePending,automationXGuaranteePending,
-blackMarketBooks,blackMarketEnabled,
+blackMarketBooks,blackMarketEnabled,lbSeason,lbBase:lbBase.toString(),
+rebirthCoins,totalRebirths,totalPlaySeconds,skills,sinsCount,expansionState,critBonus:true,
+ownerId:currentUser?currentUser.id:owner,
+weekBase:readWeekBase(),
 savedAt:Date.now()
 };
 }
@@ -1782,8 +1687,11 @@ if(showFeedback){
  document.getElementById("message").innerText="💾 Game progress saved!";
  playBuy();
 }
+forceCloud=showFeedback===true||document.visibilityState==="hidden";
 if(currentUser&&cloudSaveReadyUserId===currentUser.id)saveCloudGame(saveData);
+forceCloud=false;
 }catch(error){
+forceCloud=false;
 if(showFeedback){document.getElementById("saveStatus").innerText="Unable to save. Storage may be unavailable.";playError();}
 }
 }
@@ -1795,10 +1703,10 @@ const data=dataOverride||JSON.parse(saved);
 
 score=big(data.score);coins=big(data.coins);
 clickPower=big(data.clickPower)||1n;autoPower=big(data.autoPower);
-autoSpeedLevel=Math.max(0,Math.min(14,Math.floor(Number(data.autoSpeedLevel)||0)));
-critChance=capCritChance(data.critChance);critDamage=big(data.critDamage)||2n;
+autoSpeedLevel=Math.max(0,Math.min(60,Math.floor(Number(data.autoSpeedLevel)||0)));clickSpeedLevel=Math.max(0,Math.min(30,Math.floor(Number(data.clickSpeedLevel)||0)));
+critChance=capCritChance(data.critChance);critDamage=data.critDamage===undefined?0n:data.critBonus?big(data.critDamage):(data.critPct?big(data.critDamage)-100n:(big(data.critDamage)||2n)*100n-100n);if(critDamage<0n)critDamage=0n;
 critDamageBonusPercent=Math.max(0,Number(data.critDamageBonusPercent)||0);
-autoCritChance=capCritChance(data.autoCritChance);autoCritDamage=big(data.autoCritDamage)||2n;
+autoCritChance=capCritChance(data.autoCritChance);autoCritDamage=data.autoCritDamage===undefined?0n:data.critBonus?big(data.autoCritDamage):(data.critPct?big(data.autoCritDamage)-100n:(big(data.autoCritDamage)||2n)*100n-100n);if(autoCritDamage<0n)autoCritDamage=0n;
 autoCritDamageBonusPercent=Math.max(0,Number(data.autoCritDamageBonusPercent)||0);
 coinBonusPercent=Math.max(0,Math.min(1000000,Math.floor(Number(data.coinBonusPercent)||0)));
 coinBonusRemainder=Math.max(0,Math.min(99,Math.floor(Number(data.coinBonusRemainder)||0)));
@@ -1813,10 +1721,25 @@ Object.keys(initialPrices).forEach(k=>{if(data.prices[k]!==undefined)prices[k]=b
 if(data.counts&&typeof data.counts==="object")counts={...counts,...data.counts};
 blackMarketBooks={tap:data.blackMarketBooks?.tap===true,auto:data.blackMarketBooks?.auto===true};
 blackMarketEnabled={tap:blackMarketBooks.tap&&data.blackMarketEnabled?.tap===true,auto:blackMarketBooks.auto&&data.blackMarketEnabled?.auto===true};
-// Migration: players who loaded the earlier Auto Speed build start at the corrected 100k base price until they buy a level.
-if(autoSpeedLevel===0)prices.autoSpeed=initialPrices.autoSpeed;
+if(autoSpeedLevel===0)prices.autoSpeed=initialPrices.autoSpeed;if(clickSpeedLevel===0)prices.clickSpeed=initialPrices.clickSpeed;
 
 lifetimePoints=big(data.lifetimePoints);
+if(data.lbSeason===LB_SEASON){lbSeason=LB_SEASON;lbBase=big(data.lbBase)}else{lbSeason=LB_SEASON;lbBase=lifetimePoints;try{localStorage.setItem(WEEK_BASE_KEY,JSON.stringify({week:getWeeklyKey(),base:lifetimePoints.toString()}))}catch(e){}}
+rebirthCoins=Math.max(0,Math.floor(Number(data.rebirthCoins)||0));totalRebirths=Math.max(0,Math.floor(Number(data.totalRebirths)||0));totalPlaySeconds=Math.max(0,Math.floor(Number(data.totalPlaySeconds)||0));
+sinsCount=Math.max(0,Math.min(60,Math.floor(Number(data.sinsCount)||0)));
+if(data.expansionState&&typeof data.expansionState==="object"){
+ const e=data.expansionState;
+ expansionState={...expansionState,...e,
+  skillNodes:e.skillNodes&&typeof e.skillNodes==="object"?e.skillNodes:{},
+  inventory:{...expansionState.inventory,...(e.inventory||{})},
+  equipped:{...expansionState.equipped,...(e.equipped||{})},
+  cardStacks:e.cardStacks&&typeof e.cardStacks==="object"?e.cardStacks:{},
+  missionClaims:Array.isArray(e.missionClaims)?e.missionClaims:[],
+  earnedTrophies:Array.isArray(e.earnedTrophies)?e.earnedTrophies:[],
+  earnedTitles:Array.isArray(e.earnedTitles)?e.earnedTitles:[]};
+}
+skills={tap:0,auto:0,crit:0,sharp:0,fortune:0};
+if(data.skills&&typeof data.skills==="object")Object.keys(skills).forEach(k=>{skills[k]=Math.max(0,Math.min(10,Math.floor(Number(data.skills[k])||0)))});
 totalCookieTaps=Number(data.totalCookieTaps)||0;
 totalCriticalHits=Number(data.totalCriticalHits)||0;
 totalAutoTaps=Number(data.totalAutoTaps)||0;
@@ -1840,30 +1763,30 @@ achievementClaimed[category.id]=sequential;
 });
 }
 
-/* Restore endless Cookie Tapper data. */
-tapperEndlessClaims=Math.max(0,Math.floor(Number(data.tapperEndlessClaims)||0));
-tapperEndlessBase=Math.max(0,Math.floor(Number(data.tapperEndlessBase)||0));
 tapperCloverGuaranteePending=data.tapperCloverGuaranteePending===true;
 humanizeVGuaranteePending=data.humanizeVGuaranteePending===true;
 automationXGuaranteePending=data.automationXGuaranteePending===true;
 
-/* Compatibility with older saves that already completed Gold V. */
-if(achievementClaimed.tapper.length>=15&&data.tapperEndlessBase===undefined){
-tapperEndlessBase=totalCookieTaps;
-}
 
 if(data.achievementAwaitingContinue&&typeof data.achievementAwaitingContinue==="object"){
 achievementCategories.forEach(category=>{
 let idx=getCurrentAchievementIndex(category.id);
 achievementAwaitingContinue[category.id]=
 data.achievementAwaitingContinue[category.id]===true&&
-idx>0&&(idx<15||category.id==="tapper");
+idx>0&&idx<15;
 });
 }
 
 cardClaimMode=data.cardClaimMode==="automatic"?"automatic":"manual";
 soundOn=data.soundOn!==false;
 soundVolume=Math.max(0,Math.min(100,Number(data.soundVolume??70)));
+
+/* who owns this save + weekly baseline */
+if(data.ownerId!==undefined)owner=data.ownerId||null;
+if(data.weekBase&&data.weekBase.week===getWeeklyKey())localStorage.setItem(WEEK_BASE_KEY,JSON.stringify(data.weekBase));
+else localStorage.removeItem(WEEK_BASE_KEY);
+weeklyGain();
+
 document.getElementById("saveStatus").innerText="✓ Saved progress loaded.";
 }catch(error){
 document.getElementById("saveStatus").innerText="Could not load saved progress.";
@@ -1921,6 +1844,7 @@ playClick();
 function openSettings(){
 if(isChoosing)return;
 settingsFromMenu=document.getElementById("mainMenu").style.display!=="none";
+document.getElementById("gameplayChestSettings").style.display=settingsFromMenu?"none":"block";
 document.getElementById("settingsModal").style.display="flex";
 playClick();
 }
@@ -1999,6 +1923,8 @@ let j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];
 }
 return cards.slice(0,3);
 }
+const humanizeVCard={id:"humanizeV",emoji:"🖐️",name:"HUMANIZE V",desc:"+10% Click Damage • +5% Click Crit Damage",debuff:"SECRET MYTHIC"};
+const automationXCard={id:"automationX",emoji:"🤖",name:"AUTOMATION X",desc:"+10% Auto Damage • +5% Auto Crit Chance",debuff:"SECRET MYTHIC"};
 function getPendingSecretMythic(){
 if(humanizeVGuaranteePending)return humanizeVCard;
 if(automationXGuaranteePending)return automationXCard;
@@ -2009,8 +1935,6 @@ if(card.id==="clover")tapperCloverGuaranteePending=false;
 if(card.id==="humanizeV")humanizeVGuaranteePending=false;
 if(card.id==="automationX")automationXGuaranteePending=false;
 }
-const humanizeVCard={id:"humanizeV",emoji:"🖐️",name:"HUMANIZE V",desc:"+50% Click Damage • +50% Click Crit Damage",debuff:"SECRET MYTHIC"};
-const automationXCard={id:"automationX",emoji:"🤖",name:"AUTOMATION X",desc:"+50% Auto Damage • +50% Auto Crit Chance",debuff:"SECRET MYTHIC"};
 function getMythicalChoices(){
 let choices=shuffleCards(mythicalPool);
 let guaranteed=tapperCloverGuaranteePending?cloverCard:getPendingSecretMythic();
@@ -2026,46 +1950,36 @@ choices[replaceIndex]=rare;
 return choices;
 }
 /* CARD EFFECTS */
+function cardScale(id){const n=Math.max(0,Number(expansionState.cardStacks[id])||0);return Math.max(.125,Math.pow(.5,n));}
 function applyNormalBuff(buff){
-if(buff.id==="god")clickPower=multiplyBig(clickPower,125n,100n);
-if(buff.id==="nuke")critDamage+=2n;
-if(buff.id==="factory")autoPower+=20n;
-if(buff.id==="autoSurge")autoPower=multiplyBig(autoPower,125n,100n);
-if(buff.id==="autoFocus")addCritChance(5,true);
-if(buff.id==="autoFury")autoCritDamage=multiplyBig(autoCritDamage,3n,2n);
-if(buff.id==="titan")clickPower+=50n;
-if(buff.id==="greed")coinBonusPercent=Math.min(1000000,coinBonusPercent+1);
+ const f=cardScale(buff.id);
+ expansionState.cardStacks[buff.id]=(expansionState.cardStacks[buff.id]||0)+1;
+ if(buff.id==="god")clickPower=multiplyBig(clickPower,100+Math.round(5*f),100);
+ if(buff.id==="nuke")critDamage+=BigInt(Math.max(1,Math.round(2*f)));
+ // Factory converts its former fixed +20 Auto Power into 2% of current Click Power.
+ if(buff.id==="factory"&&clickPower>0n)autoPower+=multiplyBig(clickPower,BigInt(Math.max(1,Math.round(2*f))),100n);
+ if(buff.id==="autoSurge")autoPower=multiplyBig(autoPower,100+Math.round(5*f),100);
+ if(buff.id==="autoFocus")addCritChance(1*f,true);
+ if(buff.id==="autoFury")autoCritDamage+=BigInt(Math.max(1,Math.round(5*f)));
+ if(buff.id==="titan")clickPower=multiplyBig(clickPower,100+Math.round(2*f),100);
+ if(buff.id==="greed")coinBonusPercent=Math.min(300,coinBonusPercent+Math.round(2*f));
 }
 function applyMythicalBuff(buff){
-if(buff.id==="godmode")clickPower*=2n;
-if(buff.id==="infinity")autoPower=autoPower*2n+25n;
-if(buff.id==="critgod"){addCritChance(5);critDamage+=2n;}
-if(buff.id==="diamond")clickPower+=1000n;
-if(buff.id==="humanizeV"){clickPower=multiplyBig(clickPower,150n,100n);critDamage=multiplyBig(critDamage,150n,100n);}
-if(buff.id==="automationX"){autoPower=multiplyBig(autoPower,150n,100n);addCritChance(50,true);}
-if(buff.id==="overdrive"){
-clickPower=multiplyBig(clickPower,125n,100n);
-autoPower=multiplyBig(autoPower,125n,100n);
-scaleCritChance(1.25);
-scaleCritChance(1.25,true);
-critDamage=multiplyBig(critDamage,125n,100n);
-autoCritDamage=multiplyBig(autoCritDamage,125n,100n);
-clickPower=clickPower/3n;
-if(clickPower<1n)clickPower=1n;
-if(critDamage<1n)critDamage=1n;
-if(autoCritDamage<1n)autoCritDamage=1n;
-}
-if(buff.id==="clover"){
-critChance=100;
-critDamage=critDamage>20n?critDamage-20n:1n;
-}
-if(buff.id==="sinsGreed"){
-coinBonusPercent=Math.min(1000000,coinBonusPercent+10);
-critDamage=multiplyBig(critDamage,80n,100n);
-clickPower=multiplyBig(clickPower,90n,100n);
-if(critDamage<1n)critDamage=1n;
-if(clickPower<1n)clickPower=1n;
-}
+ const f=cardScale(buff.id);
+ expansionState.cardStacks[buff.id]=(expansionState.cardStacks[buff.id]||0)+1;
+ if(buff.id==="godmode")clickPower=multiplyBig(clickPower,100+Math.round(10*f),100);
+ if(buff.id==="infinity")autoPower=multiplyBig(autoPower,100+Math.round(10*f),100);
+ if(buff.id==="critgod"){addCritChance(1*f);critDamage+=BigInt(Math.max(1,Math.round(2*f)));}
+ // Diamond Touch now scales with current Click Power instead of granting a fixed +1,000.
+ if(buff.id==="diamond")clickPower=multiplyBig(clickPower,100+Math.round(5*f),100);
+ if(buff.id==="humanizeV"){clickPower=multiplyBig(clickPower,100+Math.round(10*f),100);critDamage+=BigInt(Math.max(1,Math.round(5*f)));}
+ if(buff.id==="automationX"){autoPower=multiplyBig(autoPower,100+Math.round(10*f),100);addCritChance(5*f,true);}
+ if(buff.id==="overdrive"){
+  clickPower=multiplyBig(clickPower,100+Math.round(5*f),100);autoPower=multiplyBig(autoPower,100+Math.round(5*f),100);
+  addCritChance(1*f);addCritChance(1*f,true);critDamage+=BigInt(Math.max(1,Math.round(3*f)));autoCritDamage+=BigInt(Math.max(1,Math.round(3*f)));
+ }
+ if(buff.id==="clover"){critChance=Math.min(100,critChance+5*f);critDamage=critDamage>BigInt(Math.max(1,Math.round(2*f)))?critDamage-BigInt(Math.max(1,Math.round(2*f))):0n;}
+ if(buff.id==="sinsGreed"){coinBonusPercent=Math.min(300,coinBonusPercent+Math.round(5*f));sinsCount=Math.min(6,sinsCount+1);}
 }
 function applyCard(type,buff){
 if(type==="normal")applyNormalBuff(buff);else applyMythicalBuff(buff);
@@ -2159,8 +2073,6 @@ if(!pendingMythBuff||currentChestType!=="mythical")return;
 let buff=pendingMythBuff;applyCard("mythical",buff);consumeGuaranteedMythic(buff);pendingMythBuff=null;
 playMythical();chestQueue.shift();update();processNextManualChest();
 }
-
-
 /* BLACK MARKET + INVENTORY */
 const BLACK_MARKET_PRICES={tap:1000000n,auto:5000000n};
 function openBlackMarket(){if(isChoosing)return;document.getElementById("blackMarketModal").style.display="flex";hideBottomUI();renderBlackMarket();playClick()}
@@ -2175,9 +2087,9 @@ function renderBlackMarket(){
 function buyBlackMarketBook(type){
  if(type!=="tap"&&type!=="auto")return;
  if(blackMarketBooks[type]){playError();return}
- const cost=BLACK_MARKET_PRICES[type];
+ const cost=typeof cvMarketPrice==="function"?cvMarketPrice(BLACK_MARKET_PRICES[type]):BLACK_MARKET_PRICES[type];
  if(coins<cost){document.getElementById("message").innerText="Not enough coins for that book!";playError();return}
- coins-=cost;blackMarketBooks[type]=true;blackMarketEnabled[type]=true;
+ coins-=cost;expansionState.totalMarketPurchases=(expansionState.totalMarketPurchases||0)+1;blackMarketBooks[type]=true;blackMarketEnabled[type]=true;
  renderBlackMarket();renderInventory();update();saveGame();
  document.getElementById("message").innerText=(type==="tap"?"Book of Tapping":"Book of Automations")+" purchased and activated!";playBuy();
 }
@@ -2201,10 +2113,9 @@ autoCritChance=capCritChance(autoCritChance);
 
 document.getElementById("score").innerText="Score: "+fmt(score);
 document.getElementById("coins").innerText="Coins: "+fmt(coins);
-document.getElementById("power").innerText="Per Click: "+fmt(clickPower)+" | Auto: "+fmt(autoPower)+"/tap ("+(autoIntervalMs()/1000).toFixed(1)+"s)";
-document.getElementById("priceAutoSpeed").innerText=fmt(getTotalCost(prices.autoSpeed));
-document.getElementById("critInfo").innerText="CRIT: "+critChance.toFixed(1)+"% Chance | x"+fmt(critDamage)+" Damage"+(critDamageBonusPercent>0?" ( +"+critDamageBonusPercent.toFixed(1)+"% bonus )":"");
-document.getElementById("autoCritInfo").innerText="AUTO CRIT: "+autoCritChance.toFixed(1)+"% Chance | x"+fmt(autoCritDamage)+" Damage"+(autoCritDamageBonusPercent>0?" ( +"+autoCritDamageBonusPercent.toFixed(1)+"% bonus )":"");
+document.getElementById("power").innerText="Per Click: "+fmt(weakenBig(clickPower))+" | Auto: "+fmt(weakenBig(autoEff(autoPower)))+"/tap ("+(autoIntervalMs()/1000).toFixed(1)+"s) | Tap: "+(clickCooldownMs()/1000).toFixed(1)+"s"+(sinsCount>0?" ☠ Weakened x"+sinsCount:"");
+document.getElementById("critInfo").innerText="CRIT: "+critChance.toFixed(1)+"% Chance | +"+fmt(tapCritBonus())+"% Damage"+(critDamageBonusPercent>0?" ( +"+critDamageBonusPercent.toFixed(1)+"% bonus )":"");
+document.getElementById("autoCritInfo").innerText="AUTO CRIT: "+autoChanceEff().toFixed(1)+"% Chance | +"+fmt(autoCritBonus())+"% Damage"+(autoCritDamageBonusPercent>0?" ( +"+autoCritDamageBonusPercent.toFixed(1)+"% bonus )":"");
 document.getElementById("chestInfo").innerText="🎁 Chests: "+normalChests+" | ✨ Mythical: "+mythicalChests;
 
 document.getElementById("settingsNormalCount").innerText=normalChests;
@@ -2219,21 +2130,31 @@ document.getElementById("price1").innerText=fmt(getTotalCost(prices.double));
 document.getElementById("price2").innerText=fmt(getTotalCost(prices.triple));
 document.getElementById("price3").innerText=fmt(getTotalCost(prices.mega));
 document.getElementById("priceAuto").innerText=fmt(getTotalCost(prices.auto));
-document.getElementById("priceAutoSpeed").innerText=fmt(getTotalCost(prices.autoSpeed));
 document.getElementById("priceCritChance").innerText=fmt(getTotalCost(prices.critChance));
 document.getElementById("priceCritDmg").innerText=fmt(getTotalCost(prices.critDmg));
 document.getElementById("priceAutoCritChance").innerText=fmt(getTotalCost(prices.autoCritChance));
 document.getElementById("priceAutoCritDmg").innerText=fmt(getTotalCost(prices.autoCritDmg));
 
+/* Auto Speed: price respects the 14-level cap and shows MAX when finished */
+const speedAvail=Math.min(buyAmount,60-autoSpeedLevel);
+if(speedAvail<=0)document.getElementById("priceAutoSpeed").innerText="MAX";
+else{
+let t=0n,p=prices.autoSpeed;
+for(let i=0;i<speedAvail;i++){t+=p;p=multiplyBig(p,3n,2n)}
+document.getElementById("priceAutoSpeed").innerText=fmt(t);
+}
+
 document.getElementById("desc1").innerText="Each click = +"+fmt(BigInt(buyAmount));
 document.getElementById("desc2").innerText="Each click = +"+fmt(4n*BigInt(buyAmount));
 document.getElementById("desc3").innerText="Each click = +"+fmt(10n*BigInt(buyAmount));
 document.getElementById("descCritChance").innerText="+"+(0.1*buyAmount).toFixed(1)+"% Crit Chance";
-document.getElementById("descCritDmg").innerText="+"+buyAmount+"x Crit Damage";
+document.getElementById("descCritDmg").innerText="+"+buyAmount+"% Crit Damage";
 document.getElementById("descAuto").innerText="+"+fmt(5n*BigInt(buyAmount))+" per tap";
-document.getElementById("descAutoSpeed").innerText="Interval: "+(autoIntervalMs()/1000).toFixed(1)+"s → "+(Math.max(100,autoIntervalMs()-100)/1000).toFixed(1)+"s per level (minimum 0.1s)";
+document.getElementById("descAutoSpeed").innerText="Interval: "+(autoBaseMs()/1000).toFixed(1)+"s → "+(Math.max(4000,autoBaseMs()-100)/1000).toFixed(1)+"s per level (minimum 4.0s)";
+{const ca=Math.min(buyAmount,30-clickSpeedLevel),pe=document.getElementById("priceClickSpeed");if(pe){if(ca<=0)pe.innerText="MAX";else{let t=0n,p=prices.clickSpeed;for(let i=0;i<ca;i++){t+=p;p=multiplyBig(p,3n,2n)}pe.innerText=fmt(t)}}
+document.getElementById("descClickSpeed").innerText="Interval: "+(clickCooldownMs()/1000).toFixed(1)+"s → "+(Math.max(2000,clickCooldownMs()-100)/1000).toFixed(1)+"s per level (minimum 2.0s)";document.getElementById("countClickSpeed").innerText=counts.clickSpeed}
 document.getElementById("descAutoCritChance").innerText="+"+(0.1*buyAmount).toFixed(1)+"% Auto Crit Chance";
-document.getElementById("descAutoCritDmg").innerText="+"+buyAmount+"x Auto Crit Damage";
+document.getElementById("descAutoCritDmg").innerText="+"+buyAmount+"% Auto Crit Damage";
 
 document.querySelectorAll(".buyLabel").forEach(el=>el.innerText=buyAmount);
 document.getElementById("count1").innerText=counts.double;
@@ -2284,7 +2205,8 @@ update();
 function getTotalCost(basePrice){
 let total=0n,temp=big(basePrice);
 for(let i=0;i<buyAmount;i++){total+=temp;temp=multiplyBig(temp,3n,2n)}
-return total;
+const taxPct=Math.min(50,Math.floor((Number(totalShopPurchases||0)+Number(expansionState.totalMarketPurchases||0))/10)*2);
+return total*BigInt(100+taxPct)/100n;
 }
 function recordShopPurchase(amount){
 totalShopPurchases++;
@@ -2323,10 +2245,10 @@ let totalCost=getTotalCost(prices.critDmg);
 if(coins>=totalCost){
 coins-=totalCost;
 for(let i=0;i<buyAmount;i++){
-critDamage++;counts.critDmg++;prices.critDmg=multiplyBig(prices.critDmg,3n,2n);
+critDamage+=1n;counts.critDmg++;prices.critDmg=multiplyBig(prices.critDmg,3n,2n);
 }
 recordShopPurchase(buyAmount);
-playBuy();document.getElementById("message").innerText="Crit Damage UP! Now x"+fmt(critDamage);update();
+playBuy();document.getElementById("message").innerText="Crit Damage UP! Now +"+fmt(critDamage)+"%";update();
 }else{playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!"}
 }
 function buyAuto(){
@@ -2337,11 +2259,11 @@ for(let i=0;i<buyAmount;i++){
 autoPower+=5n;counts.auto++;prices.auto=multiplyBig(prices.auto,3n,2n);
 }
 recordShopPurchase(buyAmount);
-playBuy();document.getElementById("message").innerText="Auto ON! +"+fmt(autoPower)+"/sec";update();
+playBuy();document.getElementById("message").innerText="Auto upgraded! "+fmt(autoPower)+" per auto tap";update();
 }else{playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!"}
 }
 function buyAutoSpeed(){
-let available=Math.min(buyAmount,14-autoSpeedLevel);
+let available=Math.min(buyAmount,60-autoSpeedLevel);
 if(available<=0){playError();document.getElementById("message").innerText="Auto Tap Speed is already at its maximum!";return}
 let totalCost=0n,temp=prices.autoSpeed;
 for(let i=0;i<available;i++){totalCost+=temp;temp=multiplyBig(temp,3n,2n)}
@@ -2353,6 +2275,18 @@ autoSpeedLevel++;counts.autoSpeed++;prices.autoSpeed=multiplyBig(prices.autoSpee
 recordShopPurchase(available);
 document.getElementById("message").innerText="Auto Tap interval: "+(autoIntervalMs()/1000).toFixed(1)+" seconds!";
 playBuy();update();restartAutoScheduler();
+}
+function buyClickSpeed(){
+let available=Math.min(buyAmount,30-clickSpeedLevel);
+if(available<=0){playError();document.getElementById("message").innerText="Click Interval is already at its minimum (2.0s)!";return}
+let totalCost=0n,temp=prices.clickSpeed;
+for(let i=0;i<available;i++){totalCost+=temp;temp=multiplyBig(temp,3n,2n)}
+if(coins<totalCost){playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins for the click interval upgrade!";return}
+coins-=totalCost;
+for(let i=0;i<available;i++){clickSpeedLevel++;counts.clickSpeed++;prices.clickSpeed=multiplyBig(prices.clickSpeed,3n,2n)}
+recordShopPurchase(available);
+document.getElementById("message").innerText="Click interval: "+(clickCooldownMs()/1000).toFixed(1)+" seconds!";
+playBuy();update();
 }
 function buyAutoCritChance(){
 let totalCost=getTotalCost(prices.autoCritChance);
@@ -2371,34 +2305,50 @@ let totalCost=getTotalCost(prices.autoCritDmg);
 if(coins>=totalCost){
 coins-=totalCost;
 for(let i=0;i<buyAmount;i++){
-autoCritDamage++;counts.autoCritDmg++;prices.autoCritDmg=multiplyBig(prices.autoCritDmg,3n,2n);
+autoCritDamage+=1n;counts.autoCritDmg++;prices.autoCritDmg=multiplyBig(prices.autoCritDmg,3n,2n);
 }
 recordShopPurchase(buyAmount);
-playBuy();document.getElementById("message").innerText="Auto Crit Damage UP! Now x"+fmt(autoCritDamage);update();
+playBuy();document.getElementById("message").innerText="Auto Crit Damage UP! Now +"+fmt(autoCritDamage)+"%";update();
 }else{playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins!"}
 }
 
 /* COOKIE CLICK */
 function addEarnedCoins(baseGain){
   let extra=0n;
-  if(coinBonusPercent>0){
-    const bonusTotal=baseGain*BigInt(coinBonusPercent)+BigInt(coinBonusRemainder);
+  const cbp=coinBonusPercent+10*skills.fortune;
+  if(cbp>0){
+    const bonusTotal=baseGain*BigInt(cbp)+BigInt(coinBonusRemainder);
     extra=bonusTotal/100n;
     coinBonusRemainder=Number(bonusTotal%100n);
   }
   coins+=baseGain+extra;
 }
+/* TAP interval: starts at 5.0s, each upgrade -0.1s, minimum 2.0s */
+function clickCooldownMs(){return Math.max(2000,5000-clickSpeedLevel*100)}
+let clickReadyAt=0;
 function clickMe(event){
 if(isChoosing)return;
-totalCookieTaps++;
-let isCrit=Math.random()*100<critChance;
+const FX=cvFx(),nowMs=Date.now();
+if(FX.noClick){document.getElementById("message").innerText="🚫 You cannot tap right now!";return}
+if(nowMs<clickReadyAt)return;
+const CD=Math.round(clickCooldownMs()*FX.cd);
+clickReadyAt=nowMs+CD;
+{const f=document.getElementById("cdFill"),b0=document.getElementById("clickBtn");
+f.style.transition="none";f.style.width="0";void f.offsetWidth;f.style.transition="width "+CD+"ms linear";f.style.width="100%";
+b0.classList.add("cooling");setTimeout(()=>b0.classList.remove("cooling"),CD)}
+totalCookieTaps++;expansionState.dailyTapCount=(expansionState.dailyTapCount||0)+1;
+if(!hasAnyPlayerBuff())expansionState.manualUnbuffedTaps++;
+let isCrit=!FX.noCrit&&Math.random()*100<Math.min(100,critChance+skills.sharp+cvSkillRank("crit2"));
 let gain=clickPower;
 if(isCrit){
-gain=(clickPower*critDamage*BigInt(Math.round((100+critDamageBonusPercent)*1000000)))/100000000n;
+gain=(clickPower*(100n+tapCritBonus())*BigInt(Math.round((100+critDamageBonusPercent)*1000000)))/10000000000n;
 totalCriticalHits++;
 }
+gain=weakenBig(gain);
+gain=gain*BigInt(100+10*skills.tap)/100n;
+gain=multiplyBig(gain,BigInt(Math.max(1,Math.round(cvEquippedMultiplier()*(1+cvSkillRank("tap1")*.05+cvSkillRank("crit1")*.02)*cvDamageMultiplier()*FX.tapDmg*10000))),10000n);if(expansionState.axeOwned&&isCrit)gain=gain*3n/2n;
 if(blackMarketBooks.tap&&blackMarketEnabled.tap)gain*=2n;
-score+=gain;addEarnedCoins(gain);lifetimePoints+=gain;update();
+score+=gain;addEarnedCoins(gain);lifetimePoints+=gain;dealBossDamage(gain,"tap");update();
 if(isCrit)playCrit();else playClick();
 
 let btn=document.getElementById("clickBtn");
@@ -2433,28 +2383,27 @@ showBottomUI();playClick();
 }
 
 /* RESET GAME */
-function resetGame(){
+async function resetGame(){
 if(isChoosing){playError();return}
 if(!confirm(
 "RESET COOKIE VOID?\n\n"+
 "This will erase your score, coins, upgrades, achievements, and chest progress.\n"+
 "Your saved progress will also be deleted.\n"+
-"Your leaderboard rankings will NOT be deleted.\n\n"+
+"Your account will NOT be deleted. You can sign in again anytime.\n"+
+"You will be signed out, and the origin story will play again next time you press PLAY.\n\n"+
 "This action cannot be undone."
 ))return;
 
 score=0n;coins=0n;clickPower=1n;autoPower=0n;
-autoSpeedLevel=0;
+autoSpeedLevel=0;clickSpeedLevel=0;
 if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null}
-critChance=0;critDamage=2n;autoCritChance=0;autoCritDamage=2n;critDamageBonusPercent=0;autoCritDamageBonusPercent=0;coinBonusPercent=0;coinBonusRemainder=0;
+critChance=0;critDamage=0n;autoCritChance=0;autoCritDamage=0n;critDamageBonusPercent=0;autoCritDamageBonusPercent=0;coinBonusPercent=0;coinBonusRemainder=0;
 blackMarketBooks={tap:false,auto:false};blackMarketEnabled={tap:false,auto:false};
+rebirthCoins=0;totalRebirths=0;totalPlaySeconds=0;skills={tap:0,auto:0,crit:0,sharp:0,fortune:0};clickReadyAt=0;sinsCount=0;
 buyAmount=1;normalChests=0;mythicalChests=0;
 lifetimePoints=0n;totalCookieTaps=0;totalCriticalHits=0;totalAutoTaps=0;totalAutoCriticalHits=0;
 totalUpgradeLevels=0;totalShopPurchases=0;
 
-/* Reset endless Cookie Tapper progress and Clover guarantee. */
-tapperEndlessClaims=0;
-tapperEndlessBase=0;
 tapperCloverGuaranteePending=false;
 humanizeVGuaranteePending=false;automationXGuaranteePending=false;
 
@@ -2467,10 +2416,12 @@ achievementPanelOpen=false;
 document.getElementById("achievementModal").style.display="none";
 
 prices={...initialPrices};
-counts={double:0,triple:0,mega:0,auto:0,autoSpeed:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0};
+counts={double:0,triple:0,mega:0,auto:0,autoSpeed:0,clickSpeed:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0};
 chestQueue=[];currentChestType=null;isChoosing=false;pendingBuff=null;pendingMythBuff=null;
 
 localStorage.removeItem(SAVE_KEY);
+localStorage.removeItem(WEEK_BASE_KEY);
+localStorage.removeItem(INTRO_KEY);
 document.getElementById("settingsModal").style.display="none";
 document.getElementById("chestModal").style.display="none";
 document.getElementById("shopModal").style.display="none";
@@ -2483,20 +2434,102 @@ document.getElementById("amt1").className="active";
 document.getElementById("amt10").className="";
 document.getElementById("amt100").className="";
 document.getElementById("message").innerText="Game has been reset!";
-document.getElementById("saveStatus").innerText="No saved progress.";
+document.getElementById("saveStatus").innerText="Resetting account save…";
 hideChestNotif();showBottomUI();update();restartAutoScheduler();playLevelUp();
+
+/* Keep the Supabase account, replace its cloud save with a fresh state, then sign out
+   so old progress cannot be restored on the next login. */
+if(currentUser){
+  const userId=currentUser.id;
+  try{
+    const freshSave=buildSaveData();
+    const {error:saveError}=await supabaseClient.from("game_saves").upsert({
+      user_id:userId,save_data:freshSave,updated_at:new Date().toISOString()
+    },{onConflict:"user_id"});
+    if(saveError)throw saveError;
+    const {error:signOutError}=await supabaseClient.auth.signOut();
+    if(signOutError)throw signOutError;
+    currentUser=null;currentUsername=null;cloudSaveReadyUserId=null;owner=null;
+    updateAccountDisplay();
+    document.getElementById("saveStatus").innerText="Progress reset. Signed out. Your account is still available for future sign-ins.";
+    setAccountMessage("Game reset. Your account was kept and you can sign in again anytime.");
+  }catch(error){
+    cloudSaveReadyUserId=null;
+    document.getElementById("saveStatus").innerText="Local progress reset, but cloud reset/sign-out failed. Check your connection before signing in again.";
+    setAccountMessage(error.message||"Cloud reset failed. Your account was not deleted.",true);
+    console.error("Reset cloud save/sign-out error:",error);
+  }
+}else{
+  document.getElementById("saveStatus").innerText="Progress reset. Your account, if you have one, remains available.";
+}
 }
 
+/* REBIRTH + SKILL TREE + STATISTICS (Rebirth Coins are ONLY earned by rebirthing) */
+const SK=[
+["tap","👆 Tap Mastery","+10% click damage per level"],
+["auto","🤖 Auto Mastery","+10% auto damage per level"],
+["crit","💥 Critical Mind","+5% crit damage per level"],
+["sharp","🎯 Sharp Eyes","+1% crit chance per level"],
+["fortune","💰 Fortune","+10% coin gain per level"]];
+let metaTab="rebirth";
+function skillCritPct(){return 5*skills.crit}
+function rebirthGain(){const d=score.toString().length;return d>=7?Math.max(1,Math.floor((d-6)*1.5)):0}
+function openMeta(){if(isChoosing)return;document.getElementById("metaModal").style.display="flex";hideBottomUI();renderMeta();playClick()}
+function closeMeta(){document.getElementById("metaModal").style.display="none";showBottomUI();playClick()}
+function metaTabSet(t){metaTab=t;renderMeta();playClick()}
+function fmtTime(sec){const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return h+"h "+m+"m "+s+"s"}
+function mkEl(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function renderMeta(){
+ [["mtRebirth","rebirth"],["mtSkills","skills"],["mtStats","stats"]].forEach(([id,t])=>document.getElementById(id).classList.toggle("active",metaTab===t));
+ const body=document.getElementById("metaBody");body.innerHTML="";
+ if(metaTab==="rebirth"){
+  const g=rebirthGain(),c=mkEl("div","meta-card");
+  c.appendChild(mkEl("b","","♻️ REBIRTH"));
+  c.appendChild(mkEl("small","","Needs a score of at least 1,000,000. You lose score, coins, shop upgrades and card bonuses. You keep achievements, chests, Black Market books, skills and Rebirth Coins."));
+  c.appendChild(mkEl("div","","Rebirth Coins: "+rebirthCoins+" • Rebirths: "+totalRebirths));
+  c.appendChild(mkEl("div","",g>0?"Rebirth now to gain "+g+" Rebirth Coin"+(g>1?"s":""):"Score needed: 1,000,000 (now "+fmt(score)+")"));
+  const b=mkEl("button","",g>0?"REBIRTH (+"+g+")":"NOT READY");b.disabled=g<=0;b.onclick=doRebirth;c.appendChild(b);body.appendChild(c);
+ }else if(metaTab==="skills"){
+  const h=mkEl("div","");h.id="cvTreeHost";h.style.cssText="display:flex;flex-direction:column;gap:8px";body.appendChild(h);cvRenderSkillTree();
+ }else{
+  [["⏱ Play time",fmtTime(totalPlaySeconds)],["🍪 Current score",fmt(score)],["💰 Lifetime points",fmt(lifetimePoints)],["🪙 Coins",fmt(coins)],["👆 Cookie taps",totalCookieTaps],["💥 Critical hits",totalCriticalHits],["🤖 Auto taps",totalAutoTaps],["⚡ Auto crits",totalAutoCriticalHits],["🔧 Upgrade levels",totalUpgradeLevels],["🛒 Shop purchases",totalShopPurchases],["♻️ Rebirths",totalRebirths],["🔮 Rebirth Coins",rebirthCoins]]
+   .forEach(([a,b])=>{const r=mkEl("div","meta-row");r.append(mkEl("span","",a),mkEl("b","",String(b)));body.appendChild(r)});
+ }
+}
+function buySkill(k){
+ const lvl=skills[k],cost=lvl+1;
+ if(lvl>=10||rebirthCoins<cost){playError();return}
+ rebirthCoins-=cost;skills[k]++;saveGame(false);renderMeta();update();playBuy();
+}
+function doRebirth(){
+ const g=rebirthGain();if(g<=0||isChoosing){playError();return}
+ if(!confirm("REBIRTH?\n\nYou lose score, coins, shop upgrades and card bonuses.\nYou keep achievements, chests, Black Market books, skills and Rebirth Coins.\n\nYou will gain "+g+" Rebirth Coin(s)."))return;
+ rebirthCoins+=g;totalRebirths++;if(totalRebirths===1){expansionState.skillTreeUnlocked=true;expansionState.skillPoints+=3;}else{expansionState.skillPoints+=1;}
+ score=0n;coins=0n;clickPower=1n;autoPower=0n;autoSpeedLevel=0;clickSpeedLevel=0;
+ critChance=0;critDamage=0n;autoCritChance=0;autoCritDamage=0n;critDamageBonusPercent=0;autoCritDamageBonusPercent=0;coinBonusPercent=0;coinBonusRemainder=0;
+ prices={...initialPrices};
+ counts={double:0,triple:0,mega:0,auto:0,autoSpeed:0,clickSpeed:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0};
+ sinsCount=0;clickReadyAt=0;restartAutoScheduler();update();saveGame(false);renderMeta();playMythical();
+ document.getElementById("message").innerText="♻️ Reborn! +"+g+" Rebirth Coin(s).";
+}
+setInterval(()=>{if(document.visibilityState==="visible"&&document.getElementById("main").style.display!=="none")totalPlaySeconds++},1000);
+
 /* RELIABLE AUTO TAPPER */
-function autoIntervalMs(){return Math.max(100,1500-autoSpeedLevel*100)}
+/* AUTO interval: starts at 10.0s, each upgrade -0.1s, minimum 4.0s */
+function autoBaseMs(){return Math.max(4000,10000-autoSpeedLevel*100)}
+function autoIntervalMs(){return Math.round(autoBaseMs()*cvFx().autoCd)}
 function performAutoTap(){
-if(autoPower<=0n)return;
+const FXa=cvFx();if(autoPower<=0n||FXa.noAuto)return;
 totalAutoTaps++;
-let isAutoCrit=Math.random()*100<autoCritChance;
-let gain=isAutoCrit?(autoPower*autoCritDamage*BigInt(Math.round((100+autoCritDamageBonusPercent)*1000000)))/100000000n:autoPower;
+let isAutoCrit=!FXa.noCrit&&!FXa.noAutoCrit&&Math.random()*100<Math.min(100,autoChanceEff()+cvSkillRank("auto2")*2);
+const apw=autoEff(autoPower);
+let gain=isAutoCrit?(apw*(100n+autoCritBonus())*BigInt(Math.round((100+autoCritDamageBonusPercent)*1000000)))/10000000000n:apw;
 if(isAutoCrit)totalAutoCriticalHits++;
+gain=weakenBig(gain);
+gain=gain*BigInt(100+10*skills.auto)/100n;
+gain=multiplyBig(gain,BigInt(Math.max(1,Math.round(cvEquippedMultiplier()*(1+cvSkillRank("auto1")*.05+cvSkillRank("crit1")*.02)*cvDamageMultiplier()*FXa.autoDmg*10000))),10000n);
 if(blackMarketBooks.auto&&blackMarketEnabled.auto)gain*=2n;
-score+=gain;addEarnedCoins(gain);lifetimePoints+=gain;
+score+=gain;addEarnedCoins(gain);lifetimePoints+=gain;dealBossDamage(gain,"auto");
 showAutoPopup(gain,isAutoCrit);
 if(isAutoCrit)playAutoCrit();
 update();
@@ -2518,21 +2551,156 @@ scheduleAutoTap();
 }
 scheduleAutoTap();
 
-/* AUTOMATIC BACKUP: local save every 15 seconds; cloud save when signed in. */
+/* AUTOMATIC BACKUP: local save every 15 seconds; cloud save at most once a minute when signed in. */
 setInterval(()=>saveGame(false),15000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveGame(false)});
 window.addEventListener("pagehide",()=>saveGame(false));
 
+/* ================= COOKIE VOID: RPG EXPANSION ================= */
+const CV_CONDITIONS=["Blinded","Charmed","Deafened","Frightened","Grappled","Incapacitated","Invisible","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious","Burning","Bleeding","Frozen","Slowed","Weakened","Cursed","Jammed","Overheated","Rusted","Glitched"];
+const CV_CONDITION_EFFECT={Blinded:"Cookie blurred, no crits (tap and auto)",Charmed:"All damage -40%",Deafened:"Taps and auto 30% slower",Frightened:"All damage -30%, taps and auto 20% slower",Grappled:"Taps and auto 2x slower",Incapacitated:"Cannot tap or auto",Invisible:"30% of your boss hits miss",Paralyzed:"Cannot tap, auto 2x slower",Petrified:"Cannot tap or auto",Poisoned:"Lose 0.5% coins/sec, all damage -10%",Prone:"All damage -25%, taps and auto 30% slower",Restrained:"Taps and auto 1.7x slower",Stunned:"Cannot tap, auto 2x slower",Unconscious:"Cannot tap or auto",Burning:"Lose 1% coins per second",Bleeding:"Lose 0.7% coins/sec, all damage -10%",Frozen:"Taps and auto 3x slower",Slowed:"Taps and auto 1.5x slower",Weakened:"All damage -50%",Cursed:"No crits, all damage -20%",Jammed:"AUTO: disabled (tapping still works)",Overheated:"AUTO: auto damage -50%",Rusted:"AUTO: auto 2.5x slower",Glitched:"AUTO: no auto crits, auto damage -30%"};
+/* DEBUFF MECHANICS. dmg=all damage, tapDmg/autoDmg=one side, cd=tap cooldown x, autoCd=auto interval x, drain=% coins/sec, noClick/noAuto/noCrit/noAutoCrit, blur, miss.
+   Rule: every tap-slowing debuff also slows auto by the same amount, and 4 auto-only debuffs balance the tap-only ones. */
+const CV_DEB_FX={Blinded:{blur:1,noCrit:1},Charmed:{dmg:.6},Deafened:{cd:1.3,autoCd:1.3},Frightened:{dmg:.7,cd:1.2,autoCd:1.2},Grappled:{cd:2,autoCd:2},Incapacitated:{noClick:1,noAuto:1},Invisible:{miss:.3},Paralyzed:{noClick:1,autoCd:2},Petrified:{noClick:1,noAuto:1},Poisoned:{drain:.5,dmg:.9},Prone:{dmg:.75,cd:1.3,autoCd:1.3},Restrained:{cd:1.7,autoCd:1.7},Stunned:{noClick:1,autoCd:2},Unconscious:{noClick:1,noAuto:1},Burning:{drain:1},Bleeding:{drain:.7,dmg:.9},Frozen:{cd:3,autoCd:3},Slowed:{cd:1.5,autoCd:1.5},Weakened:{dmg:.5},Cursed:{noCrit:1,dmg:.8},Jammed:{noAuto:1},Overheated:{autoDmg:.5},Rusted:{autoCd:2.5},Glitched:{noAutoCrit:1,autoDmg:.7}};
+var cvDeb={};
+function cvFx(){const f={dmg:1,tapDmg:1,autoDmg:1,cd:1,autoCd:1,drain:0,noClick:0,noAuto:0,noCrit:0,noAutoCrit:0,blur:0,miss:0},now=Date.now();for(const c in cvDeb){if(cvDeb[c]<=now){delete cvDeb[c];continue}const e=CV_DEB_FX[c]||{};["dmg","tapDmg","autoDmg","cd","autoCd"].forEach(k=>{if(e[k])f[k]*=e[k]});if(e.drain)f.drain+=e.drain;if(e.miss)f.miss=Math.max(f.miss,e.miss);["noClick","noAuto","noCrit","noAutoCrit","blur"].forEach(k=>{if(e[k])f[k]=1})}return f}
+function cvDebTick(){const f=cvFx(),now=Date.now();if(f.drain>0&&coins>0n){coins-=coins*BigInt(Math.round(f.drain*10))/1000n;update()}const cb=document.getElementById("clickBtn");if(cb)cb.style.filter=f.blur?"blur(7px)":"";let bar=document.getElementById("cvDebBar");if(!bar){bar=document.createElement("div");bar.id="cvDebBar";bar.style.cssText="min-height:18px;font-size:13px;text-align:center;color:#ffb3b3";const w=document.getElementById("cookieBossWrap");if(w)w.appendChild(bar)}let h="";for(const c in cvDeb)h+=c+" "+Math.ceil((cvDeb[c]-now)/1000)+"s   ";bar.textContent=h;if(expansionState.bossDebuff&&!cvDeb[expansionState.bossDebuff])expansionState.bossDebuff=null}
+const CV_WEAPONS=[{id:"wooden_blade",name:"Wooden Blade",rarity:"Common",mult:1.05,desc:"×1.05 player damage"},{id:"hunter_dagger",name:"Hunter Dagger",rarity:"Uncommon",mult:1.12,desc:"×1.12 player damage"},{id:"light_edge",name:"Light Edge",rarity:"Rare",mult:1.2,desc:"×1.20 player damage; light affinity"},{id:"war_axe",name:"War Axe",rarity:"Uncommon",mult:1.1,desc:"×1.10 player damage"},{id:"starter_axe",name:"Starter Axe",rarity:"Common",mult:1,desc:"Login passive: ×1.5 critical damage"}];
+const CV_ARMORS=[{id:"thorn_mail",name:"Thorn Mail",rarity:"Common",resist:["Bleeding","Poisoned","Burning"],desc:"Resists Bleeding, Poisoned and Burning"},{id:"frost_robe",name:"Frost Robe",rarity:"Uncommon",resist:["Frozen","Slowed","Burning"],desc:"Resists Frozen, Slowed and Burning"},{id:"ward_plate",name:"Ward Plate",rarity:"Uncommon",resist:["Stunned","Paralyzed","Petrified"],desc:"Resists Stunned, Paralyzed and Petrified"}];
+const CV_AMULETS=[{id:"oak_charm",name:"Oak Charm",rarity:"Common",resist:["Poisoned"],mult:1.03,desc:"×1.03 damage; resists Poisoned"},{id:"clarity_amulet",name:"Clarity Amulet",rarity:"Uncommon",resist:["Blinded","Charmed","Deafened"],mult:1.05,desc:"×1.05 damage; resists Blinded, Charmed and Deafened"},{id:"warding_amulet",name:"Warding Amulet",rarity:"Uncommon",resist:["Cursed","Frightened","Weakened"],mult:1.02,desc:"×1.02 damage; resists Cursed, Frightened and Weakened"}];
+const CV_SKILLS=[
+ {id:"tap1",branch:"Tapper",name:"Firm Grip",desc:"+5% tap damage per rank",max:5},{id:"tap2",branch:"Tapper",name:"Heavy Hand",desc:"+2% tap crit damage per rank",max:5,requires:"tap1"},{id:"auto1",branch:"Automator",name:"Efficient Gears",desc:"+5% auto damage per rank",max:5},{id:"auto2",branch:"Automator",name:"Precision Engine",desc:"+2% auto crit chance per rank",max:5,requires:"auto1"},{id:"crit1",branch:"Critical",name:"Critical Study",desc:"+2% crit damage per rank",max:5},{id:"crit2",branch:"Critical",name:"Keen Instinct",desc:"+1% tap crit chance per rank",max:5,requires:"crit1"},{id:"guard1",branch:"Guardian",name:"Steady Resolve",desc:"+5% boss debuff resistance per rank",max:5},{id:"fortune1",branch:"Fortune",name:"Treasure Sense",desc:"+3% coin gain per rank",max:5},{id:"weapon1",branch:"Arsenal",name:"Weapon Training",desc:"+5% equipped weapon multiplier per rank",max:5},{id:"alchemy1",branch:"Alchemy",name:"Longer Brews",desc:"+10 seconds potion duration per rank",max:5},{id:"boss1",branch:"Slayer",name:"Boss Breaker",desc:"+5% damage against bosses per rank",max:5},{id:"merchant1",branch:"Fortune",name:"Fair Bargain",desc:"-2% market tax per rank",max:5}
+];
+function cvToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
+function cvTime(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());return {h:+p.find(x=>x.type==="hour").value,m:+p.find(x=>x.type==="minute").value}}
+function cvHas(id,kind){return (expansionState.inventory[kind]||[]).includes(id)}
+function cvItem(list,id){return list.find(x=>x.id===id)}
+function cvEquippedMultiplier(){let m=1;const w=cvItem(CV_WEAPONS,expansionState.equipped.weapon);const a=cvItem(CV_AMULETS,expansionState.equipped.amulet);if(w)m*=w.mult;if(a)m*=a.mult;m*=1+cvSkillRank("weapon1")*.05;if(expansionState.axeOwned)m*=1.0;return m}
+function cvSkillRank(id){return Math.max(0,Math.min(5,Number(expansionState.skillNodes[id])||0))}
+function cvDamageMultiplier(){let m=cvFx().dmg;if(Date.now()<expansionState.potionsActiveUntil)m*=1+expansionState.potionDamagePct/100;return m}
+function hasAnyPlayerBuff(){return critChance>0||autoCritChance>0||coinBonusPercent>0||clickPower>1n||autoPower>0n||Object.values(skills).some(v=>v>0)||Object.values(expansionState.skillNodes).some(v=>v>0)||!!expansionState.equipped.weapon||!!expansionState.equipped.amulet}
+function cvResists(condition){const armor=cvItem(CV_ARMORS,expansionState.equipped.armor),amulet=cvItem(CV_AMULETS,expansionState.equipped.amulet);return !!((armor&&armor.resist.includes(condition))||(amulet&&amulet.resist.includes(condition))||cvSkillRank("guard1")>=5)}
+function cvDebuffMultiplier(){return 1}
+/* ===== BOSS PROGRESSION: bosses appear at FIXED lifetime-point numbers, in a FIXED order ===== */
+const CV_BOSS_NUMBERS=[1000n,250000n,500000n,750000n,1000000n];
+const CV_BOSSES=[{n:"Ember Cookie",type:"infernal"},{n:"Frostbite Cookie",type:"frost"},{n:"Hexcrumb Cookie",type:"hexed"},{n:"Venomcrunch Cookie",type:"venomous"},{n:"Mega Cookie Prime",type:"infernal"}];
+function cvNextBossAt(){const k=expansionState.megaKills||0;return k<CV_BOSS_NUMBERS.length?CV_BOSS_NUMBERS[k]:1000000n+250000n*BigInt(k-CV_BOSS_NUMBERS.length+1)}
+/* Your real expected damage per second (tap + auto, crits, books, items, potions) */
+function cvBossDps(){
+ const cc=Math.min(100,critChance+skills.sharp+cvSkillRank("crit2")),ac=Math.min(100,autoChanceEff());
+ let tap=clickPower*(10000n+BigInt(Math.round(cc*100))*tapCritBonus()/100n)/10000n;
+ let au=autoEff(autoPower)*(10000n+BigInt(Math.round(ac*100))*autoCritBonus()/100n)/10000n;
+ if(blackMarketBooks.tap&&blackMarketEnabled.tap)tap*=2n;
+ if(blackMarketBooks.auto&&blackMarketEnabled.auto)au*=2n;
+ const m=BigInt(Math.max(1,Math.round(cvEquippedMultiplier()*cvDamageMultiplier()*10000)));
+ const dps=tap*m/10000n*1000n/BigInt(clickCooldownMs())+au*m/10000n*1000n/BigInt(autoIntervalMs());
+ return dps<1n?1n:dps}
+/* HP = N seconds of your damage, +8% per boss already beaten. Debuffs make it harder, but it is always beatable. */
+function cvBossHPFor(secs,k){const h=cvBossDps()*BigInt(secs)*BigInt(100+8*k)/100n;return h<300n?300n:h}
+function cvSpawnBoss(challenge=false){
+ if(expansionState.boss){document.getElementById("combatInfo").innerText="A boss is already active.";return}
+ const k=expansionState.megaKills||0,def=CV_BOSSES[k%CV_BOSSES.length],lvl=Math.floor(k/CV_BOSSES.length)+1;
+ const hp=cvBossHPFor(challenge?480:90,k);
+ expansionState.boss={name:challenge?"THE COOKIE GOD":def.n+(lvl>1?" Lv."+lvl:""),hp:hp.toString(),maxHp:hp.toString(),challenge:!!challenge,type:challenge?"divine":def.type,number:k+1};
+ cvDeb={};expansionState.bossDebuff=null;expansionState.bossDebuffUntil=0;expansionState.nextBossAttack=Date.now()+8000;
+ document.getElementById("message").innerText=challenge?"👑 THE COOKIE GOD awaits! Tap the cookie to fight.":"⚠ BOSS #"+(k+1)+": "+expansionState.boss.name+" appeared! Tap the cookie to break it.";
+ cvRenderCombat();saveGame(false)}
+function cvBossAttack(){const b=expansionState.boss;if(!b)return;if(b.special){document.getElementById("message").innerText="The special enemy attacks, but it does not apply boss conditions.";return}const types={infernal:["Burning","Frightened","Weakened","Overheated","Prone"],frost:["Frozen","Slowed","Restrained","Rusted","Grappled"],hexed:["Cursed","Charmed","Blinded","Glitched","Deafened"],venomous:["Poisoned","Bleeding","Weakened","Jammed","Invisible"],divine:["Stunned","Paralyzed","Petrified","Unconscious","Incapacitated"]};const list=types[b.type]||CV_CONDITIONS;const c=list[Math.floor(Math.random()*list.length)];const msg=document.getElementById("message");if(cvResists(c)){msg.innerText="🛡 Your equipment resisted "+c+".";return}const resist=Math.min(.75,cvSkillRank("guard1")*.1);if(Math.random()<resist){msg.innerText="✨ Your skill tree resisted "+c+".";return}const secs=6*(expansionState.equipped.amulet?0.7:1);cvDeb[c]=Date.now()+secs*1000;expansionState.bossDebuff=c;expansionState.bossDebuffUntil=cvDeb[c];msg.innerText="⚠ "+c+"! "+CV_CONDITION_EFFECT[c]+" ("+Math.round(secs)+"s)";cvRenderCombat();saveGame(false)}
+function dealBossDamage(gain,source){const b=expansionState.boss;if(!b||!gain||gain<=0n)return;if(Math.random()<cvFx().miss)return;let pct=Math.max(1,Math.round(cvDebuffMultiplier()*10000));let amount=gain*BigInt(pct)/10000n;amount=multiplyBig(amount,BigInt(100+cvSkillRank("boss1")*5),100n);if(amount<1n)amount=1n;let hp=big(b.hp);if(b.challenge){/* Challenge HP is calibrated to 100× the player's strongest source. */}hp=hp>amount?hp-amount:0n;b.hp=hp.toString();expansionState.bossDamage=(big(expansionState.bossDamage)+amount).toString();if(hp===0n)cvDefeatBoss();else cvRenderCombat()}
+function cvDefeatBoss(){const b=expansionState.boss;expansionState.bossKills++;if(!b.challenge&&!b.special)expansionState.megaKills=(expansionState.megaKills||0)+1;let points=b.challenge?5:1;expansionState.skillPoints+=points;if(b.challenge)expansionState.challengeWins++;normalChests+=b.challenge?5:(b.special?1:2);if(b.special)mythicalChests++;else if(expansionState.bossKills%10===0)mythicalChests++;cvMilestones();document.getElementById("combatInfo").innerText="Victory! +"+points+" Skill Tree Points, "+(b.challenge?5:2)+" Normal Chests"+(expansionState.bossKills%10===0?" and 1 Mythical Chest":"")+".";expansionState.boss=null;cvDeb={};expansionState.bossDebuff=null;expansionState.bossDebuffUntil=0;cvRenderCombat();update();saveGame(false);playLevelUp();document.getElementById("combatModal").style.display="none";showBottomUI();if(normalChests>0)startChestClaim("normal",1)}
+function cvSpawnSpecialEnemy(){if(totalRebirths<5){document.getElementById("combatInfo").innerText="Special enemies unlock at Rebirth 5.";return}const hp=cvBossHPFor(45,0);expansionState.boss={name:"VOID STALKER",hp:hp.toString(),maxHp:hp.toString(),challenge:false,type:"hexed",special:true};cvRenderCombat()}
+function cvChallenge(){const had=!!expansionState.boss;cvSpawnBoss(true);if(!had)closeCombat()}
+function cvRenderCombat(){const host=document.getElementById("combatInfo");const meter=document.getElementById("cookieBossMeter");const b=expansionState.boss;if(!b){if(host)host.innerHTML="No active boss. Next boss: <b>#"+((expansionState.megaKills||0)+1)+" at "+fmt(cvNextBossAt())+" lifetime points</b> (you have "+fmt(lifetimePoints)+").";if(meter){meter.style.display="none";meter.innerHTML=""}return}const hp=big(b.hp),max=big(b.maxHp),pct=max?Number(hp*100n/max):0;if(meter){meter.style.display="block";meter.innerHTML="<b>⚔ "+b.name+"</b><span style=\'float:right\'>"+fmt(hp)+" / "+fmt(max)+" HP</span><div class=\'cv-meter-track\'><div class=\'cv-meter-fill\' style=\'width:"+Math.max(0,Math.min(100,pct))+"%\'></div></div>"}if(!host)return;host.innerHTML='<b>'+b.name+'</b><p>HP: '+fmt(hp)+' / '+fmt(max)+'</p><div style="height:12px;background:#333;border-radius:10px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#ff8b55"></div></div><p>Type: '+b.type+(b.challenge?' · scaled to your damage':'')+'</p><p>Current conditions: '+(Object.keys(cvDeb).length?Object.keys(cvDeb).map(c=>c+" ("+CV_CONDITION_EFFECT[c]+") "+Math.ceil((cvDeb[c]-Date.now())/1000)+"s").join("; "):"None")+'</p><p>Damage dealt: '+fmt(big(expansionState.bossDamage))+'</p>'}
+function openCombat(){if(isChoosing)return;document.getElementById("combatModal").style.display="flex";hideBottomUI();cvRenderCombat();playClick()}
+function closeCombat(){document.getElementById("combatModal").style.display="none";showBottomUI()}
+function openDaily(){document.getElementById("dailyModal").style.display="flex";hideBottomUI();cvRenderDaily()}
+function closeDaily(){document.getElementById("dailyModal").style.display="none";showBottomUI()}
+function cvEnsureDaily(){const today=cvToday();if(!expansionState.loginDate){expansionState.loginDate=today;expansionState.missionStart=today;expansionState.missionDay=1;expansionState.axeOwned=true;if(!expansionState.inventory.weapons.includes("starter_axe"))expansionState.inventory.weapons.push("starter_axe");document.getElementById("dailyInfo").innerText="First login reward: Starter Axe unlocked — passive ×1.5 critical damage.";}
+ if(expansionState.axeOwned&&!expansionState.inventory.weapons.includes("starter_axe"))expansionState.inventory.weapons.push("starter_axe");if(expansionState.loginDate!==today){expansionState.dailyTapCount=0;const old=new Date(expansionState.loginDate+"T00:00:00+08:00"),now=new Date(today+"T00:00:00+08:00"),diff=Math.round((now-old)/86400000);expansionState.loginDate=today;expansionState.missionDay=Math.min(7,Math.max(1,expansionState.missionDay+Math.max(1,diff)));}}
+function cvDailyRewards(){return [{name:"50 Click Power",desc:"+50 permanent click power",claim:()=>clickPower+=50n},{name:"Normal Chest",desc:"1 Normal Chest",claim:()=>normalChests++},{name:"Thorn Mail",desc:"Armor resists Bleeding, Poisoned and Burning",claim:()=>{if(!cvHas("thorn_mail","armors"))expansionState.inventory.armors.push("thorn_mail")}},{name:"Oak Charm",desc:"×1.03 damage and Poisoned resistance",claim:()=>{if(!cvHas("oak_charm","amulets"))expansionState.inventory.amulets.push("oak_charm")}},{name:"Small Damage Potion",desc:"1 limited-use damage potion",claim:()=>expansionState.inventory.potions.push("damage_small")},{name:"Normal Chest",desc:"1 Normal Chest",claim:()=>normalChests++},{name:"Normal Chest",desc:"1 Normal Chest",claim:()=>normalChests++}]}
+function cvClaimDaily(){cvEnsureDaily();if(expansionState.weekMissionComplete){if(expansionState.lastDailyClaimDate===cvToday()){document.getElementById("dailyInfo").innerText="Today's chest reward already claimed.";return}normalChests++;expansionState.lastDailyClaimDate=cvToday();document.getElementById("dailyInfo").innerText="Daily completion reward: +1 Normal Chest.";cvRenderDaily();update();saveGame(false);return}const day=Math.min(7,expansionState.missionDay||1);if(expansionState.missionClaims.includes(day)){document.getElementById("dailyInfo").innerText="Today's reward already claimed.";return}const r=cvDailyRewards()[day-1];r.claim();expansionState.missionClaims.push(day);if([1,2,3,4,5,6,7].every(n=>expansionState.missionClaims.includes(n))){expansionState.weekMissionComplete=true;expansionState.lastDailyClaimDate=cvToday();}document.getElementById("dailyInfo").innerText="Claimed Day "+day+": "+r.name+". Complete the daily tap goal to claim the reward.";cvRenderDaily();update();saveGame(false)}
+function cvRenderDaily(){cvEnsureDaily();const d=Math.min(7,expansionState.missionDay||1),r=cvDailyRewards()[d-1],claimed=expansionState.missionClaims.includes(d);document.getElementById("dailyInfo").innerHTML='Login day '+d+'/7<br>'+r.name+': '+r.desc+'<br>Daily mission: tap the cookie 50 times ('+Math.min(50,expansionState.dailyTapCount||0)+ '/50).<br>'+(claimed?'Reward claimed.':'');document.getElementById("dailyClaimBtn").disabled=(expansionState.weekMissionComplete?expansionState.lastDailyClaimDate===cvToday():claimed||(expansionState.dailyTapCount||0)<50);document.getElementById("dailyClaimBtn").innerText=expansionState.weekMissionComplete?"CLAIM DAILY CHEST":(claimed?"CLAIMED":"CLAIM DAILY REWARD");}
+function cvCompleteWeek(){if(!expansionState.weekMissionComplete)return;normalChests++;document.getElementById("dailyInfo").innerText="Weekly completion bonus: +1 Normal Chest.";saveGame(false)}
+function cvMarketOpen(type){const t=cvTime(),m=t.h*60+t.m;if(type==="special")return t.h%2===0&&t.m<30;if(type==="black")return t.h===0&&t.m<30;if(type==="travel")return (t.h===12||t.h===18)&&t.m<30;if(type==="scam")return t.h===11&&t.m<30;return false}
+function cvNextMarket(type){const now=new Date();for(let i=0;i<1440;i++){const d=new Date(now.getTime()+i*60000);const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d);const h=+p.find(x=>x.type==="hour").value,m=+p.find(x=>x.type==="minute").value;if(type==="special"&&h%2===0&&m===0||type==="black"&&h===0&&m===0||type==="travel"&&(h===12||h===18)&&m===0||type==="scam"&&h===11&&m===0)return d}return now}
+function cvTax(){return Math.max(0,Math.min(50,Math.floor((Number(totalShopPurchases||0)+Number(expansionState.totalMarketPurchases||0))/10)*2-cvSkillRank("merchant1")*2))}
+function cvMarketPrice(base){return big(base)*BigInt(100+cvTax())/100n}
+function cvBuyMarketItem(type,id,base){const cost=cvMarketPrice(base);if(coins<cost){document.getElementById("marketInfo").innerText="Not enough coins. Current tax: "+cvTax()+"%.";return}coins-=cost;expansionState.totalMarketPurchases++;if(type==="weapon"&&!cvHas(id,"weapons"))expansionState.inventory.weapons.push(id);if(type==="armor"&&!cvHas(id,"armors"))expansionState.inventory.armors.push(id);if(type==="amulet"&&!cvHas(id,"amulets"))expansionState.inventory.amulets.push(id);if(type==="potion")expansionState.inventory.potions.push(id);cvRenderMarkets();renderInventory();update();saveGame(false)}
+function cvUsePotion(id){const arr=expansionState.inventory.potions,i=arr.indexOf(id);if(i<0)return;arr.splice(i,1);if(id==="crit_small"){expansionState.potionCritPct=10;}else if(id==="bad_potion"){expansionState.potionDamagePct=-20;}else{expansionState.potionDamagePct=10;}expansionState.potionsActiveUntil=Date.now()+60000+cvSkillRank("alchemy1")*10000;document.getElementById("inventoryItems").innerText="Potion used: temporary power boost for 60 seconds.";saveGame(false)}
+function cvRenderMarkets(){const host=document.getElementById("marketInfo");if(!host)return;const types=["special","black","travel","scam"].filter(cvMarketOpen);const names={special:"Special Shop",black:"Black Market",travel:"Traveling Merchant",scam:"???"};let html='';types.forEach(t=>{html+='<section class="inventory-item"><b>'+names[t]+'</b>';if(t==="special")html+='<p>Thorn Mail — '+fmt(cvMarketPrice(5000n))+' coins</p><button onclick="cvBuyMarketItem(\'armor\',\'thorn_mail\',5000)">Buy Common Armor</button><p>Clarity Amulet — '+fmt(cvMarketPrice(8000n))+' coins</p><button onclick="cvBuyMarketItem(\'amulet\',\'clarity_amulet\',8000)">Buy Uncommon Amulet</button><p>Small Damage Potion — '+fmt(cvMarketPrice(2500n))+' coins</p><button onclick="cvBuyMarketItem(\'potion\',\'damage_small\',2500)">Buy Potion</button><p>Crit Potion — '+fmt(cvMarketPrice(4000n))+' coins</p><button onclick="cvBuyMarketItem(\'potion\',\'crit_small\',4000)">Buy Crit Potion</button>';if(t==="black")html+='<p>Light Edge — '+fmt(cvMarketPrice(50000n))+' coins</p><button onclick="cvBuyMarketItem(\'weapon\',\'light_edge\',50000)">Buy Light Edge</button><p>Warding Amulet — '+fmt(cvMarketPrice(25000n))+' coins</p><button onclick="cvBuyMarketItem(\'amulet\',\'warding_amulet\',25000)">Buy Warding Amulet</button>';if(t==="travel")html+='<p>Hunter Dagger — '+fmt(cvMarketPrice(18000n))+' coins</p><button onclick="cvBuyMarketItem(\'weapon\',\'hunter_dagger\',18000)">Buy Dagger</button><p>Frost Robe — '+fmt(cvMarketPrice(12000n))+' coins</p><button onclick="cvBuyMarketItem(\'armor\',\'frost_robe\',12000)">Buy Armor</button>';if(t==="scam")html+='<p>An unlabeled item. No description is provided.</p><button onclick="cvScamBuy()">Risk 2,000 Coins</button>';html+='</section>'});host.innerHTML=html||'<div class="inventory-empty">Nothing here.</div>'}
+function cvScamBuy(){const cost=cvMarketPrice(2000n);if(coins<cost)return;coins-=cost;expansionState.totalMarketPurchases++;const roll=Math.random();if(roll<.35){expansionState.inventory.potions.push("junk_token");document.getElementById("marketInfo").innerText="It was trash. You received a Broken Trinket."}else if(roll<.7){expansionState.inventory.potions.push("bad_potion");document.getElementById("marketInfo").innerText="The mystery item has a strange effect."}else{const pool=["damage_small","crit_small"];expansionState.inventory.potions.push(pool[Math.floor(Math.random()*pool.length)]);document.getElementById("marketInfo").innerText="The mystery item actually works."}update();saveGame(false)}
+function openMarkets(){document.getElementById("marketsModal").style.display="flex";hideBottomUI();cvRenderMarkets()}
+function openBlackMarket(){if(!cvMarketOpen("black")){document.getElementById("message").innerText="The Black Market opens at 12:00 AM Philippine Time for 30 minutes.";return}document.getElementById("blackMarketModal").style.display="flex";hideBottomUI();renderBlackMarket();playClick()}
+function closeMarkets(){document.getElementById("marketsModal").style.display="none";showBottomUI()}
+function cvEquip(kind,id){if(!cvHas(id,kind+"s"))return;expansionState.equipped[kind]=id;renderInventory();update();saveGame(false)}
+function renderInventory(){const host=document.getElementById("inventoryItems");if(!host)return;const sections=[["weapons",CV_WEAPONS,"weapon"],["armors",CV_ARMORS,"armor"],["amulets",CV_AMULETS,"amulet"]];let html="";sections.forEach(([key,defs,equip])=>(expansionState.inventory[key]||[]).forEach(id=>{const it=cvItem(defs,id);if(it)html+='<div class="inventory-item"><b>'+it.name+' · '+it.rarity+'</b><p>'+it.desc+'</p><p>Equipped: '+(expansionState.equipped[equip]===id?'YES':'NO')+'</p><button onclick="cvEquip(\''+equip+'\',\''+id+'\')">EQUIP</button></div>'}));(expansionState.inventory.potions||[]).forEach(id=>{const junk=id==="junk_token";html+='<div class="inventory-item"><b>'+({damage_small:"Small Damage Potion",crit_small:"Small Crit Potion",bad_potion:"Mystery Flask",junk_token:"Broken Trinket"}[id]||id)+'</b><p>'+(junk?"A worthless trinket.":"Limited use. Consumed on use.")+'</p>'+(junk?"":'<button onclick="cvUsePotion(\''+id+'\')">USE</button>')+'</div>'});["tap","auto"].forEach(k=>{if(blackMarketBooks[k])html+='<div class="inventory-item"><b>'+(k==="tap"?"BOOK OF TAPPING":"BOOK OF AUTOMATIONS")+'</b><p>×2 final '+k+' damage multiplier</p><button onclick="toggleBlackMarketBook(\''+k+'\')">TURN '+(blackMarketEnabled[k]?"OFF":"ON")+'</button></div>'});(expansionState.inventory.trophies||[]).forEach(x=>html+='<div class="inventory-item"><b>'+x+'</b><p>Trophy collection item</p></div>');(expansionState.inventory.titles||[]).forEach(x=>html+='<div class="inventory-item"><b>'+x+'</b><p>Unlocked title</p></div>');host.innerHTML=html||'<div class="inventory-empty">Your inventory is empty.</div>'}
+/* ===== SKILL TREE: starts in the MIDDLE, four paths grow outward; each node unlocks the next at rank 3 ===== */
+const CV_TREE_PATHS=[
+{name:"👆 TAPPER",color:"#ffb35c",dir:[0,-1],nodes:["tap1","tap2","crit1","crit2"]},
+{name:"🤖 AUTOMATOR",color:"#5eeaff",dir:[1,0],nodes:["auto1","auto2","weapon1"]},
+{name:"💰 FORTUNE",color:"#ffd700",dir:[0,1],nodes:["fortune1","merchant1","alchemy1"]},
+{name:"🛡 SLAYER",color:"#ff7b7b",dir:[-1,0],nodes:["guard1","boss1"]}];
+const CV_ICON={tap1:"✊",tap2:"🔨",crit1:"💥",crit2:"🎯",auto1:"⚙️",auto2:"🔧",weapon1:"🗡",fortune1:"🪙",merchant1:"🤝",alchemy1:"🧪",guard1:"🛡",boss1:"⚔️"};
+const CV_MAP={w:520,h:640,cx:260,cy:330,first:84,step:70};
+let cvSel=null,cvScrolled=false;
+function cvParent(id){for(const p of CV_TREE_PATHS){const i=p.nodes.indexOf(id);if(i>0)return p.nodes[i-1]}return null}
+function cvNodeState(id){const n=CV_SKILLS.find(x=>x.id===id);if(!n)return {n:null};const r=cvSkillRank(id),par=cvParent(id);return {n,r,par,open:!par||cvSkillRank(par)>=3,max:r>=n.max}}
+function cvRenderSkillTree(){
+ const host=document.getElementById("cvTreeHost");if(!host)return;host.innerHTML="";
+ const unl=!!expansionState.skillTreeUnlocked,sp=expansionState.skillPoints;
+ const head=mkEl("div","meta-row");head.append(mkEl("span","","🌳 Skill Points: "+sp),mkEl("span","","🔮 Rebirth Coins: "+rebirthCoins));host.appendChild(head);
+ if(!unl)host.appendChild(mkEl("small","","🔒 The Skill Tree unlocks after your first Rebirth and gives you Skill Points. Preview your paths below."));
+ const cv=mkEl("button","cvConv","🔮 Convert 1 Rebirth Coin → 1 Skill Point");cv.disabled=!unl||rebirthCoins<1;cv.onclick=()=>{rebirthCoins--;expansionState.skillPoints++;cvRenderSkillTree();saveGame(false);update();playBuy()};host.appendChild(cv);
+ const view=mkEl("div","cvView"),map=mkEl("div","cvMapBox");map.style.width=CV_MAP.w+"px";map.style.height=CV_MAP.h+"px";
+ const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("width",CV_MAP.w);svg.setAttribute("height",CV_MAP.h);svg.style.cssText="position:absolute;left:0;top:0";map.appendChild(svg);
+ const place=(btn,x,y,half)=>{btn.style.left=(x-half)+"px";btn.style.top=(y-half)+"px";map.appendChild(btn)};
+ const line=(x1,y1,x2,y2,color,on)=>{const l=document.createElementNS(NS,"line");l.setAttribute("x1",x1);l.setAttribute("y1",y1);l.setAttribute("x2",x2);l.setAttribute("y2",y2);l.setAttribute("stroke",on?color:"#3a3a48");l.setAttribute("stroke-width",on?5:4);l.setAttribute("stroke-linecap","round");svg.appendChild(l)};
+ CV_TREE_PATHS.forEach(p=>{
+  let px=CV_MAP.cx,py=CV_MAP.cy;
+  p.nodes.forEach((id,i)=>{
+   const s2=cvNodeState(id);if(!s2.n)return;
+   const d=CV_MAP.first+i*CV_MAP.step,x=CV_MAP.cx+p.dir[0]*d,y=CV_MAP.cy+p.dir[1]*d;
+   line(px,py,x,y,p.color,s2.open&&unl);px=x;py=y;
+   const b=mkEl("button","cvNode"+(s2.r>0?" owned":"")+(s2.max?" max":"")+(!s2.open||!unl?" locked":(sp>0&&!s2.max?" avail":""))+(cvSel===id?" sel":""),CV_ICON[id]||"✦");
+   b.style.setProperty("--c",p.color);b.appendChild(mkEl("small","",s2.r+"/"+s2.n.max));b.onclick=()=>{cvSel=id;cvRenderSkillTree()};place(b,x,y,29)});
+  const lab=mkEl("div","cvPathName",p.name);lab.style.color=p.color;if(p.dir[0]!==0){lab.style.top=(CV_MAP.cy-46)+"px";lab.style.left=(CV_MAP.cx+p.dir[0]*CV_MAP.first-50)+"px"}else{lab.style.left=(CV_MAP.cx+36)+"px";lab.style.top=(CV_MAP.cy+p.dir[1]*CV_MAP.first-8)+"px";lab.style.textAlign="left";lab.style.width="90px"}map.appendChild(lab)});
+ const root=mkEl("button","cvNode cvRootNode"+(cvSel==="root"?" sel":""),"🍪");root.appendChild(mkEl("small","","START"));root.onclick=()=>{cvSel="root";cvRenderSkillTree()};place(root,CV_MAP.cx,CV_MAP.cy,34);
+ view.appendChild(map);host.appendChild(view);
+ host.appendChild(mkEl("small","","↔ Drag the map to explore. You start in the middle and grow outward."));
+ const d=mkEl("div","meta-card");
+ if(cvSel==="root")d.appendChild(mkEl("small","","🍪 THE START. Four paths grow from here: Tapper (up), Automator (right), Fortune (down), Slayer (left). Reach rank 3 in a node to unlock the next one on that path.")) ;
+ else if(cvSel&&cvNodeState(cvSel).n){
+  const s2=cvNodeState(cvSel),n=s2.n,par=s2.par?CV_SKILLS.find(x=>x.id===s2.par):null;
+  d.appendChild(mkEl("b","",(CV_ICON[cvSel]||"✦")+" "+n.name+" — rank "+s2.r+"/"+n.max));d.appendChild(mkEl("small","",n.desc));
+  if(!s2.open)d.appendChild(mkEl("small","","🔒 Needs "+par.name+" at rank 3 (now "+cvSkillRank(par.id)+"/3)"));
+  const b=mkEl("button","",s2.max?"MAXED":"SPEND 1 SKILL POINT");b.disabled=!unl||!s2.open||s2.max||sp<1;b.onclick=()=>cvBuySkill(cvSel);d.appendChild(b);
+ }else d.appendChild(mkEl("small","","Tap a node to see what it does.")) ;
+ host.appendChild(d);
+ if(!cvScrolled||true){const apply=()=>{view.scrollLeft=CV_MAP.cx-view.clientWidth/2;view.scrollTop=CV_MAP.cy-view.clientHeight/2};if(host.dataset.keep){view.scrollLeft=+host.dataset.sl||0;view.scrollTop=+host.dataset.st||0}else apply()}
+ view.addEventListener("scroll",()=>{host.dataset.keep="1";host.dataset.sl=view.scrollLeft;host.dataset.st=view.scrollTop})}
+function cvBuySkill(id){const s2=cvNodeState(id);if(!s2.n||!expansionState.skillTreeUnlocked||expansionState.skillPoints<1||s2.max||!s2.open){playError();return}expansionState.skillPoints--;expansionState.skillNodes[id]=s2.r+1;cvRenderSkillTree();saveGame(false);update();playBuy()}
+(function(){const st=document.createElement("style");st.textContent=".cvView{width:100%;height:380px;overflow:auto;border:1px solid #4b3d68;border-radius:12px;background:radial-gradient(circle at 50% 50%,#1b1530,#0b0a12);touch-action:pan-x pan-y}.cvMapBox{position:relative}.cvNode{position:absolute;width:58px;height:58px;border-radius:50%;border:3px solid #444;background:#15151f;color:#fff;font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:0}.cvNode small{font-size:10px;color:#ccc}.cvRootNode{width:68px;height:68px;font-size:30px;border-color:#ffd700;box-shadow:0 0 18px #ffd70088;background:#2a2108}.cvNode.locked{opacity:.4;filter:grayscale(1)}.cvNode.owned{border-color:var(--c)}.cvNode.max{border-color:gold;box-shadow:0 0 10px gold}.cvNode.avail{border-color:var(--c);animation:cvPulse 1.2s infinite alternate}.cvNode.sel{outline:2px solid #fff}.cvPathName{position:absolute;width:100px;text-align:center;font-size:11px;font-weight:bold;pointer-events:none}@keyframes cvPulse{from{box-shadow:0 0 3px var(--c)}to{box-shadow:0 0 14px var(--c)}}.cvConv{padding:8px;border-radius:8px;border:1px solid #6a4bd8;background:#211a3a;color:#fff;font:bold 13px 'Courier New',monospace}.cvConv:disabled{opacity:.4}";document.head.appendChild(st)})();
+function cvOpenSkillTree(){metaTabSet('skills');document.getElementById("metaModal").style.display="flex";cvRenderSkillTree()}
+function cvFeatureUI(){const style=document.createElement('style');style.textContent='#combatModal,#dailyModal,#marketsModal{display:none;position:fixed;inset:0;z-index:75;background:#000e;justify-content:center;align-items:center;padding:12px} .cv-box{width:100%;max-width:440px;max-height:92vh;overflow:auto;background:#10131b;border:1px solid #8b6bc7;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}.cv-box button{padding:10px;border-radius:8px;border:1px solid #75649a;background:#28213b;color:white;font-weight:bold}.cv-box button:disabled{opacity:.4}';document.head.appendChild(style);const add=(id,title,content)=>{if(document.getElementById(id))return;const d=document.createElement('div');d.id=id;d.innerHTML='<div class="cv-box"><button style="align-self:flex-end" onclick="'+(id==='combatModal'?'closeCombat()':id==='dailyModal'?'closeDaily()':'closeMarkets()')+'">CLOSE ✕</button><h2>'+title+'</h2>'+content+'</div>';document.body.appendChild(d)};add('combatModal','⚔️ CHALLENGE','<div id="combatInfo"></div><p style="color:#bbb;font-size:13px">Tap the cookie on the main screen to damage the boss. Debuffs from the boss change how you can fight.</p><button onclick="cvChallenge()">CHALLENGE: THE COOKIE GOD</button>');add('dailyModal','📅 DAILY MISSIONS','<div id="dailyInfo"></div><button id="dailyClaimBtn" onclick="cvClaimDaily()">CLAIM DAILY REWARD</button>');add('marketsModal','🏪 TIME-BASED MARKETS','<div id="marketInfo"></div>');}
+function cvSettingsSecret(){if(document.getElementById('mainMenu').style.display==='none'||expansionState.secretUnlocked)return;expansionState.settingsSecretClicks++;if(expansionState.settingsSecretClicks>=7){expansionState.secretUnlocked=true;mythicalChests++;document.getElementById('message').innerText='SECRET ACHIEVEMENT: Hey only the creator know this. +1 Mythical Chest.';alert('NAH, IT\'S NOT DONE!\nSecret Achievement unlocked: Hey only the creator know this.\nReward: 1 Mythical Chest.');update();saveGame(false)}}
+function cvCheckTrophies(){if(expansionState.secretUnlocked&&!expansionState.earnedTitles.includes("Hey only the creator know this")){expansionState.earnedTitles.push("Hey only the creator know this");expansionState.inventory.titles.push("Hey only the creator know this")}if(totalCookieTaps>=1000&&!expansionState.earnedTrophies.includes('Gold Tap Trophy')){expansionState.earnedTrophies.push('Gold Tap Trophy');expansionState.inventory.trophies.push('Gold Tap Trophy')}if(expansionState.manualUnbuffedTaps>=1000&&!expansionState.earnedTitles.includes('The Tapper')){expansionState.earnedTitles.push('The Tapper');expansionState.inventory.titles.push('The Tapper')}}
+function cvMilestones(){const thresholds=[1000n,250000n,500000n,750000n,1000000n];if(!Array.isArray(expansionState.milestoneClaims))expansionState.milestoneClaims=[];thresholds.forEach((x,i)=>{if(lifetimePoints>=x&&!expansionState.milestoneClaims.includes(i)){expansionState.milestoneClaims.push(i);normalChests++;expansionState.skillPoints++;}})}
+function cvTimer(){cvDebTick();if(!expansionState.boss&&lifetimePoints>=cvNextBossAt()&&document.getElementById("main").style.display!=="none"&&!isChoosing)cvSpawnBoss(false);const mb=document.getElementById("blackMarketButton");if(mb)mb.style.display=cvMarketOpen("black")?"block":"none";const marketsBtn=document.getElementById("marketsButton");if(marketsBtn)marketsBtn.style.display=["special","travel","scam"].some(cvMarketOpen)?"block":"none";if(expansionState.boss&&Date.now()>=(expansionState.nextBossAttack||0)){expansionState.nextBossAttack=Date.now()+12000;cvBossAttack()}if(expansionState.bossDebuff&&Date.now()>expansionState.bossDebuffUntil){expansionState.bossDebuff=null;cvRenderCombat()}cvCheckTrophies();if(document.getElementById('marketsModal').style.display==='flex')cvRenderMarkets();if(document.getElementById('dailyModal').style.display==='flex')cvRenderDaily();}
+cvFeatureUI();cvEnsureDaily();
+const settingsOriginal=document.querySelector('#menuBottomButtons button[onclick="openSettings()"]');if(settingsOriginal){const old=settingsOriginal.onclick;settingsOriginal.addEventListener('click',cvSettingsSecret)}
+cvTimer();setInterval(cvTimer,1000);
+
 /* INITIALIZATION */
 checkWeeklyReset();
 loadGame();
+cvEnsureDaily();
 refreshAuthSession();
 setCardMode(cardClaimMode);
 document.getElementById("amt1").className=buyAmount===1?"active":"";
 document.getElementById("amt10").className=buyAmount===10?"active":"";
 document.getElementById("amt100").className=buyAmount===100?"active":"";
 update();
-showFirstTimeIntro();
+
 </script>
 </body>
-   </html>
+</html>
