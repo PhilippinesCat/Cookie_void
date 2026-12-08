@@ -461,7 +461,7 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 
 <div id="mainMenu">
 <h1>✦ COOKIE VOID ✦</h1>
-<div class="menu-version">INCOMPLETE v10.0</div>
+<div class="menu-version">v11.0 — REBIRTH UPDATE</div>
 <div id="onlinePlayerCount" style="color:#aaa;font-size:13px">🌐 Registered players: …</div>
 <div id="accountStatusMenu" style="color:#c9aaff;font-size:13px;text-align:center">Not signed in</div>
 <button class="menu-btn" id="playMenuBtn" onclick="startGame()">▶ PLAY</button>
@@ -649,6 +649,7 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <div class="shop"><b>Double Tap</b><br><span id="desc1">Each click = +1</span><br>Owned: <span id="count1">0</span><br>Cost: <span id="price1">50</span> Coins<br><button onclick="buy('double')">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop"><b>Triple Tap</b><br><span id="desc2">Each click = +4</span><br>Owned: <span id="count2">0</span><br>Cost: <span id="price2">150</span> Coins<br><button onclick="buy('triple')">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop"><b>Mega Tap</b><br><span id="desc3">Each click = +10</span><br>Owned: <span id="count3">0</span><br>Cost: <span id="price3">500</span> Coins<br><button onclick="buy('mega')">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop" style="border-color:#ffd700;background:rgba(255,215,0,.08)"><b>⭐ POWER TAP (+100)</b><br><span id="descClick100">Each click = +100</span><br>Owned: <span id="countClick100">0</span><br>Cost: <span id="priceClick100">1,000</span> Coins<br><button onclick="buy('click100')">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop" style="border-color:#00e5ff"><b>🎯 CRIT CHANCE</b><br><span id="descCritChance">+0.1% Crit Chance</span><br>Owned: <span id="countCritChance">0</span><br>Cost: <span id="priceCritChance">100</span> Coins<br><button onclick="buyCritChance()">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop" style="border-color:red"><b>💥 CRIT DAMAGE</b><br><span id="descCritDmg">+1% Crit Damage</span><br>Owned: <span id="countCritDmg">0</span><br>Cost: <span id="priceCritDmg">150</span> Coins<br><button onclick="buyCritDamage()">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop"><b>Auto Tapper</b><br><span id="descAuto">+5 per tap</span><br>Owned: <span id="countAuto">0</span><br>Cost: <span id="priceAuto">300</span> Coins<br><button onclick="buyAuto()">BUY x<span class="buyLabel">1</span></button></div>
@@ -939,14 +940,14 @@ const WEEK_BASE_KEY="cookieVoidWeekBase_v1";
 const initialPrices={
 double:50n,triple:150n,mega:500n,auto:300n,
 critChance:100n,critDmg:150n,
-autoCritChance:500000n,autoCritDmg:500000n,autoSpeed:100000n,clickSpeed:500n
+autoCritChance:500000n,autoCritDmg:500000n,autoSpeed:100000n,clickSpeed:500n,click100:1000n
 };
 let prices={...initialPrices};
 let counts={
 double:0,triple:0,mega:0,auto:0,
-critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0,autoSpeed:0,clickSpeed:0
+critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0,autoSpeed:0,clickSpeed:0,click100:0
 };
-let powerUps={double:1n,triple:4n,mega:10n};
+let powerUps={double:1n,triple:4n,mega:10n,click100:100n};
 
 const buffPool=[
 {id:"god",emoji:"🍪",name:"Cookie God",desc:"+5% Click Damage",debuff:""},
@@ -2149,18 +2150,21 @@ const speedAvail=Math.min(buyAmount,60-autoSpeedLevel);
 if(speedAvail<=0)document.getElementById("priceAutoSpeed").innerText="MAX";
 else{
 let t=0n,p=prices.autoSpeed;
-for(let i=0;i<speedAvail;i++){t+=p;p=multiplyBig(p,3n,2n)}
+for(let i=0;i<speedAvail;i++){t+=p;p=multiplyBig(p,6n,5n)}
 document.getElementById("priceAutoSpeed").innerText=fmt(t);
 }
 
 document.getElementById("desc1").innerText="Each click = +"+fmt(BigInt(buyAmount));
 document.getElementById("desc2").innerText="Each click = +"+fmt(4n*BigInt(buyAmount));
 document.getElementById("desc3").innerText="Each click = +"+fmt(10n*BigInt(buyAmount));
+document.getElementById("descClick100").innerText="Each click = +"+fmt(100n*BigInt(buyAmount));
+document.getElementById("priceClick100").innerText=fmt(getTotalCost(prices.click100));
+document.getElementById("countClick100").innerText=counts.click100;
 document.getElementById("descCritChance").innerText="+"+(0.1*buyAmount).toFixed(1)+"% Crit Chance";
 document.getElementById("descCritDmg").innerText="+"+buyAmount+"% Crit Damage";
 document.getElementById("descAuto").innerText="+"+fmt(5n*BigInt(buyAmount))+" per tap";
 document.getElementById("descAutoSpeed").innerText="Interval: "+(autoBaseMs()/1000).toFixed(1)+"s → "+(Math.max(4000,autoBaseMs()-100)/1000).toFixed(1)+"s per level (minimum 4.0s)";
-{const ca=Math.min(buyAmount,30-clickSpeedLevel),pe=document.getElementById("priceClickSpeed");if(pe){if(ca<=0)pe.innerText="MAX";else{let t=0n,p=prices.clickSpeed;for(let i=0;i<ca;i++){t+=p;p=multiplyBig(p,3n,2n)}pe.innerText=fmt(t)}}
+{const ca=Math.min(buyAmount,30-clickSpeedLevel),pe=document.getElementById("priceClickSpeed");if(pe){if(ca<=0)pe.innerText="MAX";else{let t=0n,p=prices.clickSpeed;for(let i=0;i<ca;i++){t+=p;p=multiplyBig(p,6n,5n)}pe.innerText=fmt(t)}}
 document.getElementById("descClickSpeed").innerText="Interval: "+(clickCooldownMs()/1000).toFixed(1)+"s → "+(Math.max(2000,clickCooldownMs()-100)/1000).toFixed(1)+"s per level (minimum 2.0s)";document.getElementById("countClickSpeed").innerText=counts.clickSpeed}
 document.getElementById("descAutoCritChance").innerText="+"+(0.1*buyAmount).toFixed(1)+"% Auto Crit Chance";
 document.getElementById("descAutoCritDmg").innerText="+"+buyAmount+"% Auto Crit Damage";
@@ -2213,7 +2217,7 @@ update();
 }
 function getTotalCost(basePrice){
 let total=0n,temp=big(basePrice);
-for(let i=0;i<buyAmount;i++){total+=temp;temp=multiplyBig(temp,3n,2n)}
+for(let i=0;i<buyAmount;i++){total+=temp;temp=multiplyBig(temp,6n,5n)}
 const taxPct=Math.min(50,Math.floor((Number(totalShopPurchases||0)+Number(expansionState.totalMarketPurchases||0))/10)*2);
 return total*BigInt(100+taxPct)/100n;
 }
@@ -2227,7 +2231,7 @@ if(coins>=totalCost){
 coins-=totalCost;
 for(let i=0;i<buyAmount;i++){
 clickPower+=powerUps[type];counts[type]++;
-prices[type]=multiplyBig(prices[type],3n,2n);
+prices[type]=multiplyBig(prices[type],6n,5n);
 }
 recordShopPurchase(buyAmount);
 playBuy();
@@ -2243,7 +2247,7 @@ if(coins>=totalCost){
 coins-=totalCost;
 for(let i=0;i<buyAmount;i++){
 addCritChance(0.1);
-counts.critChance++;prices.critChance=multiplyBig(prices.critChance,3n,2n);
+counts.critChance++;prices.critChance=multiplyBig(prices.critChance,6n,5n);
 }
 recordShopPurchase(buyAmount);
 playBuy();document.getElementById("message").innerText="Crit Chance UP! Now "+critChance.toFixed(1)+"%";update();
@@ -2254,7 +2258,7 @@ let totalCost=getTotalCost(prices.critDmg);
 if(coins>=totalCost){
 coins-=totalCost;
 for(let i=0;i<buyAmount;i++){
-critDamage+=1n;counts.critDmg++;prices.critDmg=multiplyBig(prices.critDmg,3n,2n);
+critDamage+=1n;counts.critDmg++;prices.critDmg=multiplyBig(prices.critDmg,6n,5n);
 }
 recordShopPurchase(buyAmount);
 playBuy();document.getElementById("message").innerText="Crit Damage UP! Now +"+fmt(critDamage)+"%";update();
@@ -2265,7 +2269,7 @@ let totalCost=getTotalCost(prices.auto);
 if(coins>=totalCost){
 coins-=totalCost;
 for(let i=0;i<buyAmount;i++){
-autoPower+=5n;counts.auto++;prices.auto=multiplyBig(prices.auto,3n,2n);
+autoPower+=5n;counts.auto++;prices.auto=multiplyBig(prices.auto,6n,5n);
 }
 recordShopPurchase(buyAmount);
 playBuy();document.getElementById("message").innerText="Auto upgraded! "+fmt(autoPower)+" per auto tap";update();
@@ -2275,11 +2279,11 @@ function buyAutoSpeed(){
 let available=Math.min(buyAmount,60-autoSpeedLevel);
 if(available<=0){playError();document.getElementById("message").innerText="Auto Tap Speed is already at its maximum!";return}
 let totalCost=0n,temp=prices.autoSpeed;
-for(let i=0;i<available;i++){totalCost+=temp;temp=multiplyBig(temp,3n,2n)}
+for(let i=0;i<available;i++){totalCost+=temp;temp=multiplyBig(temp,6n,5n)}
 if(coins<totalCost){playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins for the speed upgrade!";return}
 coins-=totalCost;
 for(let i=0;i<available;i++){
-autoSpeedLevel++;counts.autoSpeed++;prices.autoSpeed=multiplyBig(prices.autoSpeed,3n,2n);
+autoSpeedLevel++;counts.autoSpeed++;prices.autoSpeed=multiplyBig(prices.autoSpeed,6n,5n);
 }
 recordShopPurchase(available);
 document.getElementById("message").innerText="Auto Tap interval: "+(autoIntervalMs()/1000).toFixed(1)+" seconds!";
@@ -2289,10 +2293,10 @@ function buyClickSpeed(){
 let available=Math.min(buyAmount,30-clickSpeedLevel);
 if(available<=0){playError();document.getElementById("message").innerText="Click Interval is already at its minimum (2.0s)!";return}
 let totalCost=0n,temp=prices.clickSpeed;
-for(let i=0;i<available;i++){totalCost+=temp;temp=multiplyBig(temp,3n,2n)}
+for(let i=0;i<available;i++){totalCost+=temp;temp=multiplyBig(temp,6n,5n)}
 if(coins<totalCost){playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins for the click interval upgrade!";return}
 coins-=totalCost;
-for(let i=0;i<available;i++){clickSpeedLevel++;counts.clickSpeed++;prices.clickSpeed=multiplyBig(prices.clickSpeed,3n,2n)}
+for(let i=0;i<available;i++){clickSpeedLevel++;counts.clickSpeed++;prices.clickSpeed=multiplyBig(prices.clickSpeed,6n,5n)}
 recordShopPurchase(available);
 document.getElementById("message").innerText="Click interval: "+(clickCooldownMs()/1000).toFixed(1)+" seconds!";
 playBuy();update();
@@ -2303,7 +2307,7 @@ if(coins>=totalCost){
 coins-=totalCost;
 for(let i=0;i<buyAmount;i++){
 addCritChance(0.1,true);
-counts.autoCritChance++;prices.autoCritChance=multiplyBig(prices.autoCritChance,3n,2n);
+counts.autoCritChance++;prices.autoCritChance=multiplyBig(prices.autoCritChance,6n,5n);
 }
 recordShopPurchase(buyAmount);
 playBuy();document.getElementById("message").innerText="Auto Crit Chance UP! Now "+autoCritChance.toFixed(1)+"%";update();
@@ -2314,7 +2318,7 @@ let totalCost=getTotalCost(prices.autoCritDmg);
 if(coins>=totalCost){
 coins-=totalCost;
 for(let i=0;i<buyAmount;i++){
-autoCritDamage+=1n;counts.autoCritDmg++;prices.autoCritDmg=multiplyBig(prices.autoCritDmg,3n,2n);
+autoCritDamage+=1n;counts.autoCritDmg++;prices.autoCritDmg=multiplyBig(prices.autoCritDmg,6n,5n);
 }
 recordShopPurchase(buyAmount);
 playBuy();document.getElementById("message").innerText="Auto Crit Damage UP! Now +"+fmt(autoCritDamage)+"%";update();
@@ -2334,44 +2338,90 @@ function addEarnedCoins(baseGain){
   }
   coins+=baseGain+extra;
 }
-/* TAP interval: starts at 4.0s, each upgrade -0.1s, minimum 2.0s */
+/* TAP interval: starts at 4.0s, each upgrade -0.1s, minimum 2.0s.
+   While charging, each manual press removes 1 second. Reaching zero triggers the next attack. */
 function clickCooldownMs(){return Math.max(2000,4000-clickSpeedLevel*100)}
 let clickReadyAt=0;
-function clickMe(event){
-if(isChoosing)return;
-const FX=cvFx(),nowMs=Date.now();
-if(FX.noClick){document.getElementById("message").innerText="🚫 You cannot tap right now!";return}
-if(nowMs<clickReadyAt)return;
-const CD=Math.round(clickCooldownMs()*FX.cd);
-clickReadyAt=nowMs+CD;
-{const f=document.getElementById("cdFill"),b0=document.getElementById("clickBtn");
-f.style.transition="none";f.style.width="0";void f.offsetWidth;f.style.transition="width "+CD+"ms linear";f.style.width="100%";
-b0.classList.add("cooling");setTimeout(()=>b0.classList.remove("cooling"),CD)}
-totalCookieTaps++;expansionState.dailyTapCount=(expansionState.dailyTapCount||0)+1;
-if(!hasAnyPlayerBuff())expansionState.manualUnbuffedTaps++;
-let isCrit=!FX.noCrit&&Math.random()*100<Math.min(100,critChance+skills.sharp+cvSkillRank("crit2"));
-let gain=clickPower;
-if(isCrit){
-gain=(clickPower*(100n+tapCritBonus())*BigInt(Math.round((100+critDamageBonusPercent)*1000000)))/10000000000n;
-totalCriticalHits++;
+let clickChargeTimer=null;
+function updateClickChargeBar(duration){
+ const f=document.getElementById("cdFill"),b0=document.getElementById("clickBtn");
+ if(!f||!b0)return;
+ f.style.transition="none";f.style.width="0%";void f.offsetWidth;
+ f.style.transition="width "+Math.max(1,duration)+"ms linear";f.style.width="100%";
+ b0.classList.add("cooling");
 }
-gain=weakenBig(gain);
-gain=rebirthMultiplierBig(gain);
-gain=gain*BigInt(100+10*skills.tap)/100n;
-gain=multiplyBig(gain,BigInt(Math.max(1,Math.round(cvEquippedMultiplier()*(expansionState.equipped.weapon==="starter_axe"?1.05:1)*(1+cvSkillRank("tap1")*.05+cvSkillRank("crit1")*.02)*cvDamageMultiplier()*FX.tapDmg*10000))),10000n);
-if(blackMarketBooks.tap&&blackMarketEnabled.tap)gain*=2n;
-score+=gain;addEarnedCoins(gain);lifetimePoints+=gain;dealBossDamage(gain,"tap");update();
-if(isCrit)playCrit();else playClick();
-
-let btn=document.getElementById("clickBtn");
-btn.classList.remove("cookie-bounce","crit-hit");void btn.offsetWidth;
-btn.classList.add(isCrit?"crit-hit":"cookie-bounce");
-
-let span=document.createElement("div");
-span.innerText=isCrit?"CRIT! +"+fmt(gain):"+"+fmt(gain);
-span.className=isCrit?"float-crit":"float-text";
-span.style.left=(event.clientX-20)+"px";span.style.top=(event.clientY-20)+"px";
-document.body.appendChild(span);setTimeout(()=>span.remove(),900);
+function scheduleChargedAttack(){
+ if(clickChargeTimer)clearTimeout(clickChargeTimer);
+ const remaining=Math.max(0,clickReadyAt-Date.now());
+ const f=document.getElementById("cdFill"),b0=document.getElementById("clickBtn");
+ if(remaining<=0){
+   clickReadyAt=0;
+   if(f){f.style.transition="none";f.style.width="0%"}
+   if(b0)b0.classList.remove("cooling");
+   performClickAttack(null);
+   beginClickCharge();
+   return;
+ }
+ updateClickChargeBar(remaining);
+ clickChargeTimer=setTimeout(()=>{
+   if(Date.now()<clickReadyAt){scheduleChargedAttack();return;}
+   clickReadyAt=0;
+   if(f){f.style.transition="none";f.style.width="0%"}
+   if(b0)b0.classList.remove("cooling");
+   performClickAttack(null);
+   beginClickCharge();
+ },remaining);
+}
+function beginClickCharge(){
+ const FX=cvFx(),CD=Math.max(1,Math.round(clickCooldownMs()*FX.cd));
+ clickReadyAt=Date.now()+CD;
+ scheduleChargedAttack();
+}
+function performClickAttack(event){
+ if(isChoosing)return;
+ const FX=cvFx();
+ if(FX.noClick){document.getElementById("message").innerText="🚫 You cannot tap right now!";return}
+ totalCookieTaps++;expansionState.dailyTapCount=(expansionState.dailyTapCount||0)+1;
+ if(!hasAnyPlayerBuff())expansionState.manualUnbuffedTaps++;
+ // Every manual attack has a built-in 10% crit chance and +5% crit damage.
+ let isCrit=!FX.noCrit&&Math.random()*100<Math.min(100,critChance+10+skills.sharp+cvSkillRank("crit2"));
+ let gain=clickPower;
+ if(isCrit){
+   gain=(clickPower*(100n+tapCritBonus())*BigInt(Math.round((105+critDamageBonusPercent)*1000000)))/10000000000n;
+   totalCriticalHits++;
+ }
+ gain=weakenBig(gain);
+ gain=rebirthMultiplierBig(gain);
+ gain=gain*BigInt(100+10*skills.tap)/100n;
+ gain=multiplyBig(gain,BigInt(Math.max(1,Math.round(cvEquippedMultiplier()*(expansionState.equipped.weapon==="starter_axe"?1.05:1)*(1+cvSkillRank("tap1")*.05+cvSkillRank("crit1")*.02)*cvDamageMultiplier()*FX.tapDmg*10000))),10000n);
+ if(blackMarketBooks.tap&&blackMarketEnabled.tap)gain*=2n;
+ score+=gain;addEarnedCoins(gain);lifetimePoints+=gain;dealBossDamage(gain,"tap");update();
+ if(isCrit)playCrit();else playClick();
+ let btn=document.getElementById("clickBtn");
+ btn.classList.remove("cookie-bounce","crit-hit");void btn.offsetWidth;
+ btn.classList.add(isCrit?"crit-hit":"cookie-bounce");
+ let span=document.createElement("div");
+ span.innerText=isCrit?"CRIT! +"+fmt(gain):"+"+fmt(gain);
+ span.className=isCrit?"float-crit":"float-text";
+ const rect=btn.getBoundingClientRect();
+ span.style.left=((event&&Number.isFinite(event.clientX))?event.clientX-20:rect.left+rect.width/2-20)+"px";
+ span.style.top=((event&&Number.isFinite(event.clientY))?event.clientY-20:rect.top+rect.height/2-20)+"px";
+ document.body.appendChild(span);setTimeout(()=>span.remove(),900);
+}
+function clickMe(event){
+ if(isChoosing)return;
+ const FX=cvFx(),now=Date.now();
+ if(FX.noClick){document.getElementById("message").innerText="🚫 You cannot tap right now!";return}
+ if(now<clickReadyAt){
+   // A press during charge shortens the remaining wait by one full second.
+   clickReadyAt-=1000;
+   scheduleChargedAttack();
+   return;
+ }
+ if(clickChargeTimer){clearTimeout(clickChargeTimer);clickChargeTimer=null;}
+ clickReadyAt=0;
+ performClickAttack(event);
+ beginClickCharge();
 }
 function showAutoPopup(gain,isCrit){
 let rect=document.getElementById("clickBtn").getBoundingClientRect();
@@ -2406,6 +2456,7 @@ if(!confirm(
 "This action cannot be undone."
 ))return;
 
+if(clickChargeTimer){clearTimeout(clickChargeTimer);clickChargeTimer=null;}clickReadyAt=0;
 score=0n;coins=0n;clickPower=1n;autoPower=0n;
 autoSpeedLevel=0;clickSpeedLevel=0;
 if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null}
@@ -2428,7 +2479,7 @@ achievementPanelOpen=false;
 document.getElementById("achievementModal").style.display="none";
 
 prices={...initialPrices};
-counts={double:0,triple:0,mega:0,auto:0,autoSpeed:0,clickSpeed:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0};
+counts={double:0,triple:0,mega:0,auto:0,autoSpeed:0,clickSpeed:0,click100:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0};
 chestQueue=[];currentChestType=null;isChoosing=false;pendingBuff=null;pendingMythBuff=null;
 
 localStorage.removeItem(SAVE_KEY);
@@ -2519,10 +2570,11 @@ function doRebirth(){
  if(!confirm("REBIRTH?\n\nYour score, coins, shop upgrades, card bonuses, chests, boss progress and achievements will reset.\nYour account, lifetime leaderboard points, inventory, books, skills and Rebirth Coins remain.\n\nYou will gain "+g+" Rebirth Coin(s) and your permanent bonuses increase by +10%."))return;
  rebirthCoins+=g;totalRebirths++;permanentRebirthBonusPct=totalRebirths*10;if(totalRebirths===1){expansionState.skillTreeUnlocked=true;expansionState.skillPoints+=3;}else{expansionState.skillPoints+=1;}
  score=0n;coins=0n;normalChests=0;mythicalChests=0;chestQueue=[];currentChestType=null;isChoosing=false;pendingBuff=null;pendingMythBuff=null;
+ if(clickChargeTimer){clearTimeout(clickChargeTimer);clickChargeTimer=null;}clickReadyAt=0;
  clickPower=1n;autoPower=0n;autoSpeedLevel=0;clickSpeedLevel=0;
  critChance=0;critDamage=0n;autoCritChance=0;autoCritDamage=0n;critDamageBonusPercent=0;autoCritDamageBonusPercent=0;coinBonusPercent=0;coinBonusRemainder=0;
  prices={...initialPrices};
- counts={double:0,triple:0,mega:0,auto:0,autoSpeed:0,clickSpeed:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0};
+ counts={double:0,triple:0,mega:0,auto:0,autoSpeed:0,clickSpeed:0,click100:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0};
  sinsCount=0;clickReadyAt=0;
  totalCookieTaps=0;totalCriticalHits=0;totalAutoTaps=0;totalAutoCriticalHits=0;totalUpgradeLevels=0;totalShopPurchases=0;
  achievementCategories.forEach(category=>{achievementClaimed[category.id]=[];achievementAwaitingContinue[category.id]=false});
