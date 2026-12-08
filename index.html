@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cookie Void Incomplete v10.0</title>
+<title>COOKIE VOID v11 — Rebirth & Progression Update</title>
 
 <style>
 *{box-sizing:border-box}
@@ -804,7 +804,7 @@ let cardClaimMode="manual",chestQueue=[],currentChestType=null;
 let settingsFromMenu=false;
 let blackMarketBooks={tap:false,auto:false};
 let blackMarketEnabled={tap:false,auto:false};
-let rebirthCoins=0,totalRebirths=0,totalPlaySeconds=0,skills={tap:0,auto:0,crit:0,sharp:0,fortune:0};
+let rebirthCoins=0,totalRebirths=0,totalPlaySeconds=0,permanentRebirthBonusPct=0,skills={tap:0,auto:0,crit:0,sharp:0,fortune:0};
 /* AUTO NERF: auto damage, auto crit chance and auto crit damage all work at this % (70 = -30%). Change to tune. */
 const AUTO_NERF_PCT=70;
 /* SINS OF GREED weakening: each pick halves your damage and crit damage (click AND auto). */
@@ -929,8 +929,9 @@ let humanizeVGuaranteePending=false,automationXGuaranteePending=false;
 
 let achievementPanelOpen=false;
 
-const LB_SEASON="v10";let lbSeason=LB_SEASON,lbBase=0n; /* leaderboard season: scores count only points earned since the season started */
-const SAVE_KEY="cookieVoidSave_v1";
+const LB_SEASON="v11";let lbSeason=LB_SEASON,lbBase=0n; /* leaderboard season reset for the v11 launch */
+const GAME_SAVE_VERSION=11;
+const SAVE_KEY="cookieVoidSave_v2";
 const WEEK_KEY="cookieVoidWeekly_v2";
 const WEEK_SCORES_KEY="cookieVoidWeeklyScores_v2";
 const WEEK_BASE_KEY="cookieVoidWeekBase_v1";
@@ -977,7 +978,7 @@ debuff:"⚠️ BUT -10% Crit Damage"
 const achievementCategories=[
 {id:"upgrader",name:"🔧 UPGRADER",description:"Purchase upgrade levels.",base:25,growth:2.5,metric:()=>BigInt(totalUpgradeLevels),unit:"upgrade levels"},
 {id:"shopper",name:"🛒 BUYER",description:"Make purchases in the shop.",base:20,growth:2.5,metric:()=>BigInt(totalShopPurchases),unit:"shop purchases"},
-{id:"points",name:"💰 POINT HUNTER",description:"Earn points throughout your playtime.",base:10000,growth:2.5,metric:()=>lifetimePoints,unit:"lifetime points"},
+{id:"points",name:"💰 POINT HUNTER",description:"Earn points during your current run.",base:10000,growth:2.5,metric:()=>score,unit:"run points"},
 {id:"tapper",name:"👆 COOKIE TAPPER",description:"Tap the cookie yourself.",base:1000,growth:2.5,metric:()=>BigInt(totalCookieTaps),unit:"cookie taps"},
 {id:"critical",name:"💥 CRITICAL MASTER",description:"Land critical hits with your cookie manually.",base:100,growth:2.5,metric:()=>BigInt(totalCriticalHits),unit:"manual critical hits"},
 {id:"autoTapper",name:"🤖 AUTO CLICKER",description:"Let your Auto Tapper generate taps automatically.",base:1000,growth:2.5,metric:()=>BigInt(totalAutoTaps),unit:"auto taps"},
@@ -1352,6 +1353,7 @@ async function saveCloudGame(saveData){
 /* Fresh game state, used when a new account signs in on a device that holds someone else's progress. */
 function freshSaveData(){
   return {
+    saveVersion:GAME_SAVE_VERSION,
     prices:Object.fromEntries(Object.entries(initialPrices).map(([k,v])=>[k,v.toString()])),
     counts:{double:0,triple:0,mega:0,auto:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0,autoSpeed:0,clickSpeed:0},
     achievementClaimed:{upgrader:[],shopper:[],points:[],tapper:[],critical:[],autoTapper:[],autoCritical:[]},
@@ -1381,10 +1383,16 @@ async function syncCloudSaveForUser(userId){
       try{local=JSON.parse(localStorage.getItem(SAVE_KEY)||"null")}catch(e){}
       const remoteData=remote?.save_data||null;
       const localOwner=local?.ownerId||null;
-      const localMine=!!local&&(!localOwner||localOwner===userId);
+      const localMine=!!local&&local.saveVersion===GAME_SAVE_VERSION&&(!localOwner||localOwner===userId);
       const lt=Number(local?.savedAt)||0;
       const rt=Number(remoteData?.savedAt)||new Date(remote?.updated_at||0).getTime()||0;
-      if(remoteData&&(!localMine||rt>lt)){
+      if(remoteData&&remoteData.saveVersion!==GAME_SAVE_VERSION){
+        /* One-time v11 migration: discard every pre-v11 cloud save for this account. */
+        adopt(freshSaveData());
+        cloudSaveReadyUserId=userId;
+        await push(buildSaveData());
+        if(status)status.innerText="✓ Update reset applied. Your account is kept; your game progress starts fresh.";
+      }else if(remoteData&&(!localMine||rt>lt)){
         adopt(remoteData);
         if(status)status.innerText="✓ Cloud progress restored to this device.";
         cloudSaveReadyUserId=userId;
@@ -1654,6 +1662,7 @@ setInterval(checkWeeklyReset,30000);
 /* LOCAL + CLOUD SAVE */
 function buildSaveData(){
 return {
+saveVersion:GAME_SAVE_VERSION,
 score:score.toString(),coins:coins.toString(),clickPower:clickPower.toString(),
 autoPower:autoPower.toString(),autoSpeedLevel,clickSpeedLevel,
 critChance,critDamage:critDamage.toString(),critDamageBonusPercent,
@@ -1668,7 +1677,7 @@ achievementAwaitingContinue,
 tapperCloverGuaranteePending,
 humanizeVGuaranteePending,automationXGuaranteePending,
 blackMarketBooks,blackMarketEnabled,lbSeason,lbBase:lbBase.toString(),
-rebirthCoins,totalRebirths,totalPlaySeconds,skills,sinsCount,expansionState,critBonus:true,
+rebirthCoins,totalRebirths,totalPlaySeconds,permanentRebirthBonusPct,skills,sinsCount,expansionState,critBonus:true,
 ownerId:currentUser?currentUser.id:owner,
 weekBase:readWeekBase(),
 savedAt:Date.now()
@@ -1725,7 +1734,7 @@ if(autoSpeedLevel===0)prices.autoSpeed=initialPrices.autoSpeed;if(clickSpeedLeve
 
 lifetimePoints=big(data.lifetimePoints);
 if(data.lbSeason===LB_SEASON){lbSeason=LB_SEASON;lbBase=big(data.lbBase)}else{lbSeason=LB_SEASON;lbBase=lifetimePoints;try{localStorage.setItem(WEEK_BASE_KEY,JSON.stringify({week:getWeeklyKey(),base:lifetimePoints.toString()}))}catch(e){}}
-rebirthCoins=Math.max(0,Math.floor(Number(data.rebirthCoins)||0));totalRebirths=Math.max(0,Math.floor(Number(data.totalRebirths)||0));totalPlaySeconds=Math.max(0,Math.floor(Number(data.totalPlaySeconds)||0));
+rebirthCoins=Math.max(0,Math.floor(Number(data.rebirthCoins)||0));totalRebirths=Math.max(0,Math.floor(Number(data.totalRebirths)||0));totalPlaySeconds=Math.max(0,Math.floor(Number(data.totalPlaySeconds)||0));permanentRebirthBonusPct=Math.max(totalRebirths*10,Math.floor(Number(data.permanentRebirthBonusPct)||0));
 sinsCount=Math.max(0,Math.min(60,Math.floor(Number(data.sinsCount)||0)));
 if(data.expansionState&&typeof data.expansionState==="object"){
  const e=data.expansionState;
@@ -2313,7 +2322,9 @@ playBuy();document.getElementById("message").innerText="Auto Crit Damage UP! Now
 }
 
 /* COOKIE CLICK */
+function rebirthMultiplierBig(value){return value*BigInt(100+permanentRebirthBonusPct)/100n}
 function addEarnedCoins(baseGain){
+  /* The supplied damage gain already includes the permanent rebirth multiplier. */
   let extra=0n;
   const cbp=coinBonusPercent+10*skills.fortune;
   if(cbp>0){
@@ -2323,8 +2334,8 @@ function addEarnedCoins(baseGain){
   }
   coins+=baseGain+extra;
 }
-/* TAP interval: starts at 5.0s, each upgrade -0.1s, minimum 2.0s */
-function clickCooldownMs(){return Math.max(2000,5000-clickSpeedLevel*100)}
+/* TAP interval: starts at 4.0s, each upgrade -0.1s, minimum 2.0s */
+function clickCooldownMs(){return Math.max(2000,4000-clickSpeedLevel*100)}
 let clickReadyAt=0;
 function clickMe(event){
 if(isChoosing)return;
@@ -2345,8 +2356,9 @@ gain=(clickPower*(100n+tapCritBonus())*BigInt(Math.round((100+critDamageBonusPer
 totalCriticalHits++;
 }
 gain=weakenBig(gain);
+gain=rebirthMultiplierBig(gain);
 gain=gain*BigInt(100+10*skills.tap)/100n;
-gain=multiplyBig(gain,BigInt(Math.max(1,Math.round(cvEquippedMultiplier()*(1+cvSkillRank("tap1")*.05+cvSkillRank("crit1")*.02)*cvDamageMultiplier()*FX.tapDmg*10000))),10000n);if(expansionState.axeOwned&&isCrit)gain=gain*3n/2n;
+gain=multiplyBig(gain,BigInt(Math.max(1,Math.round(cvEquippedMultiplier()*(expansionState.equipped.weapon==="starter_axe"?1.05:1)*(1+cvSkillRank("tap1")*.05+cvSkillRank("crit1")*.02)*cvDamageMultiplier()*FX.tapDmg*10000))),10000n);
 if(blackMarketBooks.tap&&blackMarketEnabled.tap)gain*=2n;
 score+=gain;addEarnedCoins(gain);lifetimePoints+=gain;dealBossDamage(gain,"tap");update();
 if(isCrit)playCrit();else playClick();
@@ -2399,7 +2411,7 @@ autoSpeedLevel=0;clickSpeedLevel=0;
 if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null}
 critChance=0;critDamage=0n;autoCritChance=0;autoCritDamage=0n;critDamageBonusPercent=0;autoCritDamageBonusPercent=0;coinBonusPercent=0;coinBonusRemainder=0;
 blackMarketBooks={tap:false,auto:false};blackMarketEnabled={tap:false,auto:false};
-rebirthCoins=0;totalRebirths=0;totalPlaySeconds=0;skills={tap:0,auto:0,crit:0,sharp:0,fortune:0};clickReadyAt=0;sinsCount=0;
+rebirthCoins=0;totalRebirths=0;totalPlaySeconds=0;permanentRebirthBonusPct=0;skills={tap:0,auto:0,crit:0,sharp:0,fortune:0};clickReadyAt=0;sinsCount=0;
 buyAmount=1;normalChests=0;mythicalChests=0;
 lifetimePoints=0n;totalCookieTaps=0;totalCriticalHits=0;totalAutoTaps=0;totalAutoCriticalHits=0;
 totalUpgradeLevels=0;totalShopPurchases=0;
@@ -2485,14 +2497,15 @@ function renderMeta(){
  if(metaTab==="rebirth"){
   const g=rebirthGain(),c=mkEl("div","meta-card");
   c.appendChild(mkEl("b","","♻️ REBIRTH"));
-  c.appendChild(mkEl("small","","Needs a score of at least 1,000,000. You lose score, coins, shop upgrades and card bonuses. You keep achievements, chests, Black Market books, skills and Rebirth Coins."));
+  c.appendChild(mkEl("small","","Needs a score of at least 1,000,000. Rebirth resets your run, boss track, chests and achievements. Your permanent rebirth bonus, books, skills and Rebirth Coins remain."));
+  c.appendChild(mkEl("div","","Permanent bonus: +"+permanentRebirthBonusPct+"% player damage and +"+permanentRebirthBonusPct+"% coin gain for life."));
   c.appendChild(mkEl("div","","Rebirth Coins: "+rebirthCoins+" • Rebirths: "+totalRebirths));
   c.appendChild(mkEl("div","",g>0?"Rebirth now to gain "+g+" Rebirth Coin"+(g>1?"s":""):"Score needed: 1,000,000 (now "+fmt(score)+")"));
   const b=mkEl("button","",g>0?"REBIRTH (+"+g+")":"NOT READY");b.disabled=g<=0;b.onclick=doRebirth;c.appendChild(b);body.appendChild(c);
  }else if(metaTab==="skills"){
   const h=mkEl("div","");h.id="cvTreeHost";h.style.cssText="display:flex;flex-direction:column;gap:8px";body.appendChild(h);cvRenderSkillTree();
  }else{
-  [["⏱ Play time",fmtTime(totalPlaySeconds)],["🍪 Current score",fmt(score)],["💰 Lifetime points",fmt(lifetimePoints)],["🪙 Coins",fmt(coins)],["👆 Cookie taps",totalCookieTaps],["💥 Critical hits",totalCriticalHits],["🤖 Auto taps",totalAutoTaps],["⚡ Auto crits",totalAutoCriticalHits],["🔧 Upgrade levels",totalUpgradeLevels],["🛒 Shop purchases",totalShopPurchases],["♻️ Rebirths",totalRebirths],["🔮 Rebirth Coins",rebirthCoins]]
+  [["⏱ Play time",fmtTime(totalPlaySeconds)],["🍪 Current score",fmt(score)],["💰 Lifetime points",fmt(lifetimePoints)],["🪙 Coins",fmt(coins)],["👆 Cookie taps",totalCookieTaps],["💥 Critical hits",totalCriticalHits],["🤖 Auto taps",totalAutoTaps],["⚡ Auto crits",totalAutoCriticalHits],["🔧 Upgrade levels",totalUpgradeLevels],["🛒 Shop purchases",totalShopPurchases],["♻️ Rebirths",totalRebirths],["♾️ Permanent Bonus","+"+permanentRebirthBonusPct+"% damage / coins"],["🔮 Rebirth Coins",rebirthCoins]]
    .forEach(([a,b])=>{const r=mkEl("div","meta-row");r.append(mkEl("span","",a),mkEl("b","",String(b)));body.appendChild(r)});
  }
 }
@@ -2503,13 +2516,19 @@ function buySkill(k){
 }
 function doRebirth(){
  const g=rebirthGain();if(g<=0||isChoosing){playError();return}
- if(!confirm("REBIRTH?\n\nYou lose score, coins, shop upgrades and card bonuses.\nYou keep achievements, chests, Black Market books, skills and Rebirth Coins.\n\nYou will gain "+g+" Rebirth Coin(s)."))return;
- rebirthCoins+=g;totalRebirths++;if(totalRebirths===1){expansionState.skillTreeUnlocked=true;expansionState.skillPoints+=3;}else{expansionState.skillPoints+=1;}
- score=0n;coins=0n;clickPower=1n;autoPower=0n;autoSpeedLevel=0;clickSpeedLevel=0;
+ if(!confirm("REBIRTH?\n\nYour score, coins, shop upgrades, card bonuses, chests, boss progress and achievements will reset.\nYour account, lifetime leaderboard points, inventory, books, skills and Rebirth Coins remain.\n\nYou will gain "+g+" Rebirth Coin(s) and your permanent bonuses increase by +10%."))return;
+ rebirthCoins+=g;totalRebirths++;permanentRebirthBonusPct=totalRebirths*10;if(totalRebirths===1){expansionState.skillTreeUnlocked=true;expansionState.skillPoints+=3;}else{expansionState.skillPoints+=1;}
+ score=0n;coins=0n;normalChests=0;mythicalChests=0;chestQueue=[];currentChestType=null;isChoosing=false;pendingBuff=null;pendingMythBuff=null;
+ clickPower=1n;autoPower=0n;autoSpeedLevel=0;clickSpeedLevel=0;
  critChance=0;critDamage=0n;autoCritChance=0;autoCritDamage=0n;critDamageBonusPercent=0;autoCritDamageBonusPercent=0;coinBonusPercent=0;coinBonusRemainder=0;
  prices={...initialPrices};
  counts={double:0,triple:0,mega:0,auto:0,autoSpeed:0,clickSpeed:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0};
- sinsCount=0;clickReadyAt=0;restartAutoScheduler();update();saveGame(false);renderMeta();playMythical();
+ sinsCount=0;clickReadyAt=0;
+ totalCookieTaps=0;totalCriticalHits=0;totalAutoTaps=0;totalAutoCriticalHits=0;totalUpgradeLevels=0;totalShopPurchases=0;
+ achievementCategories.forEach(category=>{achievementClaimed[category.id]=[];achievementAwaitingContinue[category.id]=false});
+ tapperCloverGuaranteePending=false;humanizeVGuaranteePending=false;automationXGuaranteePending=false;achievementPanelOpen=false;
+ expansionState.boss=null;expansionState.bossKills=0;expansionState.megaKills=0;expansionState.bossDamage="0";expansionState.bossDebuff=null;expansionState.bossDebuffUntil=0;expansionState.nextBossAttack=0;expansionState.challengeWins=0;expansionState.milestoneClaims=[];cvDeb={};
+ restartAutoScheduler();update();renderMeta();renderAchievements();cvRenderCombat();playMythical();
  document.getElementById("message").innerText="♻️ Reborn! +"+g+" Rebirth Coin(s).";
 }
 setInterval(()=>{if(document.visibilityState==="visible"&&document.getElementById("main").style.display!=="none")totalPlaySeconds++},1000);
@@ -2526,6 +2545,7 @@ const apw=autoEff(autoPower);
 let gain=isAutoCrit?(apw*(100n+autoCritBonus())*BigInt(Math.round((100+autoCritDamageBonusPercent)*1000000)))/10000000000n:apw;
 if(isAutoCrit)totalAutoCriticalHits++;
 gain=weakenBig(gain);
+gain=rebirthMultiplierBig(gain);
 gain=gain*BigInt(100+10*skills.auto)/100n;
 gain=multiplyBig(gain,BigInt(Math.max(1,Math.round(cvEquippedMultiplier()*(1+cvSkillRank("auto1")*.05+cvSkillRank("crit1")*.02)*cvDamageMultiplier()*FXa.autoDmg*10000))),10000n);
 if(blackMarketBooks.auto&&blackMarketEnabled.auto)gain*=2n;
@@ -2565,7 +2585,7 @@ const CV_DEB_FX={Blinded:{blur:1,noCrit:1},Charmed:{dmg:.6},Deafened:{cd:1.3,aut
 var cvDeb={};
 function cvFx(){const f={dmg:1,tapDmg:1,autoDmg:1,cd:1,autoCd:1,drain:0,noClick:0,noAuto:0,noCrit:0,noAutoCrit:0,blur:0,miss:0},now=Date.now();for(const c in cvDeb){if(cvDeb[c]<=now){delete cvDeb[c];continue}const e=CV_DEB_FX[c]||{};["dmg","tapDmg","autoDmg","cd","autoCd"].forEach(k=>{if(e[k])f[k]*=e[k]});if(e.drain)f.drain+=e.drain;if(e.miss)f.miss=Math.max(f.miss,e.miss);["noClick","noAuto","noCrit","noAutoCrit","blur"].forEach(k=>{if(e[k])f[k]=1})}return f}
 function cvDebTick(){const f=cvFx(),now=Date.now();if(f.drain>0&&coins>0n){coins-=coins*BigInt(Math.round(f.drain*10))/1000n;update()}const cb=document.getElementById("clickBtn");if(cb)cb.style.filter=f.blur?"blur(7px)":"";let bar=document.getElementById("cvDebBar");if(!bar){bar=document.createElement("div");bar.id="cvDebBar";bar.style.cssText="min-height:18px;font-size:13px;text-align:center;color:#ffb3b3";const w=document.getElementById("cookieBossWrap");if(w)w.appendChild(bar)}let h="";for(const c in cvDeb)h+=c+" "+Math.ceil((cvDeb[c]-now)/1000)+"s   ";bar.textContent=h;if(expansionState.bossDebuff&&!cvDeb[expansionState.bossDebuff])expansionState.bossDebuff=null}
-const CV_WEAPONS=[{id:"wooden_blade",name:"Wooden Blade",rarity:"Common",mult:1.05,desc:"×1.05 player damage"},{id:"hunter_dagger",name:"Hunter Dagger",rarity:"Uncommon",mult:1.12,desc:"×1.12 player damage"},{id:"light_edge",name:"Light Edge",rarity:"Rare",mult:1.2,desc:"×1.20 player damage; light affinity"},{id:"war_axe",name:"War Axe",rarity:"Uncommon",mult:1.1,desc:"×1.10 player damage"},{id:"starter_axe",name:"Starter Axe",rarity:"Common",mult:1,desc:"Login passive: ×1.5 critical damage"}];
+const CV_WEAPONS=[{id:"wooden_blade",name:"Wooden Blade",rarity:"Common",mult:1.05,desc:"×1.05 player damage"},{id:"hunter_dagger",name:"Hunter Dagger",rarity:"Uncommon",mult:1.12,desc:"×1.12 player damage"},{id:"light_edge",name:"Light Edge",rarity:"Rare",mult:1.2,desc:"×1.20 player damage; light affinity"},{id:"war_axe",name:"War Axe",rarity:"Uncommon",mult:1.1,desc:"×1.10 player damage"},{id:"starter_axe",name:"Starter Axe",rarity:"Common",mult:1,desc:"Free starter weapon: +5% tap damage while equipped"}];
 const CV_ARMORS=[{id:"thorn_mail",name:"Thorn Mail",rarity:"Common",resist:["Bleeding","Poisoned","Burning"],desc:"Resists Bleeding, Poisoned and Burning"},{id:"frost_robe",name:"Frost Robe",rarity:"Uncommon",resist:["Frozen","Slowed","Burning"],desc:"Resists Frozen, Slowed and Burning"},{id:"ward_plate",name:"Ward Plate",rarity:"Uncommon",resist:["Stunned","Paralyzed","Petrified"],desc:"Resists Stunned, Paralyzed and Petrified"}];
 const CV_AMULETS=[{id:"oak_charm",name:"Oak Charm",rarity:"Common",resist:["Poisoned"],mult:1.03,desc:"×1.03 damage; resists Poisoned"},{id:"clarity_amulet",name:"Clarity Amulet",rarity:"Uncommon",resist:["Blinded","Charmed","Deafened"],mult:1.05,desc:"×1.05 damage; resists Blinded, Charmed and Deafened"},{id:"warding_amulet",name:"Warding Amulet",rarity:"Uncommon",resist:["Cursed","Frightened","Weakened"],mult:1.02,desc:"×1.02 damage; resists Cursed, Frightened and Weakened"}];
 const CV_SKILLS=[
@@ -2581,15 +2601,15 @@ function cvDamageMultiplier(){let m=cvFx().dmg;if(Date.now()<expansionState.poti
 function hasAnyPlayerBuff(){return critChance>0||autoCritChance>0||coinBonusPercent>0||clickPower>1n||autoPower>0n||Object.values(skills).some(v=>v>0)||Object.values(expansionState.skillNodes).some(v=>v>0)||!!expansionState.equipped.weapon||!!expansionState.equipped.amulet}
 function cvResists(condition){const armor=cvItem(CV_ARMORS,expansionState.equipped.armor),amulet=cvItem(CV_AMULETS,expansionState.equipped.amulet);return !!((armor&&armor.resist.includes(condition))||(amulet&&amulet.resist.includes(condition))||cvSkillRank("guard1")>=5)}
 function cvDebuffMultiplier(){return 1}
-/* ===== BOSS PROGRESSION: bosses appear at FIXED lifetime-point numbers, in a FIXED order ===== */
+/* ===== BOSS PROGRESSION: each rebirth restarts this run-based boss track ===== */
 const CV_BOSS_NUMBERS=[1000n,250000n,500000n,750000n,1000000n];
 const CV_BOSSES=[{n:"Ember Cookie",type:"infernal"},{n:"Frostbite Cookie",type:"frost"},{n:"Hexcrumb Cookie",type:"hexed"},{n:"Venomcrunch Cookie",type:"venomous"},{n:"Mega Cookie Prime",type:"infernal"}];
 function cvNextBossAt(){const k=expansionState.megaKills||0;return k<CV_BOSS_NUMBERS.length?CV_BOSS_NUMBERS[k]:1000000n+250000n*BigInt(k-CV_BOSS_NUMBERS.length+1)}
 /* Your real expected damage per second (tap + auto, crits, books, items, potions) */
 function cvBossDps(){
  const cc=Math.min(100,critChance+skills.sharp+cvSkillRank("crit2")),ac=Math.min(100,autoChanceEff());
- let tap=clickPower*(10000n+BigInt(Math.round(cc*100))*tapCritBonus()/100n)/10000n;
- let au=autoEff(autoPower)*(10000n+BigInt(Math.round(ac*100))*autoCritBonus()/100n)/10000n;
+ let tap=rebirthMultiplierBig(clickPower)*(10000n+BigInt(Math.round(cc*100))*tapCritBonus()/100n)/10000n;
+ let au=rebirthMultiplierBig(autoEff(autoPower))*(10000n+BigInt(Math.round(ac*100))*autoCritBonus()/100n)/10000n;
  if(blackMarketBooks.tap&&blackMarketEnabled.tap)tap*=2n;
  if(blackMarketBooks.auto&&blackMarketEnabled.auto)au*=2n;
  const m=BigInt(Math.max(1,Math.round(cvEquippedMultiplier()*cvDamageMultiplier()*10000)));
@@ -2610,12 +2630,12 @@ function dealBossDamage(gain,source){const b=expansionState.boss;if(!b||!gain||g
 function cvDefeatBoss(){const b=expansionState.boss;expansionState.bossKills++;if(!b.challenge&&!b.special)expansionState.megaKills=(expansionState.megaKills||0)+1;let points=b.challenge?5:1;expansionState.skillPoints+=points;if(b.challenge)expansionState.challengeWins++;normalChests+=b.challenge?5:(b.special?1:2);if(b.special)mythicalChests++;else if(expansionState.bossKills%10===0)mythicalChests++;cvMilestones();document.getElementById("combatInfo").innerText="Victory! +"+points+" Skill Tree Points, "+(b.challenge?5:2)+" Normal Chests"+(expansionState.bossKills%10===0?" and 1 Mythical Chest":"")+".";expansionState.boss=null;cvDeb={};expansionState.bossDebuff=null;expansionState.bossDebuffUntil=0;cvRenderCombat();update();saveGame(false);playLevelUp();document.getElementById("combatModal").style.display="none";showBottomUI();if(normalChests>0)startChestClaim("normal",1)}
 function cvSpawnSpecialEnemy(){if(totalRebirths<5){document.getElementById("combatInfo").innerText="Special enemies unlock at Rebirth 5.";return}const hp=cvBossHPFor(45,0);expansionState.boss={name:"VOID STALKER",hp:hp.toString(),maxHp:hp.toString(),challenge:false,type:"hexed",special:true};cvRenderCombat()}
 function cvChallenge(){const had=!!expansionState.boss;cvSpawnBoss(true);if(!had)closeCombat()}
-function cvRenderCombat(){const host=document.getElementById("combatInfo");const meter=document.getElementById("cookieBossMeter");const b=expansionState.boss;if(!b){if(host)host.innerHTML="No active boss. Next boss: <b>#"+((expansionState.megaKills||0)+1)+" at "+fmt(cvNextBossAt())+" lifetime points</b> (you have "+fmt(lifetimePoints)+").";if(meter){meter.style.display="none";meter.innerHTML=""}return}const hp=big(b.hp),max=big(b.maxHp),pct=max?Number(hp*100n/max):0;if(meter){meter.style.display="block";meter.innerHTML="<b>⚔ "+b.name+"</b><span style=\'float:right\'>"+fmt(hp)+" / "+fmt(max)+" HP</span><div class=\'cv-meter-track\'><div class=\'cv-meter-fill\' style=\'width:"+Math.max(0,Math.min(100,pct))+"%\'></div></div>"}if(!host)return;host.innerHTML='<b>'+b.name+'</b><p>HP: '+fmt(hp)+' / '+fmt(max)+'</p><div style="height:12px;background:#333;border-radius:10px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#ff8b55"></div></div><p>Type: '+b.type+(b.challenge?' · scaled to your damage':'')+'</p><p>Current conditions: '+(Object.keys(cvDeb).length?Object.keys(cvDeb).map(c=>c+" ("+CV_CONDITION_EFFECT[c]+") "+Math.ceil((cvDeb[c]-Date.now())/1000)+"s").join("; "):"None")+'</p><p>Damage dealt: '+fmt(big(expansionState.bossDamage))+'</p>'}
+function cvRenderCombat(){const host=document.getElementById("combatInfo");const meter=document.getElementById("cookieBossMeter");const b=expansionState.boss;if(!b){if(host)host.innerHTML="No active boss. Next boss: <b>#"+((expansionState.megaKills||0)+1)+" at "+fmt(cvNextBossAt())+" run points</b> (you have "+fmt(score)+").";if(meter){meter.style.display="none";meter.innerHTML=""}return}const hp=big(b.hp),max=big(b.maxHp),pct=max?Number(hp*100n/max):0;if(meter){meter.style.display="block";meter.innerHTML="<b>⚔ "+b.name+"</b><span style=\'float:right\'>"+fmt(hp)+" / "+fmt(max)+" HP</span><div class=\'cv-meter-track\'><div class=\'cv-meter-fill\' style=\'width:"+Math.max(0,Math.min(100,pct))+"%\'></div></div>"}if(!host)return;host.innerHTML='<b>'+b.name+'</b><p>HP: '+fmt(hp)+' / '+fmt(max)+'</p><div style="height:12px;background:#333;border-radius:10px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#ff8b55"></div></div><p>Type: '+b.type+(b.challenge?' · scaled to your damage':'')+'</p><p>Current conditions: '+(Object.keys(cvDeb).length?Object.keys(cvDeb).map(c=>c+" ("+CV_CONDITION_EFFECT[c]+") "+Math.ceil((cvDeb[c]-Date.now())/1000)+"s").join("; "):"None")+'</p><p>Damage dealt: '+fmt(big(expansionState.bossDamage))+'</p>'}
 function openCombat(){if(isChoosing)return;document.getElementById("combatModal").style.display="flex";hideBottomUI();cvRenderCombat();playClick()}
 function closeCombat(){document.getElementById("combatModal").style.display="none";showBottomUI()}
 function openDaily(){document.getElementById("dailyModal").style.display="flex";hideBottomUI();cvRenderDaily()}
 function closeDaily(){document.getElementById("dailyModal").style.display="none";showBottomUI()}
-function cvEnsureDaily(){const today=cvToday();if(!expansionState.loginDate){expansionState.loginDate=today;expansionState.missionStart=today;expansionState.missionDay=1;expansionState.axeOwned=true;if(!expansionState.inventory.weapons.includes("starter_axe"))expansionState.inventory.weapons.push("starter_axe");document.getElementById("dailyInfo").innerText="First login reward: Starter Axe unlocked — passive ×1.5 critical damage.";}
+function cvEnsureDaily(){const today=cvToday();if(!expansionState.loginDate){expansionState.loginDate=today;expansionState.missionStart=today;expansionState.missionDay=1;expansionState.axeOwned=true;if(!expansionState.inventory.weapons.includes("starter_axe"))expansionState.inventory.weapons.push("starter_axe");document.getElementById("dailyInfo").innerText="First login reward: Free Starter Axe added to your inventory. Equip it for +5% tap damage.";}
  if(expansionState.axeOwned&&!expansionState.inventory.weapons.includes("starter_axe"))expansionState.inventory.weapons.push("starter_axe");if(expansionState.loginDate!==today){expansionState.dailyTapCount=0;const old=new Date(expansionState.loginDate+"T00:00:00+08:00"),now=new Date(today+"T00:00:00+08:00"),diff=Math.round((now-old)/86400000);expansionState.loginDate=today;expansionState.missionDay=Math.min(7,Math.max(1,expansionState.missionDay+Math.max(1,diff)));}}
 function cvDailyRewards(){return [{name:"50 Click Power",desc:"+50 permanent click power",claim:()=>clickPower+=50n},{name:"Normal Chest",desc:"1 Normal Chest",claim:()=>normalChests++},{name:"Thorn Mail",desc:"Armor resists Bleeding, Poisoned and Burning",claim:()=>{if(!cvHas("thorn_mail","armors"))expansionState.inventory.armors.push("thorn_mail")}},{name:"Oak Charm",desc:"×1.03 damage and Poisoned resistance",claim:()=>{if(!cvHas("oak_charm","amulets"))expansionState.inventory.amulets.push("oak_charm")}},{name:"Small Damage Potion",desc:"1 limited-use damage potion",claim:()=>expansionState.inventory.potions.push("damage_small")},{name:"Normal Chest",desc:"1 Normal Chest",claim:()=>normalChests++},{name:"Normal Chest",desc:"1 Normal Chest",claim:()=>normalChests++}]}
 function cvClaimDaily(){cvEnsureDaily();if(expansionState.weekMissionComplete){if(expansionState.lastDailyClaimDate===cvToday()){document.getElementById("dailyInfo").innerText="Today's chest reward already claimed.";return}normalChests++;expansionState.lastDailyClaimDate=cvToday();document.getElementById("dailyInfo").innerText="Daily completion reward: +1 Normal Chest.";cvRenderDaily();update();saveGame(false);return}const day=Math.min(7,expansionState.missionDay||1);if(expansionState.missionClaims.includes(day)){document.getElementById("dailyInfo").innerText="Today's reward already claimed.";return}const r=cvDailyRewards()[day-1];r.claim();expansionState.missionClaims.push(day);if([1,2,3,4,5,6,7].every(n=>expansionState.missionClaims.includes(n))){expansionState.weekMissionComplete=true;expansionState.lastDailyClaimDate=cvToday();}document.getElementById("dailyInfo").innerText="Claimed Day "+day+": "+r.name+". Complete the daily tap goal to claim the reward.";cvRenderDaily();update();saveGame(false)}
@@ -2684,8 +2704,8 @@ function cvOpenSkillTree(){metaTabSet('skills');document.getElementById("metaMod
 function cvFeatureUI(){const style=document.createElement('style');style.textContent='#combatModal,#dailyModal,#marketsModal{display:none;position:fixed;inset:0;z-index:75;background:#000e;justify-content:center;align-items:center;padding:12px} .cv-box{width:100%;max-width:440px;max-height:92vh;overflow:auto;background:#10131b;border:1px solid #8b6bc7;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}.cv-box button{padding:10px;border-radius:8px;border:1px solid #75649a;background:#28213b;color:white;font-weight:bold}.cv-box button:disabled{opacity:.4}';document.head.appendChild(style);const add=(id,title,content)=>{if(document.getElementById(id))return;const d=document.createElement('div');d.id=id;d.innerHTML='<div class="cv-box"><button style="align-self:flex-end" onclick="'+(id==='combatModal'?'closeCombat()':id==='dailyModal'?'closeDaily()':'closeMarkets()')+'">CLOSE ✕</button><h2>'+title+'</h2>'+content+'</div>';document.body.appendChild(d)};add('combatModal','⚔️ CHALLENGE','<div id="combatInfo"></div><p style="color:#bbb;font-size:13px">Tap the cookie on the main screen to damage the boss. Debuffs from the boss change how you can fight.</p><button onclick="cvChallenge()">CHALLENGE: THE COOKIE GOD</button>');add('dailyModal','📅 DAILY MISSIONS','<div id="dailyInfo"></div><button id="dailyClaimBtn" onclick="cvClaimDaily()">CLAIM DAILY REWARD</button>');add('marketsModal','🏪 TIME-BASED MARKETS','<div id="marketInfo"></div>');}
 function cvSettingsSecret(){if(document.getElementById('mainMenu').style.display==='none'||expansionState.secretUnlocked)return;expansionState.settingsSecretClicks++;if(expansionState.settingsSecretClicks>=7){expansionState.secretUnlocked=true;mythicalChests++;document.getElementById('message').innerText='SECRET ACHIEVEMENT: Hey only the creator know this. +1 Mythical Chest.';alert('NAH, IT\'S NOT DONE!\nSecret Achievement unlocked: Hey only the creator know this.\nReward: 1 Mythical Chest.');update();saveGame(false)}}
 function cvCheckTrophies(){if(expansionState.secretUnlocked&&!expansionState.earnedTitles.includes("Hey only the creator know this")){expansionState.earnedTitles.push("Hey only the creator know this");expansionState.inventory.titles.push("Hey only the creator know this")}if(totalCookieTaps>=1000&&!expansionState.earnedTrophies.includes('Gold Tap Trophy')){expansionState.earnedTrophies.push('Gold Tap Trophy');expansionState.inventory.trophies.push('Gold Tap Trophy')}if(expansionState.manualUnbuffedTaps>=1000&&!expansionState.earnedTitles.includes('The Tapper')){expansionState.earnedTitles.push('The Tapper');expansionState.inventory.titles.push('The Tapper')}}
-function cvMilestones(){const thresholds=[1000n,250000n,500000n,750000n,1000000n];if(!Array.isArray(expansionState.milestoneClaims))expansionState.milestoneClaims=[];thresholds.forEach((x,i)=>{if(lifetimePoints>=x&&!expansionState.milestoneClaims.includes(i)){expansionState.milestoneClaims.push(i);normalChests++;expansionState.skillPoints++;}})}
-function cvTimer(){cvDebTick();if(!expansionState.boss&&lifetimePoints>=cvNextBossAt()&&document.getElementById("main").style.display!=="none"&&!isChoosing)cvSpawnBoss(false);const mb=document.getElementById("blackMarketButton");if(mb)mb.style.display=cvMarketOpen("black")?"block":"none";const marketsBtn=document.getElementById("marketsButton");if(marketsBtn)marketsBtn.style.display=["special","travel","scam"].some(cvMarketOpen)?"block":"none";if(expansionState.boss&&Date.now()>=(expansionState.nextBossAttack||0)){expansionState.nextBossAttack=Date.now()+12000;cvBossAttack()}if(expansionState.bossDebuff&&Date.now()>expansionState.bossDebuffUntil){expansionState.bossDebuff=null;cvRenderCombat()}cvCheckTrophies();if(document.getElementById('marketsModal').style.display==='flex')cvRenderMarkets();if(document.getElementById('dailyModal').style.display==='flex')cvRenderDaily();}
+function cvMilestones(){const thresholds=[1000n,250000n,500000n,750000n,1000000n];if(!Array.isArray(expansionState.milestoneClaims))expansionState.milestoneClaims=[];thresholds.forEach((x,i)=>{if(score>=x&&!expansionState.milestoneClaims.includes(i)){expansionState.milestoneClaims.push(i);normalChests++;expansionState.skillPoints++;}})}
+function cvTimer(){cvDebTick();if(!expansionState.boss&&score>=cvNextBossAt()&&document.getElementById("main").style.display!=="none"&&!isChoosing)cvSpawnBoss(false);const mb=document.getElementById("blackMarketButton");if(mb)mb.style.display=cvMarketOpen("black")?"block":"none";const marketsBtn=document.getElementById("marketsButton");if(marketsBtn)marketsBtn.style.display=["special","travel","scam"].some(cvMarketOpen)?"block":"none";if(expansionState.boss&&Date.now()>=(expansionState.nextBossAttack||0)){expansionState.nextBossAttack=Date.now()+12000;cvBossAttack()}if(expansionState.bossDebuff&&Date.now()>expansionState.bossDebuffUntil){expansionState.bossDebuff=null;cvRenderCombat()}cvCheckTrophies();if(document.getElementById('marketsModal').style.display==='flex')cvRenderMarkets();if(document.getElementById('dailyModal').style.display==='flex')cvRenderDaily();}
 cvFeatureUI();cvEnsureDaily();
 const settingsOriginal=document.querySelector('#menuBottomButtons button[onclick="openSettings()"]');if(settingsOriginal){const old=settingsOriginal.onclick;settingsOriginal.addEventListener('click',cvSettingsSecret)}
 cvTimer();setInterval(cvTimer,1000);
