@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COOKIE VOID V12.6 — Playable Characters</title>
+<title>COOKIE VOID V12.10 — Mobile UI & Character Portrait Fix</title>
 
 <style>
 *{box-sizing:border-box}
@@ -558,6 +558,58 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 #cvCharacterSkillBtn:disabled{opacity:.45}
 @media(max-width:420px){.character-select-grid{grid-template-columns:1fr 1fr}.character-choice img{height:112px}.character-choice{font-size:12px;padding:8px}}
 
+
+
+/* V12.10 — MOBILE CHARACTER PROFILE + RESPONSIVE UI */
+@media(max-width:600px){
+  #main{width:100%;max-width:100%;padding:14px 10px calc(104px + env(safe-area-inset-bottom));gap:10px}
+  #main>h1{font-size:clamp(19px,5.5vw,27px);letter-spacing:2px;line-height:1.2;margin:4px 48px 0 0;width:calc(100% - 48px);text-align:center}
+  #journeyIdentity{font-size:10px!important;padding:0 48px 0 4px}
+  #gameSettingsBtn{top:max(8px,env(safe-area-inset-top));right:9px;width:42px;height:42px}
+  #characterVitals{position:fixed;top:58px;right:9px;z-index:17;width:min(174px,47vw);max-height:min(205px,32vh);overflow-y:auto;overscroll-behavior:contain;padding:8px;gap:5px;border-radius:9px;box-shadow:0 5px 18px #000b;background:rgba(12,25,15,.97)}
+  #cvCharacterPortrait{width:40px!important;height:40px!important}
+  #cvCharacterName{font-size:11px}
+  #cvCharacterStats{font-size:9px!important;line-height:1.25}
+  #characterVitals .cv-vital-line{font-size:10px;gap:4px}
+  #characterVitals .cv-vital-track{height:6px}
+  #cvCharacterPassive{display:none}
+  #cvCharacterSkillBtn,#cvTreeStaminaBtn{font-size:9px;padding:7px 5px;line-height:1.25}
+  #characterVitals + .glass{margin-top:145px}
+  .glass{padding:10px;border-radius:9px;gap:4px}
+  #score{font-size:clamp(23px,7vw,32px)}
+  #coins{font-size:clamp(18px,5vw,23px)}
+  #power,#critInfo,#autoCritInfo,#chestInfo{font-size:clamp(12px,3.8vw,16px);overflow-wrap:anywhere}
+  #gameArea{min-height:clamp(150px,25vh,220px)}
+  #clickBtn{font-size:clamp(64px,19vw,84px);padding:14px}
+  #bottomBar{width:calc(100% - 10px);max-width:none;left:5px;right:5px;bottom:max(5px,env(safe-area-inset-bottom));gap:5px;padding:6px}
+  #bottomBar .bottomBtn{min-width:72px;min-height:46px;padding:7px 8px;font-size:10px;white-space:normal}
+  .character-select-panel{width:100%;max-width:480px;max-height:calc(100dvh - 18px);padding:12px;border-radius:12px}
+  .character-select-panel h2{font-size:17px;line-height:1.25}
+  .character-select-panel>p{font-size:11px!important}
+  .character-select-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .character-choice{min-height:132px;padding:7px;font-size:11px;border-radius:9px}
+  .character-choice img{height:82px;max-width:100%;object-fit:contain;margin-bottom:5px}
+  .character-choice small{font-size:10px;margin-top:3px}
+  #updateLogModal{padding:8px!important}
+  #updateLogModal .modal-box{max-height:calc(100dvh - 16px);padding:14px!important}
+  #gameOverModal{padding:10px!important}
+  #gameOverModal>div{max-height:calc(100dvh - 20px);overflow-y:auto;padding:20px 14px!important}
+}
+@media(max-width:360px){
+  #main{padding-left:8px;padding-right:8px}
+  #characterVitals{width:158px;right:7px;padding:7px}
+  #characterVitals + .glass{margin-top:140px}
+  #main>h1{font-size:18px;letter-spacing:1px}
+  .character-choice img{height:72px}
+  .character-choice{min-height:120px}
+}
+@media(max-height:520px) and (max-width:900px){
+  #characterVitals{max-height:34vh;top:54px}
+  #characterVitals + .glass{margin-top:125px}
+  #gameArea{min-height:120px}
+  #main{gap:7px}
+}
+
 </style>
 </head>
 
@@ -566,7 +618,7 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 
 <div id="mainMenu">
 <h1>✦ COOKIE VOID ✦</h1>
-<div class="menu-version">V12.6 · PLAYABLE CHARACTERS</div>
+<div class="menu-version">V12.10 · MOBILE UI & CHARACTER FIX</div>
 <div id="onlinePlayerCount" style="color:#aaa;font-size:13px">◎ Registered players: …</div>
 <div id="accountStatusMenu" style="color:#c9aaff;font-size:13px;text-align:center">Not signed in</div>
 <button class="menu-btn" id="playMenuBtn" type="button" data-menu-action="play">▶ PLAY</button>
@@ -784,6 +836,7 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 </div>
 <div class="shop"><b>Double Tap</b><br><span id="desc1">Each click = +1</span><br>Owned: <span id="count1">0</span><br>Cost: <span id="price1">50</span> Coins<br><button onclick="buy('double')">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop" style="border-color:#75d68b"><b>♥ HEALTH</b><br><span>Increase your character's maximum HP by +10. Character base stats stay unchanged.</span><br>Owned: <span id="countHealth">0</span><br>Cost: <span id="priceHealth">1,000</span> Coins<br><button onclick="buyHealth()">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop" style="border-color:#75d68b;background:rgba(117,214,139,.08)"><b>✚ HEALTH REGENERATION</b><br><span id="descHealthRegen">Restore 1 HP per second. Upgrade up to 5 HP per second. Does not affect Tree Guy.</span><br>Level: <span id="countHealthRegen">1 / 5</span><br>Cost: <span id="priceHealthRegen">5,000</span> Coins<br><button id="buyHealthRegenBtn" onclick="buyHealthRegen()">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop"><b>Triple Tap</b><br><span id="desc2">Each click = +4</span><br>Owned: <span id="count2">0</span><br>Cost: <span id="price2">150</span> Coins<br><button onclick="buy('triple')">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop"><b>Mega Tap</b><br><span id="desc3">Each click = +10</span><br>Owned: <span id="count3">0</span><br>Cost: <span id="price3">500</span> Coins<br><button onclick="buy('mega')">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop" style="border-color:#00e5ff"><b>◎ CRIT CHANCE</b><br><span id="descCritChance">+0.1% Crit Chance</span><br>Owned: <span id="countCritChance">0</span><br>Cost: <span id="priceCritChance">100</span> Coins<br><button onclick="buyCritChance()">BUY x<span class="buyLabel">1</span></button></div>
@@ -848,10 +901,10 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
   <p style="text-align:center;color:#b9c8ad;font-size:13px;line-height:1.45">Each character has different base statistics, abilities, and progression paths. Your choice is saved with your journey.</p>
   <div class="character-select-grid" id="characterSelectGrid">
    <button class="character-choice" type="button" onclick="choosePlayableCharacter('orange')"><img src="Kil.png" alt="Normal Dude"><b>Normal Dude</b><small>Balanced</small></button>
-   <button class="character-choice" type="button" onclick="choosePlayableCharacter('buff')"><img src="Kai.png" alt="Buff Humanoid"><b>Buff Humanoid</b><small>Tank / Click</small></button>
+   <button class="character-choice" type="button" onclick="choosePlayableCharacter('buff')"><img src="kai.png" alt="Buff Humanoid"><b>Buff Humanoid</b><small>Tank / Click</small></button>
    <button class="character-choice" type="button" onclick="choosePlayableCharacter('rock')"><img src="Rock.png" alt="Big Rock"><b>Big Rock</b><small>Heavy damage</small></button>
-   <button class="character-choice" type="button" onclick="choosePlayableCharacter('robot')"><img src="Bot.png" alt="Plunker"><b>Plunker</b><small>Automation</small></button>
-   <button class="character-choice" type="button" onclick="choosePlayableCharacter('tree')"><img src="Tree.png" alt="Tree Guy"><b>Tree Guy</b><small>Regeneration</small></button>
+   <button class="character-choice" type="button" onclick="choosePlayableCharacter('robot')"><img src="bot.png" alt="Plunker"><b>Plunker</b><small>Automation</small></button>
+   <button class="character-choice" type="button" onclick="choosePlayableCharacter('tree')"><img src="tree.png" alt="Tree Guy"><b>Tree Guy</b><small>Regeneration</small></button>
   </div>
   <p id="characterSelectMessage" style="min-height:18px;text-align:center;color:#ffe16b;font-size:12px"></p>
  </div>
@@ -860,8 +913,29 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <div id="updateLogModal" role="dialog" aria-modal="true" aria-labelledby="updateLogTitle" style="display:none;position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.94);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:14px">
  <div class="modal-box" style="width:100%;max-width:620px;max-height:90vh;overflow-y:auto;border:1px solid #a8c58c;background:linear-gradient(150deg,#17251a,#080d09);">
   <button class="closeBtn" type="button" onclick="closeUpdateLog()">X</button>
-  <h2 id="updateLogTitle" style="text-align:center;color:#e7efcf;margin:4px 30px 0 0">COOKIE VOID — V12.5 UPDATE LOG</h2>
-  <p style="text-align:center;color:#b8ce9b;margin:0">BETTER UI & OTHER IMPROVEMENTS</p>
+  <h2 id="updateLogTitle" style="text-align:center;color:#e7efcf;margin:4px 30px 0 0">COOKIE VOID — V12.12 UPDATE LOG</h2>
+  <p style="text-align:center;color:#b8ce9b;margin:0">HEALTH REGENERATION & SHOP CAP</p>
+  <div style="border:1px solid #a8c58c;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
+   <b style="color:#e7efcf">12.12 — Health Regeneration Shop Upgrade</b><small style="display:block;color:#aab89f;margin-top:3px">December 16, 2026</small>
+   <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
+    <li>Added a shop upgrade that increases natural healing from 1 to a maximum of 5 HP per second.</li>
+    <li>Supports x1, x10, and x100 buying, but purchases are automatically limited to the remaining levels.</li>
+    <li>The purchase button and price display MAX when the upgrade reaches its cap.</li>
+    <li>Tree Guy is excluded because Photosynthesis remains the only healing method for that character.</li>
+   </ul>
+  </div>
+  <div style="border:1px solid #a8c58c;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
+   <b style="color:#e7efcf">12.10 — Mobile UI & Character Portrait Fix</b><small style="display:block;color:#aab89f;margin-top:3px">December 16, 2026</small>
+   <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
+    <li>Corrected character portrait filenames to match the exact capitalization in the game folder: kai.png, bot.png, and tree.png.</li>
+    <li>Moved the playable-character profile into a compact panel directly below the Settings button on mobile.</li>
+    <li>Added a full combat pause while the player is in menus, settings, shops, inventory, upgrades, or other blocking panels; boss attacks, debuffs, regeneration, and auto-taps resume with their remaining time.</li>
+    <li>Fixed Game Over persistence when returning to the main menu: defeat state is saved, the overlay is restored on the next Play, and the player can retry from the recorded wave.</li>
+    <li>Reduced portrait, text, and panel spacing on phones while keeping HP, stamina, and character skills accessible.</li>
+    <li>Improved the character-selection grid, touch targets, and modal scrolling for small screens.</li>
+    <li>Adjusted the gameplay header and spacing to prevent the character profile from covering the main status panel.</li>
+   </ul>
+  </div>
   <div style="border:1px solid #a8c58c;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
    <b style="color:#e7efcf">12.6 — Playable Characters</b><small style="display:block;color:#aab89f;margin-top:3px">December 16, 2026</small>
    <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
@@ -1095,7 +1169,7 @@ let expansionState={
  equipped:{weapon:null,armor:null,amulet:null},
  cardStacks:{},bossKills:0,bossSlayerKills:0,bossDamage:"0",discoveredEnemies:[],cardRewardsEarned:0,potionUses:0,enemyFieldGuide:false,boss:null,bossDebuff:null,bossDebuffUntil:0,bossDebuffPending:null,
  specialEnemyKills:0,challengeWins:0,axeOwned:false,loginDate:"",missionStart:"",missionDay:0,missionClaims:[],weekMissionComplete:false,
- wave:1,bossReady:false,healthBonus:0,gameOver:false,retryWave:1,
+ wave:1,bossReady:false,healthBonus:0,healthRegenLevel:0,gameOver:false,retryWave:1,
  totalMarketPurchases:0,equipmentActions:0,secretUnlocked:false,settingsSecretClicks:0,manualUnbuffedTaps:0,earnedTrophies:[],earnedTitles:[],potionsActiveUntil:0,potionDamagePct:0,potionCritPct:0,potionBossPct:0,lastDailyClaimDate:"",milestoneClaims:[]
 };
 function weakenBig(v){if(sinsCount<=0||v<=0n)return v;const r=v>>BigInt(sinsCount);return r<1n?1n:r}
@@ -1111,10 +1185,10 @@ let owner=null,forceCloud=false,lastCloudSave=0;
 /* PLAYABLE CHARACTERS — selected in the first-journey setup and stored in DISCOVERY_KEY. */
 const CV_PLAYABLE_CHARACTERS={
  orange:{id:"orange",name:"Normal Dude",image:"Kil.png",hp:75,stamina:100,click:1,auto:1,clickCritChance:1,clickCritDamage:1,autoCritChance:1,autoCritDamage:1,passive:"Block: 10% less damage from normal enemies.",weakness:"Blindness: boss-applied Blindness lasts 5 seconds and incoming damage is ×1.5.",paths:["Path of the Swift","Path of the Slayer"]},
- buff:{id:"buff",name:"Buff Humanoid",image:"Kai.png",hp:150,stamina:25,click:2,auto:.5,clickCritChance:1,clickCritDamage:1,autoCritChance:.5,autoCritDamage:.5,passive:"Unbreakable: 50% damage reduction with no debuffs; 0% with ordinary debuffs; -20% against Burn, Frozen, and physical-stat-reducing debuffs.",weakness:"Slow Reflexes: initially 50% miss chance against nimble enemies; actual chance depends on enemy speed and dodging.",paths:["Path of the Tank","Path of the Knight"]},
+ buff:{id:"buff",name:"Buff Humanoid",image:"kai.png",hp:150,stamina:25,click:2,auto:.5,clickCritChance:1,clickCritDamage:1,autoCritChance:.5,autoCritDamage:.5,passive:"Unbreakable: 50% damage reduction with no debuffs; 0% with ordinary debuffs; -20% against Burn, Frozen, and physical-stat-reducing debuffs.",weakness:"Slow Reflexes: initially 50% miss chance against nimble enemies; actual chance depends on enemy speed and dodging.",paths:["Path of the Tank","Path of the Knight"]},
  rock:{id:"rock",name:"Big Rock",image:"Rock.png",hp:300,stamina:0,click:5,auto:1,clickCritChance:1,clickCritDamage:1,autoCritChance:1,autoCritDamage:1,passive:"Crushing Charge: charged attacks gain +50%; reduces incoming damage by 30%.",weakness:"Bosses deal ×2 damage; can attack once every other enemy/boss turn; each attack costs 5% current HP, stopping at 1 HP.",paths:["Path of Rock","Path of Concrete"]},
- robot:{id:"robot",name:"Plunker",image:"Bot.png",hp:50,stamina:150,click:.5,auto:5,clickCritChance:.5,clickCritDamage:.5,autoCritChance:5,autoCritDamage:5,passive:"Built-in Automation: starts with Auto Skill; auto attacks are stamina-based and receive ×5 auto strength and critical stats.",weakness:"Automation Dependency: auto-related debuffs last twice as long; incoming damage multiplier concept ranges from ×0 to ×20 and still needs its formula.",paths:["Path of Automations","Path of Knowledge"]},
- tree:{id:"tree",name:"Tree Guy",image:"Tree.png",hp:200,stamina:35,click:.7,auto:.7,clickCritChance:.7,clickCritDamage:.7,autoCritChance:.7,autoCritDamage:.7,passive:"Natural Vulnerability: Burn damage ×2, faster interval, lasts 5 seconds; Burn blocks coin earnings from affected damage. Cannot use ordinary healing.",weakness:"Burn is especially dangerous. Photosynthesis is the only healing method.",paths:["Path of Wise","Path of Living Tree"]}
+ robot:{id:"robot",name:"Plunker",image:"bot.png",hp:50,stamina:150,click:.5,auto:5,clickCritChance:.5,clickCritDamage:.5,autoCritChance:5,autoCritDamage:5,passive:"Built-in Automation: starts with Auto Skill; auto attacks are stamina-based and receive ×5 auto strength and critical stats.",weakness:"Automation Dependency: auto-related debuffs last twice as long; incoming damage multiplier concept ranges from ×0 to ×20 and still needs its formula.",paths:["Path of Automations","Path of Knowledge"]},
+ tree:{id:"tree",name:"Tree Guy",image:"tree.png",hp:200,stamina:35,click:.7,auto:.7,clickCritChance:.7,clickCritDamage:.7,autoCritChance:.7,autoCritDamage:.7,passive:"Natural Vulnerability: Burn damage ×2, faster interval, lasts 5 seconds; Burn blocks coin earnings from affected damage. Cannot use ordinary healing.",weakness:"Burn is especially dangerous. Photosynthesis is the only healing method.",paths:["Path of Wise","Path of Living Tree"]}
 };
 function cvDiscoveryData(){try{return JSON.parse(localStorage.getItem(DISCOVERY_KEY)||"null")}catch(e){return null}}
 function cvSelectedCharacter(){const d=cvDiscoveryData();return CV_PLAYABLE_CHARACTERS[d?.playableCharacter]||null}
@@ -1173,8 +1247,12 @@ function cvCharacterTick(){
  const staminaSteps=Math.floor(Math.max(0,now-(Number(v.lastStaminaRegenAt)||now))/3000);
  if(staminaSteps>0){v.lastStaminaRegenAt=(Number(v.lastStaminaRegenAt)||now)+staminaSteps*3000;if(v.stamina<maxStamina)v.stamina=Math.min(maxStamina,v.stamina+staminaSteps);}
  /* Natural HP regeneration applies to the four non-tree characters. Tree Guy must use Photosynthesis. */
- const healthSteps=Math.floor(Math.max(0,now-(Number(v.lastHealthRegenAt)||now))/2000);
- if(healthSteps>0){v.lastHealthRegenAt=(Number(v.lastHealthRegenAt)||now)+healthSteps*2000;if(c.id!=="tree"&&v.hp<cvCharacterMaxHealth()&&!expansionState.gameOver)v.hp=Math.min(cvCharacterMaxHealth(),v.hp+healthSteps);}
+ const healthSteps=Math.floor(Math.max(0,now-(Number(v.lastHealthRegenAt)||now))/1000);
+ if(healthSteps>0){
+  v.lastHealthRegenAt=(Number(v.lastHealthRegenAt)||now)+healthSteps*1000;
+  const regenPerSecond=Math.max(1,Math.min(5,1+Math.floor(Number(expansionState.healthRegenLevel)||0)));
+  if(c.id!=="tree"&&v.hp<cvCharacterMaxHealth()&&!expansionState.gameOver)v.hp=Math.min(cvCharacterMaxHealth(),v.hp+regenPerSecond*healthSteps);
+ }
  if(c.id==="tree"&&now<v.photosynthesisUntil&&v.hp<cvCharacterMaxHealth()&&!expansionState.gameOver){
   const photoSteps=Math.floor(Math.max(0,now-(Number(v.lastPhotoTick)||now))/1000);
   if(photoSteps>0){v.hp=Math.min(cvCharacterMaxHealth(),v.hp+5*photoSteps);v.lastPhotoTick=(Number(v.lastPhotoTick)||now)+photoSteps*1000;}
@@ -1390,12 +1468,12 @@ const WEEK_BASE_KEY="cookieVoidWeekBase_v1";
 const initialPrices={
 double:50n,triple:150n,mega:500n,auto:300n,
 critChance:100n,critDmg:150n,
-autoCritChance:500000n,autoCritDmg:500000n,autoSpeed:100000n,health:1000n
+autoCritChance:500000n,autoCritDmg:500000n,autoSpeed:100000n,health:1000n,healthRegen:5000n
 };
 let prices={...initialPrices};
 let counts={
 double:0,triple:0,mega:0,auto:0,
-critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0,autoSpeed:0,health:0
+critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0,autoSpeed:0,health:0,healthRegen:0
 };
 let powerUps={double:1n,triple:4n,mega:10n};
 
@@ -1747,18 +1825,21 @@ function beginGameplay(){
  if(expansionState.boss&&Number(expansionState.bossKills||0)===0&&!expansionState.boss.isBoss&&!expansionState.boss.challenge){expansionState.boss.hp="50";expansionState.boss.maxHp="50";}
  const settingsIcon=document.getElementById("gameSettingsBtn");if(settingsIcon)settingsIcon.style.display="flex";
  update();cvInitVitals(false);cvRenderVitals();
+ const savedGameOver=document.getElementById("gameOverModal");if(savedGameOver)savedGameOver.style.display=expansionState.gameOver?"flex":"none";
  try{const d=JSON.parse(localStorage.getItem(DISCOVERY_KEY)||"null");const identity=document.getElementById("journeyIdentity");if(identity){identity.textContent=d&&d.character?((CV_PLAYABLE_CHARACTERS[d.playableCharacter]?.name||"No playable character")+" · "+d.character.name+" · "+d.placeName+" · "+d.cookieName):"";identity.style.display=d&&d.character?"block":"none"}}catch(e){}
  try{const cracked=hasCrackedCookie();const hint=document.getElementById("chargeHint"),bar=document.getElementById("cdWrap");if(hint)hint.textContent=cracked?"CRACKED COOKIE PASSIVE: Hold to charge up to ×4; charged attacks gain +25% damage. Skill Tree upgrades adjust charge time between 2 and 8 seconds and increase charged damage.":"Tap the discovered cookie to attack. Find a Cracked Cookie to unlock charged attacks.";if(bar)bar.style.display=cracked?"block":"none"}catch(e){}
- try{cvRenderCombat();if(!expansionState.boss)cvSpawnBoss(false)}catch(error){console.warn("Combat panel could not refresh:",error)}
+ try{cvRenderCombat();if(!expansionState.gameOver&&!expansionState.boss)cvSpawnBoss(false)}catch(error){console.warn("Combat panel could not refresh:",error)}
  playClick();
 }
 function returnToMenu(){
 if(isChoosing)return;
+if(expansionState.gameOver)saveGame(false);
 document.getElementById("main").style.display="none";
 const settingsIcon=document.getElementById("gameSettingsBtn");if(settingsIcon)settingsIcon.style.display="none";
 document.getElementById("bottomBar").style.display="none";
 document.getElementById("chestNotif").style.display="none";
 document.getElementById("mainMenu").style.display="flex";
+const gameOverOverlay=document.getElementById("gameOverModal");if(gameOverOverlay)gameOverOverlay.style.display="none";
 playClick();
 }
 
@@ -2639,6 +2720,16 @@ document.getElementById("priceCritDmg").innerText=fmt(getTotalCost(prices.critDm
 document.getElementById("priceAutoCritChance").innerText=fmt(getTotalCost(prices.autoCritChance));
 document.getElementById("priceAutoCritDmg").innerText=fmt(getTotalCost(prices.autoCritDmg));
 const hpPrice=document.getElementById("priceHealth"),hpCount=document.getElementById("countHealth");if(hpPrice)hpPrice.innerText=fmt(getTotalCost(prices.health));if(hpCount)hpCount.innerText=Math.floor((Number(expansionState.healthBonus)||0)/10);
+const regenLevel=Math.max(0,Math.min(4,Math.floor(Number(expansionState.healthRegenLevel)||0)));
+const regenPrice=document.getElementById("priceHealthRegen"),regenCount=document.getElementById("countHealthRegen"),regenDesc=document.getElementById("descHealthRegen"),regenBtn=document.getElementById("buyHealthRegenBtn");
+if(regenCount)regenCount.innerText=(regenLevel+1)+" / 5";
+if(regenDesc)regenDesc.innerText="Restore "+(regenLevel+1)+" HP per second. Upgrade up to 5 HP per second. Does not affect Tree Guy.";
+if(regenLevel>=4){if(regenPrice)regenPrice.innerText="MAX";if(regenBtn){regenBtn.disabled=true;regenBtn.textContent="MAX";}}
+else{
+ const oldAmount=buyAmount;buyAmount=Math.min(oldAmount,4-regenLevel);const regenCost=getTotalCost(prices.healthRegen);buyAmount=oldAmount;
+ if(regenPrice)regenPrice.innerText=fmt(regenCost);
+ if(regenBtn){regenBtn.disabled=false;regenBtn.innerHTML='BUY x<span class="buyLabel">'+Math.min(oldAmount,4-regenLevel)+'</span>';}
+}
 
 /* Auto Speed: price respects the 14-level cap and shows MAX when finished */
 const speedAvail=Math.min(buyAmount,60-autoSpeedLevel);
@@ -2746,6 +2837,19 @@ function buyHealth(){
  for(let i=0;i<buyAmount;i++){expansionState.healthBonus=(Number(expansionState.healthBonus)||0)+10;prices.health=cvGrowPrice(prices.health);counts.health=(counts.health||0)+1;}
  if(c){const v=cvVitals();v.hp=Math.min(cvCharacterMaxHealth(),Number(v.hp||0)+10*buyAmount);}
  recordShopPurchase(buyAmount);playBuy();document.getElementById("message").innerText="Maximum HP increased by +"+(10*buyAmount)+". Character base stats are unchanged.";update();saveGame(false);
+}
+function buyHealthRegen(){
+ const current=Math.max(0,Math.min(4,Math.floor(Number(expansionState.healthRegenLevel)||0)));
+ const available=Math.min(buyAmount,4-current);
+ if(available<=0){playError();update();return;}
+ const oldAmount=buyAmount;buyAmount=available;const totalCost=getTotalCost(prices.healthRegen);buyAmount=oldAmount;
+ if(coins<totalCost){playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins for health regeneration!";return;}
+ coins-=totalCost;expansionState.healthRegenLevel=current+available;
+ for(let i=0;i<available;i++){prices.healthRegen=cvGrowPrice(prices.healthRegen);counts.healthRegen=(counts.healthRegen||0)+1;}
+ const c=cvSelectedCharacter();if(c&&c.id!=="tree"){const v=cvVitals();v.hp=Math.min(cvCharacterMaxHealth(),Number(v.hp)||0)+(0);}
+ recordShopPurchase(available);playBuy();
+ document.getElementById("message").innerText="Health regeneration increased to "+(1+expansionState.healthRegenLevel)+" HP per second.";
+ update();saveGame(false);
 }
 function buyCritChance(){
 let totalCost=getTotalCost(prices.critChance);
@@ -2960,7 +3064,7 @@ achievementPanelOpen=false;
 document.getElementById("achievementModal").style.display="none";
 
 prices={...initialPrices};
-counts={double:0,triple:0,mega:0,auto:0,autoSpeed:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0};
+counts={double:0,triple:0,mega:0,auto:0,autoSpeed:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0,healthRegen:0};
 chestQueue=[];currentChestType=null;isChoosing=false;pendingBuff=null;pendingMythBuff=null;
 
 localStorage.removeItem(SAVE_KEY);
@@ -3050,7 +3154,7 @@ function doRebirth(){
  clickPower=1n;autoPower=0n;autoSpeedLevel=0;
  critChance=0;critDamage=0n;autoCritChance=0;autoCritDamage=0n;critDamageBonusPercent=0;autoCritDamageBonusPercent=0;coinBonusPercent=0;coinBonusRemainder=0;
  prices={...initialPrices};
- counts={double:0,triple:0,mega:0,auto:0,autoSpeed:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0};
+ counts={double:0,triple:0,mega:0,auto:0,autoSpeed:0,critChance:0,critDmg:0,autoCritChance:0,autoCritDmg:0,healthRegen:0};
  sinsCount=0;clickReadyAt=0;
  totalCookieTaps=0;totalCriticalHits=0;totalAutoTaps=0;totalAutoCriticalHits=0;totalUpgradeLevels=0;totalShopPurchases=0;
  achievementCategories.forEach(category=>{achievementClaimed[category.id]=[];achievementAwaitingContinue[category.id]=false});
@@ -3067,6 +3171,7 @@ setInterval(()=>{if(document.visibilityState==="visible"&&document.getElementByI
 function autoBaseMs(){return Math.max(4000,10000-autoSpeedLevel*100)}
 function autoIntervalMs(){return Math.round(autoBaseMs()*cvFx().autoCd)}
 function performAutoTap(){
+if(cvCombatPaused())return;
 const vitals=cvVitals();if(cvSelectedCharacter()&&Number(vitals.hp)<=0)return;
 const FXa=cvFx();if(autoPower<=0n||FXa.noAuto)return;
 totalAutoTaps++;
@@ -3091,7 +3196,7 @@ function scheduleAutoTap(){
 if(autoTimer!==null)clearTimeout(autoTimer);
 autoTimer=setTimeout(()=>{
 autoTimer=null;
-if(isChoosing){scheduleAutoTap();return}
+if(isChoosing||cvCombatPaused()){autoTimer=setTimeout(()=>{autoTimer=null;scheduleAutoTap()},1000);return}
 if(autoPower<=0n){scheduleAutoTap();return}
 performAutoTap();
 scheduleAutoTap();
@@ -3264,7 +3369,7 @@ function cvRetryFromWave(){
  const c=cvSelectedCharacter();if(!c)return;
  const v=cvVitals();expansionState.wave=Math.max(1,Math.min(7,Number(expansionState.retryWave)||1));expansionState.bossReady=false;expansionState.gameOver=false;
  v.hp=cvCharacterMaxHealth();v.stamina=cvCharacterMaxStamina();v.lastHealthRegenAt=Date.now();v.lastStaminaRegenAt=Date.now();
- expansionState.boss=null;expansionState.bossDebuff=null;expansionState.bossDebuffPending=null;cvDeb={};
+ expansionState.boss=null;expansionState.bossDebuff=null;expansionState.bossDebuffPending=null;cvDeb={};cvPauseStartedAt=null;
  const modal=document.getElementById("gameOverModal");if(modal)modal.style.display="none";
  cvSpawnBoss(false);cvRenderVitals();update();saveGame(false);
 }
@@ -3401,7 +3506,18 @@ function cvFeatureUI(){const style=document.createElement('style');style.textCon
 function cvSettingsSecret(){if(document.getElementById('mainMenu').style.display==='none'||expansionState.secretUnlocked)return;expansionState.settingsSecretClicks++;if(expansionState.settingsSecretClicks>=7){expansionState.secretUnlocked=true;addEarnedCoins(5000n);score+=1000n;lifetimePoints+=1000n;document.getElementById('message').innerText='SECRET ACHIEVEMENT: Hey only the creator know this. +5,000 Coins and +1,000 Points.';alert('SECRET ACHIEVEMENT unlocked: Hey only the creator know this.\nReward: 5,000 Coins and 1,000 Points.');update();saveGame(false)}}
 function cvCheckTrophies(){if(expansionState.secretUnlocked&&!expansionState.earnedTitles.includes("Hey only the creator know this")){expansionState.earnedTitles.push("Hey only the creator know this");expansionState.inventory.titles.push("Hey only the creator know this")}if(totalCookieTaps>=1000&&!expansionState.earnedTrophies.includes('Gold Tap Trophy')){expansionState.earnedTrophies.push('Gold Tap Trophy');expansionState.inventory.trophies.push('Gold Tap Trophy')}if(expansionState.manualUnbuffedTaps>=1000&&!expansionState.earnedTitles.includes('The Tapper')){expansionState.earnedTitles.push('The Tapper');expansionState.inventory.titles.push('The Tapper')}}
 function cvMilestones(){const thresholds=[1000n,250000n,500000n,750000n,1000000n];if(!Array.isArray(expansionState.milestoneClaims))expansionState.milestoneClaims=[];thresholds.forEach((x,i)=>{if(score>=x&&!expansionState.milestoneClaims.includes(i)){expansionState.milestoneClaims.push(i);normalChests++;expansionState.skillPoints++;}})}
-function cvTimer(){if(expansionState.gameOver){const gm=document.getElementById("gameOverModal");if(gm)gm.style.display="flex";return;}cvDebTick();cvApplyPendingDebuff();cvCharacterTick();if(!expansionState.boss&&document.getElementById("main").style.display!=="none"&&!isChoosing)cvSpawnBoss(false);const mb=document.getElementById("blackMarketButton");if(mb)mb.style.display=cvMarketOpen("black")?"flex":"none";const marketsBtn=document.getElementById("marketsButton");if(marketsBtn)marketsBtn.style.display=["special","travel","scam"].some(cvMarketOpen)?"block":"none";if(expansionState.boss&&Date.now()>=(expansionState.nextBossAttack||0)){expansionState.nextBossAttack=Date.now()+12000;cvBossAttack()}if(expansionState.bossDebuff&&Date.now()>expansionState.bossDebuffUntil){expansionState.bossDebuff=null;cvRenderCombat()}cvCheckTrophies();if(document.getElementById('marketsModal').style.display==='flex')cvRenderMarkets();if(document.getElementById('dailyModal').style.display==='flex')cvRenderDaily();}
+let cvPauseStartedAt=null;
+function cvCombatPaused(){
+ const main=document.getElementById("main"),menu=document.getElementById("mainMenu");
+ if(document.visibilityState!=="visible"||!main||main.style.display==="none"||!menu||menu.style.display!=="none"||expansionState.gameOver||isChoosing)return true;
+ const blockingIds=["settingsModal","shopModal","metaModal","inventoryModal","blackMarketModal","chestModal","mythicalModal","choiceModal","achievementModal","leaderboardModal","accountModal","updateLogModal","enemyBookModal","combatModal","dailyModal","marketsModal","storyModal","discoveryModal","characterSelectModal","gameOverModal"];
+ return blockingIds.some(id=>{const el=document.getElementById(id);return !!el&&getComputedStyle(el).display!=="none";});
+}
+function cvTimer(){
+ const paused=cvCombatPaused();
+ if(paused){if(cvPauseStartedAt===null)cvPauseStartedAt=Date.now();if(expansionState.gameOver){const gm=document.getElementById("gameOverModal"),main=document.getElementById("main"),menu=document.getElementById("mainMenu");if(gm&&main&&main.style.display!=="none"&&menu&&menu.style.display==="none")gm.style.display="flex";}return;}
+ if(cvPauseStartedAt!==null){const pausedFor=Math.max(0,Date.now()-cvPauseStartedAt);if(expansionState.nextBossAttack)expansionState.nextBossAttack+=pausedFor;if(expansionState.bossDebuffUntil)expansionState.bossDebuffUntil+=pausedFor;if(expansionState.bossDebuffPending&&expansionState.bossDebuffPending.applyAt)expansionState.bossDebuffPending.applyAt+=pausedFor;for(const key in cvDeb)cvDeb[key]+=pausedFor;const v=cvVitals();if(v){if(v.lastHealthRegenAt)v.lastHealthRegenAt+=pausedFor;if(v.lastStaminaRegenAt)v.lastStaminaRegenAt+=pausedFor;if(v.lastPhotoTick)v.lastPhotoTick+=pausedFor;if(v.photosynthesisUntil)v.photosynthesisUntil+=pausedFor;if(v.photosynthesisCooldownUntil)v.photosynthesisCooldownUntil+=pausedFor;}cvPauseStartedAt=null;}
+ if(expansionState.gameOver){const gm=document.getElementById("gameOverModal");if(gm)gm.style.display="flex";return;}cvDebTick();cvApplyPendingDebuff();cvCharacterTick();if(!expansionState.boss&&document.getElementById("main").style.display!=="none"&&!isChoosing)cvSpawnBoss(false);const mb=document.getElementById("blackMarketButton");if(mb)mb.style.display=cvMarketOpen("black")?"flex":"none";const marketsBtn=document.getElementById("marketsButton");if(marketsBtn)marketsBtn.style.display=["special","travel","scam"].some(cvMarketOpen)?"block":"none";if(expansionState.boss&&Date.now()>=(expansionState.nextBossAttack||0)){expansionState.nextBossAttack=Date.now()+12000;cvBossAttack()}if(expansionState.bossDebuff&&Date.now()>expansionState.bossDebuffUntil){expansionState.bossDebuff=null;cvRenderCombat()}cvCheckTrophies();if(document.getElementById('marketsModal').style.display==='flex')cvRenderMarkets();if(document.getElementById('dailyModal').style.display==='flex')cvRenderDaily();}
 cvFeatureUI();cvEnsureDaily();
 const settingsOriginal=document.querySelector('#menuBottomButtons button[data-menu-action="settings"]');if(settingsOriginal){const old=settingsOriginal.onclick;settingsOriginal.addEventListener('click',cvSettingsSecret)}
 cvTimer();setInterval(cvTimer,1000);
@@ -3446,4 +3562,4 @@ update();
 
 </script>
 </body>
-</html>
+ </html>
