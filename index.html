@@ -913,8 +913,16 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <div id="updateLogModal" role="dialog" aria-modal="true" aria-labelledby="updateLogTitle" style="display:none;position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.94);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:14px">
  <div class="modal-box" style="width:100%;max-width:620px;max-height:90vh;overflow-y:auto;border:1px solid #a8c58c;background:linear-gradient(150deg,#17251a,#080d09);">
   <button class="closeBtn" type="button" onclick="closeUpdateLog()">X</button>
-  <h2 id="updateLogTitle" style="text-align:center;color:#e7efcf;margin:4px 30px 0 0">COOKIE VOID — V12.12 UPDATE LOG</h2>
-  <p style="text-align:center;color:#b8ce9b;margin:0">HEALTH REGENERATION & SHOP CAP</p>
+  <h2 id="updateLogTitle" style="text-align:center;color:#e7efcf;margin:4px 30px 0 0">COOKIE VOID — V12.13 UPDATE LOG</h2>
+  <p style="text-align:center;color:#b8ce9b;margin:0">TREE GUY DAMAGE FIX</p>
+  <div style="border:1px solid #a8c58c;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
+   <b style="color:#e7efcf">12.13 — Tree Guy Damage Fix</b><small style="display:block;color:#aab89f;margin-top:3px">December 16, 2026</small>
+   <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
+    <li>Fixed low-level tap and auto attacks being rounded down to zero by Tree Guy's ×0.7 damage multiplier.</li>
+    <li>Any valid attack that reaches the damage calculation now deals at least 1 damage after character and other damage modifiers.</li>
+    <li>Tree Guy keeps the intended ×0.7 damage penalty; this fix only prevents valid attacks from becoming zero.</li>
+   </ul>
+  </div>
   <div style="border:1px solid #a8c58c;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
    <b style="color:#e7efcf">12.12 — Health Regeneration Shop Upgrade</b><small style="display:block;color:#aab89f;margin-top:3px">December 16, 2026</small>
    <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
@@ -2990,6 +2998,8 @@ if(cvChar?.id==="rock"&&holdMs>=250)gain=gain*150n/100n;
 gain=gain*BigInt(100+10*skills.tap)/100n;
 gain=multiplyBig(gain,BigInt(Math.max(1,Math.round(cvEquippedMultiplier()*(expansionState.equipped.weapon==="starter_axe"?1.05:1)*(1+cvSkillRank("tap1")*.05+cvSkillRank("crit1")*.02)*cvDamageMultiplier()*FX.tapDmg*10000))),10000n);
 if(blackMarketBooks.tap&&blackMarketEnabled.tap)gain*=2n;
+/* Prevent fractional character damage (e.g. Tree Guy's ×0.7 at 1 base power) from rounding a valid hit down to zero. */
+if(gain<1n)gain=1n;
 dealBossDamage(gain,"tap");
 if(activeChar?.id==="rock"){
  const v=cvVitals();v.hp=Math.max(1,Number(v.hp||activeChar.hp)*.95);
@@ -3187,6 +3197,8 @@ gain=multiplyBig(gain,BigInt(Math.round(cvCharacterMultiplier("auto")*1000000)),
 gain=gain*BigInt(100+10*skills.auto)/100n;
 gain=multiplyBig(gain,BigInt(Math.max(1,Math.round(cvEquippedMultiplier()*(1+cvSkillRank("auto1")*.05+cvSkillRank("crit1")*.02)*cvDamageMultiplier()*FXa.autoDmg*10000))),10000n);
 if(blackMarketBooks.auto&&blackMarketEnabled.auto)gain*=2n;
+/* Keep valid auto attacks from rounding down to zero with fractional character multipliers. */
+if(gain<1n)gain=1n;
 dealBossDamage(gain,"auto");
 showAutoPopup(gain,isAutoCrit);
 if(isAutoCrit)playAutoCrit();
