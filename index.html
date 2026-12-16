@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COOKIE VOID V12.10 — Mobile UI & Character Portrait Fix</title>
+<title>COOKIE VOID V12.13 — Boss Adaptation</title>
 
 <style>
 *{box-sizing:border-box}
@@ -618,7 +618,7 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 
 <div id="mainMenu">
 <h1>✦ COOKIE VOID ✦</h1>
-<div class="menu-version">V12.10 · MOBILE UI & CHARACTER FIX</div>
+<div class="menu-version">V12.13 · BOSS ADAPTATION</div>
 <div id="onlinePlayerCount" style="color:#aaa;font-size:13px">◎ Registered players: …</div>
 <div id="accountStatusMenu" style="color:#c9aaff;font-size:13px;text-align:center">Not signed in</div>
 <button class="menu-btn" id="playMenuBtn" type="button" data-menu-action="play">▶ PLAY</button>
@@ -914,13 +914,15 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
  <div class="modal-box" style="width:100%;max-width:620px;max-height:90vh;overflow-y:auto;border:1px solid #a8c58c;background:linear-gradient(150deg,#17251a,#080d09);">
   <button class="closeBtn" type="button" onclick="closeUpdateLog()">X</button>
   <h2 id="updateLogTitle" style="text-align:center;color:#e7efcf;margin:4px 30px 0 0">COOKIE VOID — V12.13 UPDATE LOG</h2>
-  <p style="text-align:center;color:#b8ce9b;margin:0">TREE GUY DAMAGE FIX</p>
+  <p style="text-align:center;color:#b8ce9b;margin:0">BOSS ADAPTATION & FAIRER PROGRESSION</p>
   <div style="border:1px solid #a8c58c;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
-   <b style="color:#e7efcf">12.13 — Tree Guy Damage Fix</b><small style="display:block;color:#aab89f;margin-top:3px">December 16, 2026</small>
+   <b style="color:#e7efcf">12.13 — Boss Adaptation</b><small style="display:block;color:#aab89f;margin-top:3px">December 16, 2026</small>
    <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
-    <li>Fixed low-level tap and auto attacks being rounded down to zero by Tree Guy's ×0.7 damage multiplier.</li>
-    <li>Any valid attack that reaches the damage calculation now deals at least 1 damage after character and other damage modifiers.</li>
-    <li>Tree Guy keeps the intended ×0.7 damage penalty; this fix only prevents valid attacks from becoming zero.</li>
+    <li>Bosses deal 5% less attack damage after every 2 consecutive defeats against that same boss.</li>
+    <li>Adaptation caps at 20% after 8 consecutive defeats.</li>
+    <li>Only incoming boss HP damage is reduced; boss HP and rewards are unchanged.</li>
+    <li>Defeat progress is saved and shown in the combat panel.</li>
+    <li>Adaptation resets after defeating the boss and does not carry over to a different boss.</li>
    </ul>
   </div>
   <div style="border:1px solid #a8c58c;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
@@ -1178,6 +1180,7 @@ let expansionState={
  cardStacks:{},bossKills:0,bossSlayerKills:0,bossDamage:"0",discoveredEnemies:[],cardRewardsEarned:0,potionUses:0,enemyFieldGuide:false,boss:null,bossDebuff:null,bossDebuffUntil:0,bossDebuffPending:null,
  specialEnemyKills:0,challengeWins:0,axeOwned:false,loginDate:"",missionStart:"",missionDay:0,missionClaims:[],weekMissionComplete:false,
  wave:1,bossReady:false,healthBonus:0,healthRegenLevel:0,gameOver:false,retryWave:1,
+ bossAdaptation:{bossKey:"",losses:0},
  totalMarketPurchases:0,equipmentActions:0,secretUnlocked:false,settingsSecretClicks:0,manualUnbuffedTaps:0,earnedTrophies:[],earnedTitles:[],potionsActiveUntil:0,potionDamagePct:0,potionCritPct:0,potionBossPct:0,lastDailyClaimDate:"",milestoneClaims:[]
 };
 function weakenBig(v){if(sinsCount<=0||v<=0n)return v;const r=v>>BigInt(sinsCount);return r<1n?1n:r}
@@ -2319,6 +2322,7 @@ if(data.expansionState&&typeof data.expansionState==="object"){
   equipped:{...expansionState.equipped,...(e.equipped||{})},
   cardStacks:e.cardStacks&&typeof e.cardStacks==="object"?e.cardStacks:{},
   bossSlayerKills:Math.max(0,Number(e.bossSlayerKills)||0),equipmentActions:Math.max(0,Number(e.equipmentActions)||0),potionUses:Math.max(0,Number(e.potionUses)||0),cardRewardsEarned:Math.max(0,Number(e.cardRewardsEarned)||0),
+  bossAdaptation:e.bossAdaptation&&typeof e.bossAdaptation==="object"?{bossKey:String(e.bossAdaptation.bossKey||""),losses:Math.max(0,Math.floor(Number(e.bossAdaptation.losses)||0))}:{bossKey:"",losses:0},
   missionClaims:Array.isArray(e.missionClaims)?e.missionClaims:[],
   earnedTrophies:Array.isArray(e.earnedTrophies)?e.earnedTrophies:[],
   earnedTitles:Array.isArray(e.earnedTitles)?e.earnedTitles:[]};
@@ -2998,8 +3002,6 @@ if(cvChar?.id==="rock"&&holdMs>=250)gain=gain*150n/100n;
 gain=gain*BigInt(100+10*skills.tap)/100n;
 gain=multiplyBig(gain,BigInt(Math.max(1,Math.round(cvEquippedMultiplier()*(expansionState.equipped.weapon==="starter_axe"?1.05:1)*(1+cvSkillRank("tap1")*.05+cvSkillRank("crit1")*.02)*cvDamageMultiplier()*FX.tapDmg*10000))),10000n);
 if(blackMarketBooks.tap&&blackMarketEnabled.tap)gain*=2n;
-/* Prevent fractional character damage (e.g. Tree Guy's ×0.7 at 1 base power) from rounding a valid hit down to zero. */
-if(gain<1n)gain=1n;
 dealBossDamage(gain,"tap");
 if(activeChar?.id==="rock"){
  const v=cvVitals();v.hp=Math.max(1,Number(v.hp||activeChar.hp)*.95);
@@ -3197,8 +3199,6 @@ gain=multiplyBig(gain,BigInt(Math.round(cvCharacterMultiplier("auto")*1000000)),
 gain=gain*BigInt(100+10*skills.auto)/100n;
 gain=multiplyBig(gain,BigInt(Math.max(1,Math.round(cvEquippedMultiplier()*(1+cvSkillRank("auto1")*.05+cvSkillRank("crit1")*.02)*cvDamageMultiplier()*FXa.autoDmg*10000))),10000n);
 if(blackMarketBooks.auto&&blackMarketEnabled.auto)gain*=2n;
-/* Keep valid auto attacks from rounding down to zero with fractional character multipliers. */
-if(gain<1n)gain=1n;
 dealBossDamage(gain,"auto");
 showAutoPopup(gain,isAutoCrit);
 if(isAutoCrit)playAutoCrit();
@@ -3317,6 +3317,12 @@ function cvSpawnBoss(challenge=false){
  cvDeb={};expansionState.bossDebuff=null;expansionState.bossDebuffUntil=0;expansionState.bossDebuffPending=null;expansionState.nextBossAttack=Date.now()+(isBoss?9000:11000);
  document.getElementById("message").innerText=(isBoss?"⚠ BOSS: ":"A creature approaches: ")+name+". Click the cookie to attack!";
  cvRenderCombat();saveGame(false)}
+function cvBossAdaptationReduction(b=expansionState.boss){
+ if(!b||!b.isBoss||b.challenge)return 0;
+ const a=expansionState.bossAdaptation||{bossKey:"",losses:0};
+ if(String(a.bossKey)!==String(b.name))return 0;
+ return Math.min(20,Math.floor(Math.max(0,Number(a.losses)||0)/2)*5);
+}
 function cvBossAttack(){const b=expansionState.boss;if(!b||expansionState.gameOver)return;
  const activeChar=cvSelectedCharacter(),v=cvVitals();
  if(activeChar&&Number(v.hp)<=0){cvTriggerGameOver();return}
@@ -3329,6 +3335,8 @@ function cvBossAttack(){const b=expansionState.boss;if(!b||expansionState.gameOv
  if(activeChar?.id==="buff")incoming=Math.ceil(incoming*(Object.keys(cvDeb).length?1:.5));
  if(activeChar?.id==="rock")incoming=Math.ceil(incoming*(isMajor?1.4:.7));
  if(activeChar?.id==="tree"&&cvDeb.Burning&&cvDeb.Burning>Date.now())incoming*=2;
+ const adaptationReduction=cvBossAdaptationReduction(b);
+ if(adaptationReduction>0)incoming=Math.max(1,Math.round(incoming*(100-adaptationReduction)/100));
  v.hp=Math.max(0,Number(v.hp)-incoming);
  cvRenderVitals();
  const attackMessage=b.name+" attacks! You lose "+incoming+" HP.";
@@ -3341,6 +3349,7 @@ function dealBossDamage(gain,source){const b=expansionState.boss;if(!b||!gain||g
  if(amount<1n)amount=1n;let hp=big(b.hp);if(b.challenge){/* Challenge HP is calibrated to 100× the player's strongest source. */}hp=hp>amount?hp-amount:0n;b.hp=hp.toString();expansionState.bossDamage=(big(expansionState.bossDamage)+amount).toString();if(hp===0n)cvDefeatBoss();else cvRenderCombat()}
 function cvDefeatBoss(){
  const b=expansionState.boss;if(!b)return;
+ if(b.isBoss&&!b.challenge)expansionState.bossAdaptation={bossKey:"",losses:0};
  expansionState.bossKills++;
  if(!b.challenge){if(b.isBoss){expansionState.wave=1;expansionState.bossReady=false;}else if(Number(expansionState.wave)>=7){expansionState.wave=7;expansionState.bossReady=true;}else{expansionState.wave=Math.min(7,Number(expansionState.wave||1)+1);}}
  if(!Array.isArray(expansionState.discoveredEnemies))expansionState.discoveredEnemies=[];
@@ -3368,7 +3377,13 @@ function cvDefeatBoss(){
 }
 function cvTriggerGameOver(){
  if(expansionState.gameOver)return;
- const b=expansionState.boss;const currentWave=Math.max(1,Math.min(7,Number(b?.wave||expansionState.wave||1)));
+ const b=expansionState.boss;
+ if(b?.isBoss&&!b.challenge){
+  const key=String(b.name||"Unknown Boss");
+  const previous=expansionState.bossAdaptation||{bossKey:"",losses:0};
+  expansionState.bossAdaptation={bossKey:key,losses:String(previous.bossKey)===key?Math.max(0,Number(previous.losses)||0)+1:1};
+ }
+ const currentWave=Math.max(1,Math.min(7,Number(b?.wave||expansionState.wave||1)));
  expansionState.retryWave=b?.isBoss?7:currentWave;
  expansionState.gameOver=true;expansionState.boss=null;cvDeb={};expansionState.bossDebuff=null;expansionState.bossDebuffPending=null;
  const modal=document.getElementById("gameOverModal");if(modal)modal.style.display="flex";
@@ -3413,7 +3428,7 @@ function openEnemyBook(){
  document.getElementById("enemyBookModal").style.display="flex";playClick();
 }
 function closeEnemyBook(){document.getElementById("enemyBookModal").style.display="none";playClick()}
-function cvRenderCombat(){const host=document.getElementById("combatInfo");const meter=document.getElementById("cookieBossMeter");const guideBtn=document.getElementById("enemyBookBtn");if(guideBtn)guideBtn.style.display=(expansionState.enemyFieldGuide||(expansionState.discoveredEnemies||[]).length)?"block":"none";const b=expansionState.boss;if(!b){if(host)host.innerHTML="The path is quiet. A new encounter will appear shortly.";if(meter){meter.style.display="none";meter.innerHTML=""}return}const hp=big(b.hp),max=big(b.maxHp),pct=max?Number(hp*100n/max):0;if(meter){meter.style.display="block";meter.innerHTML="<b>"+(b.isBoss?"BOSS · AFTER WAVE 7/7":"WAVE "+(b.wave||expansionState.wave||1)+"/7 · ENEMY")+" · "+b.name+"</b><span style=\'float:right\'>"+fmt(hp)+" / "+fmt(max)+" HP</span><div class=\'cv-meter-track\'><div class=\'cv-meter-fill\' style=\'width:"+Math.max(0,Math.min(100,pct))+"%\'></div></div>"}if(!host)return;host.innerHTML='<b>'+b.name+'</b><p style="color:#ffd27a;font-weight:bold">'+(b.isBoss?"BOSS ENCOUNTER · AFTER WAVE 7/7":"WAVE "+(b.wave||expansionState.wave||1)+"/7")+'</p><p>HP: '+fmt(hp)+' / '+fmt(max)+'</p><div style="height:12px;background:#333;border-radius:10px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#ff8b55"></div></div><p>Type: '+b.type+(b.challenge?' · scaled to your damage':'')+'</p><p>Incoming debuff: '+(expansionState.bossDebuffPending?expansionState.bossDebuffPending.condition+' in '+Math.max(0,Math.ceil((expansionState.bossDebuffPending.applyAt-Date.now())/1000))+'s':'None')+'</p><p>Current conditions: '+(Object.keys(cvDeb).length?Object.keys(cvDeb).map(c=>c+" ("+CV_CONDITION_EFFECT[c]+") "+Math.ceil((cvDeb[c]-Date.now())/1000)+"s").join("; "):"None")+'</p><p>Damage dealt: '+fmt(big(expansionState.bossDamage))+'</p><p>Boss Slayer progress: '+(expansionState.bossSlayerKills||0)+'/500</p>'}
+function cvRenderCombat(){const host=document.getElementById("combatInfo");const meter=document.getElementById("cookieBossMeter");const guideBtn=document.getElementById("enemyBookBtn");if(guideBtn)guideBtn.style.display=(expansionState.enemyFieldGuide||(expansionState.discoveredEnemies||[]).length)?"block":"none";const b=expansionState.boss;if(!b){if(host)host.innerHTML="The path is quiet. A new encounter will appear shortly.";if(meter){meter.style.display="none";meter.innerHTML=""}return}const hp=big(b.hp),max=big(b.maxHp),pct=max?Number(hp*100n/max):0;const adapt=cvBossAdaptationReduction(b);if(meter){meter.style.display="block";meter.innerHTML="<b>"+(b.isBoss?"BOSS · AFTER WAVE 7/7":"WAVE "+(b.wave||expansionState.wave||1)+"/7 · ENEMY")+" · "+b.name+"</b><span style=\'float:right\'>"+fmt(hp)+" / "+fmt(max)+" HP</span><div class=\'cv-meter-track\'><div class=\'cv-meter-fill\' style=\'width:"+Math.max(0,Math.min(100,pct))+"%\'></div></div>"}if(!host)return;host.innerHTML='<b>'+b.name+'</b><p style="color:#ffd27a;font-weight:bold">'+(b.isBoss?"BOSS ENCOUNTER · AFTER WAVE 7/7":"WAVE "+(b.wave||expansionState.wave||1)+"/7")+'</p><p>HP: '+fmt(hp)+' / '+fmt(max)+'</p><div style="height:12px;background:#333;border-radius:10px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#ff8b55"></div></div><p>Type: '+b.type+(b.challenge?' · scaled to your damage':'')+'</p>'+(b.isBoss&&!b.challenge?'<p>Boss Adaptation: '+(adapt>0?adapt+'% less attack damage':'No adaptation yet')+' · Consecutive defeats: '+(expansionState.bossAdaptation&&expansionState.bossAdaptation.bossKey===b.name?expansionState.bossAdaptation.losses:0)+'</p>':'')+'<p>Incoming debuff: '+(expansionState.bossDebuffPending?expansionState.bossDebuffPending.condition+' in '+Math.max(0,Math.ceil((expansionState.bossDebuffPending.applyAt-Date.now())/1000))+'s':'None')+'</p><p>Current conditions: '+(Object.keys(cvDeb).length?Object.keys(cvDeb).map(c=>c+" ("+CV_CONDITION_EFFECT[c]+") "+Math.ceil((cvDeb[c]-Date.now())/1000)+"s").join("; "):"None")+'</p><p>Damage dealt: '+fmt(big(expansionState.bossDamage))+'</p><p>Boss Slayer progress: '+(expansionState.bossSlayerKills||0)+'/500</p>'}
 function openCombat(){if(isChoosing)return;document.getElementById("combatModal").style.display="flex";hideBottomUI();cvRenderCombat();playClick()}
 function closeCombat(){document.getElementById("combatModal").style.display="none";showBottomUI()}
 function openDaily(){document.getElementById("dailyModal").style.display="flex";hideBottomUI();cvRenderDaily()}
@@ -3574,4 +3589,4 @@ update();
 
 </script>
 </body>
- </html>
+   </html>
