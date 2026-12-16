@@ -1906,9 +1906,10 @@ async function saveCloudGame(saveData){
   if(!forceCloud&&now-lastCloudSave<60000)return;
   lastCloudSave=now;
   try{
+    const safeSaveData=JSON.parse(serializeSaveData(saveData));
     const {error}=await supabaseClient.from("game_saves").upsert({
       user_id:currentUser.id,
-      save_data:saveData,
+      save_data:safeSaveData,
       updated_at:new Date().toISOString()
     },{onConflict:"user_id"});
     if(error)throw error;
@@ -2256,26 +2257,44 @@ weekBase:readWeekBase(),
 savedAt:Date.now()
 };
 }
+/* BigInt values can appear inside combat state (for example boss rewards).
+   Native JSON.stringify cannot serialize BigInt, so normalize them to decimal strings. */
+function serializeSaveData(data){
+ return JSON.stringify(data,(_key,value)=>typeof value==="bigint"?value.toString():value);
+}
 function saveGame(showFeedback=true){
-if(isChoosing){
-if(showFeedback){document.getElementById("saveStatus").innerText="Finish choosing your chest card before saving.";playError();}
-return;
-}
-const saveData=buildSaveData();
-try{
-localStorage.setItem(SAVE_KEY,JSON.stringify(saveData));
-if(showFeedback){
- document.getElementById("saveStatus").innerText=currentUser?"✓ Progress saved on this device. Syncing account…":"✓ Progress saved successfully on this device.";
- document.getElementById("message").innerText="▣ Game progress saved!";
- playBuy();
-}
-forceCloud=showFeedback===true||document.visibilityState==="hidden";
-if(currentUser&&cloudSaveReadyUserId===currentUser.id)saveCloudGame(saveData);
-forceCloud=false;
-}catch(error){
-forceCloud=false;
-if(showFeedback){document.getElementById("saveStatus").innerText="Unable to save. Storage may be unavailable.";playError();}
-}
+ if(isChoosing){
+  if(showFeedback){document.getElementById("saveStatus").innerText="Finish choosing your chest card before saving.";playError();}
+  return;
+ }
+ try{
+  const saveData=buildSaveData();
+  const serialized=serializeSaveData(saveData);
+  // Parse the normalized payload so local storage and Supabase receive the same safe data.
+  const safeSaveData=JSON.parse(serialized);
+  localStorage.setItem(SAVE_KEY,serialized);
+  if(showFeedback){
+   document.getElementById("saveStatus").innerText=currentUser?"✓ Progress saved on this device. Syncing account…":"✓ Progress saved successfully on this device.";
+   document.getElementById("message").innerText="▣ Game progress saved!";
+   playBuy();
+  }
+  forceCloud=showFeedback===true||document.visibilityState==="hidden";
+  if(currentUser&&cloudSaveReadyUserId===currentUser.id){
+   // saveCloudGame handles its own success/failure status after the request completes.
+   saveCloudGame(safeSaveData);
+  }else if(showFeedback&&currentUser){
+   document.getElementById("saveStatus").innerText="✓ Saved on this device. Account sync is still initializing; try again shortly.";
+  }
+  forceCloud=false;
+ }catch(error){
+  forceCloud=false;
+  console.error("Local save error:",error);
+  if(showFeedback){
+   const status=document.getElementById("saveStatus");
+   if(status)status.innerText="Unable to save locally: "+(error&&error.message?error.message:"storage or save-data error");
+   playError();
+  }
+ }
 }
 
 function loadGame(dataOverride=null){
@@ -3589,4 +3608,4 @@ update();
 
 </script>
 </body>
-   </html>
+ </html>
