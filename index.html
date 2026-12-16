@@ -618,12 +618,13 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 
 <div id="mainMenu">
 <h1>✦ COOKIE VOID ✦</h1>
-<div class="menu-version">V12.13 · BOSS ADAPTATION</div>
+<div class="menu-version">V12.15 · FULL RESET + LOG OUT</div>
 <div id="onlinePlayerCount" style="color:#aaa;font-size:13px">◎ Registered players: …</div>
 <div id="accountStatusMenu" style="color:#c9aaff;font-size:13px;text-align:center">Not signed in</div>
 <button class="menu-btn" id="playMenuBtn" type="button" data-menu-action="play">▶ PLAY</button>
 <button class="menu-btn" type="button" data-menu-action="account" style="font-size:19px;background:#17172a;border-color:#8b5cff">♙ ACCOUNT / SIGN IN</button>
 <div id="menuBottomButtons">
+<button class="menu-btn" id="menuLogoutBtn" type="button" onclick="logoutAccount()" style="display:none;background:#3a2020;border-color:#a65b5b">↪ LOG OUT</button>
 <button class="menu-btn" type="button" data-menu-action="settings">⚙ SETTINGS</button>
 <button class="menu-btn" type="button" data-menu-action="updates">▤ UPDATE LOG</button>
 <button class="menu-btn" type="button" data-menu-action="leaderboard">♜ LEADERBOARD</button>
@@ -1183,6 +1184,8 @@ let expansionState={
  bossAdaptation:{bossKey:"",losses:0},
  totalMarketPurchases:0,equipmentActions:0,secretUnlocked:false,settingsSecretClicks:0,manualUnbuffedTaps:0,earnedTrophies:[],earnedTitles:[],potionsActiveUntil:0,potionDamagePct:0,potionCritPct:0,potionBossPct:0,lastDailyClaimDate:"",milestoneClaims:[]
 };
+/* Immutable clean-run template: manual reset restores every expansion/combat field, including fields added by later updates. */
+const CV_INITIAL_EXPANSION_STATE=JSON.parse(JSON.stringify(expansionState));
 function weakenBig(v){if(sinsCount<=0||v<=0n)return v;const r=v>>BigInt(sinsCount);return r<1n?1n:r}
 function weakenCrit(v){return sinsCount<=0?v:v>>BigInt(sinsCount)}
 function autoEff(v){return v*BigInt(AUTO_NERF_PCT)/100n}
@@ -1583,6 +1586,8 @@ playClick();
 }
 function closeAchievements(){
 achievementPanelOpen=false;
+achievementClaimed.upgrader=[];achievementClaimed.shopper=[];achievementClaimed.points=[];achievementClaimed.tapper=[];achievementClaimed.critical=[];achievementClaimed.autoTapper=[];achievementClaimed.autoCritical=[];achievementClaimed.bossSlayer=[];achievementClaimed.gearCollector=[];achievementClaimed.alchemist=[];achievementClaimed.cardCollector=[];
+achievementAwaitingContinue={upgrader:false,shopper:false,points:false,tapper:false,critical:false,autoTapper:false,autoCritical:false,bossSlayer:false,gearCollector:false,alchemist:false,cardCollector:false};
 document.getElementById("achievementModal").style.display="none";
 playClick();
 }
@@ -2006,6 +2011,8 @@ function updateAccountDisplay(){
   if(game)game.innerText=label;
   const accountButton=document.querySelector('#mainMenu button[data-menu-action="account"]');
   if(accountButton)accountButton.innerText=currentUser ? "♙ ACCOUNT: "+currentUsername : "♙ ACCOUNT / SIGN IN";
+  const menuLogout=document.getElementById("menuLogoutBtn");
+  if(menuLogout)menuLogout.style.display=currentUser?"block":"none";
 }
 async function refreshRegisteredPlayerCount(){
   const el=document.getElementById("onlinePlayerCount");
@@ -3066,7 +3073,7 @@ if(expansionState.playerVitals){const c=cvSelectedCharacter();if(c)expansionStat
 if(isChoosing){playError();return}
 if(!confirm(
 "RESET COOKIE VOID?\n\n"+
-"This will erase your score, coins, upgrades, achievements, and chest progress.\n"+
+"This will erase ALL gameplay progression, including stats, skills, inventory, equipment, waves, boss progress, missions, and achievements.\n"+
 "Your saved progress will also be deleted.\n"+
 "Your account will NOT be deleted. You can sign in again anytime.\n"+
 "You will be signed out, and the origin story will play again next time you press PLAY.\n\n"+
@@ -3078,7 +3085,14 @@ autoSpeedLevel=0;
 if(autoTimer!==null){clearTimeout(autoTimer);autoTimer=null}
 critChance=0;critDamage=0n;autoCritChance=0;autoCritDamage=0n;critDamageBonusPercent=0;autoCritDamageBonusPercent=0;coinBonusPercent=0;coinBonusRemainder=0;
 blackMarketBooks={tap:false,auto:false,enemyGuide:false};blackMarketEnabled={tap:false,auto:false};
-rebirthCoins=0;totalRebirths=0;totalPlaySeconds=0;permanentRebirthBonusPct=0;skills={tap:0,auto:0,crit:0,sharp:0,fortune:0};expansionState.skillPoints=5;expansionState.skillTreeUnlocked=true;expansionState.skillTreeStarted=true;expansionState.rebirthCoinsConverted=true;expansionState.skillNodes={};clickReadyAt=0;sinsCount=0;
+rebirthCoins=0;totalRebirths=0;totalPlaySeconds=0;permanentRebirthBonusPct=0;skills={tap:0,auto:0,crit:0,sharp:0,fortune:0};
+/* Restore the entire progression object so wave, boss scaling/adaptation, inventory, equipment, health upgrades, missions, trophies, titles, and hidden unlocks all return to their true starting state. */
+expansionState=JSON.parse(JSON.stringify(CV_INITIAL_EXPANSION_STATE));
+clickReadyAt=0;cookieChargeStarted=0;cookieChargeMs=0;totalInputClicks=0;clicksThisSecond=0;activeCookiePointers.clear();
+if(cookieChargeTimer!==null){clearInterval(cookieChargeTimer);cookieChargeTimer=null}
+cvDeb={};cvPauseStartedAt=null;
+lbSeason=LB_SEASON;lbBase=0n;owner=currentUser?currentUser.id:null;
+sinsCount=0;
 buyAmount=1;normalChests=0;mythicalChests=0;
 lifetimePoints=0n;totalCookieTaps=0;totalCriticalHits=0;totalAutoTaps=0;totalAutoCriticalHits=0;
 totalUpgradeLevels=0;totalShopPurchases=0;
@@ -3102,6 +3116,8 @@ localStorage.removeItem(SAVE_KEY);
 localStorage.removeItem(WEEK_BASE_KEY);
 localStorage.removeItem(INTRO_KEY);
 localStorage.removeItem(DISCOVERY_KEY);
+cvDeb={};
+try{if(cookieChargeTimer!==null){clearInterval(cookieChargeTimer);cookieChargeTimer=null}}catch(e){}
 document.getElementById("settingsModal").style.display="none";
 document.getElementById("chestModal").style.display="none";
 document.getElementById("shopModal").style.display="none";
