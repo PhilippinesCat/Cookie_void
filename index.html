@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COOKIE VOID V12.16 — Boss Adaptation</title>
+<title>COOKIE VOID V13.3 — Plunker Combat Fix</title>
 
 <style>
 *{box-sizing:border-box}
@@ -42,24 +42,6 @@ background:
 #mainMenu h1{width:100%;margin:0 0 4px;font-size:clamp(30px,8vw,48px);line-height:1.25;letter-spacing:clamp(2px,1vw,5px);text-align:center;color:#fff;text-shadow:0 0 18px rgba(220,255,210,.45)}
 #mainMenu .menu-version{font-size:13px;color:#d7dfc9;letter-spacing:2px}
 #onlinePlayerCount,#accountStatusMenu{width:100%;max-width:340px;text-align:center;line-height:1.5}
-.account-presence{
- position:fixed;top:10px;right:10px;z-index:120;display:flex;align-items:center;gap:9px;
- min-width:126px;max-width:48vw;padding:8px 11px;border:1px solid rgba(150,150,150,.45);
- border-radius:10px;background:rgba(8,17,12,.92);box-shadow:0 3px 14px rgba(0,0,0,.38);
- text-align:left;cursor:pointer;pointer-events:auto;backdrop-filter:blur(8px);transition:transform .15s,border-color .15s
-}
-.account-presence:hover{transform:translateY(-1px);border-color:#a8c58c}
-.account-presence:focus-visible{outline:2px solid #b6e99b;outline-offset:3px}
-.account-presence .presence-dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#777;box-shadow:0 0 0 transparent}
-.account-presence .presence-copy{display:flex;flex-direction:column;min-width:0;line-height:1.2}
-.account-presence b{font-size:11px;color:#e8eee5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.account-presence small{font-size:9px;color:#aaa;letter-spacing:1px;margin-top:3px}
-.account-presence.online{border-color:#27e879;background:rgba(5,35,17,.94);box-shadow:0 0 8px rgba(34,220,105,.45),0 0 20px rgba(34,220,105,.2)}
-.account-presence.online .presence-dot{background:#25ed78;box-shadow:0 0 7px #25ed78,0 0 14px rgba(37,237,120,.8);animation:presencePulse 1.8s ease-in-out infinite}
-.account-presence.online small{color:#69f59d}
-.account-presence.offline .presence-dot{background:#777}
-@keyframes presencePulse{50%{box-shadow:0 0 3px #25ed78,0 0 7px rgba(37,237,120,.5)}}
-@media(max-width:420px){.account-presence{top:7px;right:7px;min-width:112px;padding:6px 8px}.account-presence b{font-size:10px}}
 #mainMenu .menu-btn{
 display:block;width:min(86vw,340px);min-height:48px;padding:13px 16px;
 border:1px solid rgba(202,220,188,.65);border-radius:8px;
@@ -639,25 +621,9 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <body>
 <div id="space"></div>
 
-<button id="accountPresenceBox" class="account-presence offline" type="button" aria-label="View online players" aria-haspopup="dialog" aria-controls="onlinePlayersModal" onclick="openOnlinePlayers()">
-  <span id="accountPresenceDot" class="presence-dot"></span>
-  <span class="presence-copy">
-    <b id="accountPresenceName">GUEST</b>
-    <small id="accountPresenceText">OFFLINE</small>
-  </span>
-</button>
-
-<div id="onlinePlayersModal" role="dialog" aria-modal="true" aria-labelledby="onlinePlayersTitle" style="display:none;position:fixed;inset:0;z-index:180;background:rgba(0,0,0,.82);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:14px">
- <div style="width:100%;max-width:380px;max-height:75vh;overflow:auto;border:1px solid #27e879;border-radius:12px;background:linear-gradient(150deg,#14251a,#080e0a);padding:16px;box-shadow:0 0 24px #25ed7833">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 id="onlinePlayersTitle" style="margin:0;color:#dfffe8;font-size:18px">ONLINE PLAYERS</h2><button type="button" onclick="closeOnlinePlayers()" style="background:#26352a;color:white;border:1px solid #718d60;border-radius:6px;padding:6px 10px">CLOSE</button></div>
-  <p id="onlinePlayersCount" style="color:#8fe9a8;font-size:12px;margin:8px 0">0 players online</p>
-  <div id="onlinePlayersList" style="display:flex;flex-direction:column;gap:7px"><p style="color:#aaa;font-size:13px">Connecting to online players...</p></div>
- </div>
-</div>
-
 <div id="mainMenu">
 <h1>✦ COOKIE VOID ✦</h1>
-<div class="menu-version">V12.16 · ONLINE PLAYER LIST</div>
+<div class="menu-version">V13.3 · PLUNKER COMBAT FIX</div>
 <div id="onlinePlayerCount" style="color:#aaa;font-size:13px">◎ Registered players: …</div>
 <div id="accountStatusMenu" style="color:#c9aaff;font-size:13px;text-align:center">Not signed in</div>
 <button class="menu-btn" id="playMenuBtn" type="button" data-menu-action="play">▶ PLAY</button>
@@ -958,15 +924,39 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <div id="updateLogModal" role="dialog" aria-modal="true" aria-labelledby="updateLogTitle" style="display:none;position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.94);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:14px">
  <div class="modal-box" style="width:100%;max-width:620px;max-height:90vh;overflow-y:auto;border:1px solid #a8c58c;background:linear-gradient(150deg,#17251a,#080d09);">
   <button class="closeBtn" type="button" onclick="closeUpdateLog()">X</button>
-  <h2 id="updateLogTitle" style="text-align:center;color:#e7efcf;margin:4px 30px 0 0">COOKIE VOID — V12.16 UPDATE LOG</h2>
-  <p style="text-align:center;color:#b8ce9b;margin:0">ONLINE PLAYERS & ACCOUNT PRESENCE</p>
-  <div style="border:1px solid #27e879;border-radius:10px;padding:12px;background:#ffffff08;margin:10px 0">
-   <b style="color:#dfffe8">12.16 — Online Player List</b><small style="display:block;color:#aab89f;margin-top:3px">December 17, 2026</small>
+  <h2 id="updateLogTitle" style="text-align:center;color:#e7efcf;margin:4px 30px 0 0">COOKIE VOID — V13.4 UPDATE LOG</h2>
+  <p style="text-align:center;color:#b8ce9b;margin:0">ECONOMY BALANCE & SHOP PURCHASE FIX</p>
+  <div style="border:1px solid #ffe08a;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
+   <b style="color:#ffe08a">13.4 — Economy Balance & Shop Fix</b><small style="display:block;color:#aab89f;margin-top:3px">December 17, 2026</small>
    <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
-    <li>Added a clickable account presence box in the top-right corner.</li>
-    <li>Players can open it to see the usernames of accounts currently online and playing.</li>
-    <li>The online list updates live through Supabase Realtime Presence.</li>
-    <li>Added a green online glow and status indicator for signed-in players.</li>
+    <li>Reduced runaway enemy and boss point/coin rewards by changing late-progression reward scaling to a square-root curve.</li>
+    <li>Reduced achievement reward growth between tiers to prevent large reward spikes.</li>
+    <li>Adjusted shop price growth so earned coins remain useful for purchases deeper into progression.</li>
+    <li>Fixed Auto Tap Speed price calculation so the displayed price and actual purchase cost use the same tax calculation.</li>
+    <li>Kept existing saved points, coins, upgrades, inventory, and progression. No forced account or save reset.</li>
+    <li>Cookie ownership remains unchanged. This save's active discovery stays Cookie of Venom; other cookie powers are not activated.</li>
+   </ul>
+  </div>
+  <div style="border:1px solid #ffe08a;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
+   <b style="color:#ffe08a">13.3 — Plunker Combat Fix</b><small style="display:block;color:#aab89f;margin-top:3px">December 17, 2026</small>
+   <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
+    <li>Fixed defeated enemies and bosses being hit again after reaching 0 HP.</li>
+    <li>Added a one-time defeat guard so each enemy or boss can award points, coins, and progression only once.</li>
+    <li>Plunker now spends 1 stamina per Auto Tap attack; auto attacks pause when stamina is empty.</li>
+    <li>Overclock remains a timed click-strength skill, but it can no longer multiply rewards from an already-defeated target.</li>
+   </ul>
+  </div>
+  <div style="border:1px solid #ffe08a;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
+   <b style="color:#ffe08a">13.2 — Five Cookie Rework</b><small style="display:block;color:#aab89f;margin-top:3px">December 17, 2026</small>
+   <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
+    <li>Replaced Unmarked Cookie with <b>Cookie of Venom</b> and reworked all five discoverable cookies.</li>
+    <li>Added <b>Shadow Cookie Tricky</b> with Double Foolery, a stamina-based guaranteed-critical bonus attack.</li>
+    <li>Added <b>Cookie of Patience</b> timing grades: Yellow ×20, White ×10, and Miss ×5; incoming enemy and boss damage is reduced by 20%.</li>
+    <li>Reworked <b>Cookie of Midas Touch</b>: attacks earn enemy-scaled coins, and other coin bonuses are doubled.</li>
+    <li>Reworked <b>Cookie of Venom</b>: click stacks build poison up to 10 stacks; stacks decay after inactivity.</li>
+    <li><b>Cookie of Strength:</b> 1 second = ×10, then +1× per additional full second, reaching ×20 at 10 seconds. Automatically releases at maximum charge.</li>
+    <li>Removed Golden Cookie and Cookie of Strength empowerment branches from the Skill Tree. General Skill Tree upgrades remain.</li>
+    <li>Legacy cookie discoveries are converted to their new names; removed cookie skill points are refunded once.</li>
    </ul>
   </div>
   <div style="border:1px solid #a8c58c;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
@@ -1016,11 +1006,11 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
     <li>Skill Tree is now available from the beginning, with 5 free Skill Points.</li>
     <li>Rebirth rewards Skill Points based on current score; Rebirth Coins are removed.</li>
     <li>Legacy Rebirth Coins convert to Skill Points at a 1:1 rate.</li>
-    <li>Added Golden Cookie, Cracked Cookie and Warden skill paths.</li>
+    <li>Added Golden Cookie, Cookie of Strength and Warden skill paths.</li>
     <li>Golden Cookie passives now have dedicated upgrades.</li>
     <li>Rebuilt the Skill Tree into a radial constellation; Golden and Cracked branches appear only after discovering the matching cookie.</li>
     <li>Expanded Warden resistance upgrades to cover more debuff types.</li>
-    <li>Cracked Cookie gains charge damage and charge-time upgrades; charge time is capped between 2 and 8 seconds.</li>
+    <li>Cookie of Strength now charges for up to 10 seconds, reaching ×20 damage.</li>
     <li>Added more debuff resistance skills.</li>
     <li>Enemies and bosses are tougher from the first encounter.</li>
     <li>Enemy and boss debuffs now show a warning before taking effect, with timing and duration scaling by encounter progression.</li>
@@ -1051,7 +1041,7 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
      <li>Added Arc's opening story cinematic.</li>
      <li>Added character setup and 4 starting locations.</li>
      <li>Added 5 random discovery cookies.</li>
-     <li>Cracked Cookie has its own Hold Charge ability.</li>
+     <li>Cookie of Strength has its own Charged Strength ability.</li>
     </ul>
    </section>
    <section><b style="color:#ffe6a7">Rebirth & Skills</b>
@@ -1228,10 +1218,10 @@ const AUTO_NERF_PCT=70;
 let sinsCount=0;
 /* COOKIE VOID expansion systems. New fields are saved with the normal local/cloud save. */
 let expansionState={
- skillPoints:5,skillTreeUnlocked:true,skillTreeStarted:true,rebirthCoinsConverted:true,skillNodes:{},
+ skillPoints:5,skillTreeUnlocked:true,skillTreeStarted:true,rebirthCoinsConverted:true,cookieSkillRefunded:false,skillNodes:{},
  inventory:{weapons:[],armors:[],amulets:[],potions:[],trophies:[],titles:[]},
  equipped:{weapon:null,armor:null,amulet:null},
- cardStacks:{},bossKills:0,bossSlayerKills:0,bossDamage:"0",discoveredEnemies:[],cardRewardsEarned:0,potionUses:0,enemyFieldGuide:false,boss:null,bossDebuff:null,bossDebuffUntil:0,bossDebuffPending:null,
+ cardStacks:{},venomStacks:0,venomLastClickAt:0,bossKills:0,bossSlayerKills:0,bossDamage:"0",discoveredEnemies:[],cardRewardsEarned:0,potionUses:0,enemyFieldGuide:false,boss:null,bossDebuff:null,bossDebuffUntil:0,bossDebuffPending:null,
  specialEnemyKills:0,challengeWins:0,axeOwned:false,loginDate:"",missionStart:"",missionDay:0,missionClaims:[],weekMissionComplete:false,
  wave:1,bossReady:false,healthBonus:0,healthRegenLevel:0,gameOver:false,retryWave:1,
  bossAdaptation:{bossKey:"",losses:0},
@@ -1447,11 +1437,11 @@ const DISCOVERY_PLACES={
  ruins:{name:"The Weathered Ruins",detail:"Among weathered stones and traces of an older settlement, you discover something that should not be there."}
 };
 const DISCOVERY_COOKIES=[
- {name:"Unmarked Cookie",emoji:"◉",desc:"An ordinary-looking cookie with no readable label or known origin."},
- {name:"Cracked Cookie",emoji:"◉",desc:"A fractured cookie that unlocks the exclusive Hold Charge passive: charged attacks gain up to ×4 charge scaling plus +25% charged damage."},
- {name:"Pale Cookie",emoji:"◉",desc:"A strangely pale cookie. Nothing about it explains where it came from."},
- {name:"Golden Cookie",emoji:"◉",desc:"A golden-looking cookie. Its appearance offers no clear answer about its power."},
- {name:"Weathered Cookie",emoji:"◉",desc:"A worn-looking cookie that seems to have been somewhere for a very long time."}
+ {name:"Cookie of Venom",emoji:"◉",desc:"Build poison stacks with every click. Stacks deal poison damage based on your click and auto power, up to 10 stacks."},
+ {name:"Shadow Cookie Tricky",emoji:"◉",desc:"Double Foolery: every click adds a guaranteed-critical bonus attack. It costs 2 stamina; at zero stamina the bonus is halved and cannot critically hit."},
+ {name:"Cookie of Patience",emoji:"◉",desc:"Master the timing: Yellow ×20, White ×10, and Miss ×5 damage. Incoming enemy and boss damage is reduced by 20%."},
+ {name:"Cookie of Midas Touch",emoji:"◉",desc:"Every successful hit earns coins based on enemy strength and damage dealt. Other coin bonuses from cards and external buffs are doubled."},
+ {name:"Cookie of Strength",emoji:"◉",desc:"Hold to charge: 1 second gives ×10 damage, each additional full second adds +1×, and 10 seconds reaches ×20. Maximum charge releases automatically."}
 ];
 let pendingDiscovery=null;
 function beginDiscoveryFlow(){
@@ -1608,7 +1598,7 @@ return BigInt(value)*2n;
 }
 function getAchievementReward(index){
  const tier=Math.floor(index/5),level=(index%5)+1;
- const scale=Math.pow(3,tier);
+ const scale=Math.pow(2,tier);
  return {coins:BigInt(Math.ceil((250+level*150)*scale)),points:BigInt(Math.ceil((100+level*75)*scale))};
 }
 function isAchievementClaimed(categoryId,index){
@@ -1859,7 +1849,7 @@ playClick();
 }
 
 /* MAIN MENU */
-const UPDATE_LOG_SEEN_KEY="cookieVoidV12UpdateLogSeen";
+const UPDATE_LOG_SEEN_KEY="cookieVoidV13_3UpdateLogSeen";
 function openUpdateLog(){const el=document.getElementById("updateLogModal");if(el)el.style.display="flex"}
 function closeUpdateLog(){const el=document.getElementById("updateLogModal");if(el)el.style.display="none"}
 function showFirstLaunchUpdateLog(){
@@ -1886,6 +1876,7 @@ function startGame(){
  }
 }
 function beginGameplay(){
+ cvMigrateCookieDiscovery();refreshVenomTimers();
  const menu=document.getElementById("mainMenu"),main=document.getElementById("main"),bar=document.getElementById("bottomBar");
  if(!menu||!main||!bar)throw new Error("Main menu or gameplay screen is missing.");
  menu.style.display="none";
@@ -1896,7 +1887,7 @@ function beginGameplay(){
  update();cvInitVitals(false);cvRenderVitals();
  const savedGameOver=document.getElementById("gameOverModal");if(savedGameOver)savedGameOver.style.display=expansionState.gameOver?"flex":"none";
  try{const d=JSON.parse(localStorage.getItem(DISCOVERY_KEY)||"null");const identity=document.getElementById("journeyIdentity");if(identity){identity.textContent=d&&d.character?((CV_PLAYABLE_CHARACTERS[d.playableCharacter]?.name||"No playable character")+" · "+d.character.name+" · "+d.placeName+" · "+d.cookieName):"";identity.style.display=d&&d.character?"block":"none"}}catch(e){}
- try{const cracked=hasCrackedCookie();const hint=document.getElementById("chargeHint"),bar=document.getElementById("cdWrap");if(hint)hint.textContent=cracked?"CRACKED COOKIE PASSIVE: Hold to charge up to ×4; charged attacks gain +25% damage. Skill Tree upgrades adjust charge time between 2 and 8 seconds and increase charged damage.":"Tap the discovered cookie to attack. Find a Cracked Cookie to unlock charged attacks.";if(bar)bar.style.display=cracked?"block":"none"}catch(e){}
+ try{const cracked=hasCrackedCookie();const hint=document.getElementById("chargeHint"),bar=document.getElementById("cdWrap");if(hint)hint.textContent=cracked?"COOKIE OF STRENGTH: Hold to charge for up to 10 seconds. Damage starts at ×10 and increases by +1× each second, reaching ×20 at 10 seconds.":"Tap the discovered cookie to attack.";if(bar)bar.style.display=(cracked||hasPatienceCookie())?"block":"none"}catch(e){}
  try{cvRenderCombat();if(!expansionState.gameOver&&!expansionState.boss)cvSpawnBoss(false)}catch(error){console.warn("Combat panel could not refresh:",error)}
  playClick();
 }
@@ -2066,107 +2057,6 @@ function updateAccountDisplay(){
   if(accountButton)accountButton.innerText=currentUser ? "♙ ACCOUNT: "+currentUsername : "♙ ACCOUNT / SIGN IN";
   const menuLogout=document.getElementById("menuLogoutBtn");
   if(menuLogout)menuLogout.style.display=currentUser?"block":"none";
-  startAccountPresence(currentUser,currentUsername||"GUEST");
-}
-
-/* REALTIME ACCOUNT PRESENCE — no database table required.
-   Green means this signed-in account currently has an active game session. */
-let accountPresenceChannel=null;
-let accountPresenceUserId=null;
-let accountPresenceRetry=null;
-
-function renderAccountPresence(isOnline, username){
-  const box=document.getElementById("accountPresenceBox");
-  const name=document.getElementById("accountPresenceName");
-  const status=document.getElementById("accountPresenceText");
-  if(!box||!name||!status)return;
-  box.classList.toggle("online",!!isOnline);
-  box.classList.toggle("offline",!isOnline);
-  name.textContent=(username||"GUEST").toString().slice(0,16).toUpperCase();
-  status.textContent=isOnline?"ONLINE · PLAYING":"OFFLINE";
-}
-async function stopAccountPresence(){
-  if(accountPresenceRetry){clearTimeout(accountPresenceRetry);accountPresenceRetry=null;}
-  const old=accountPresenceChannel;
-  accountPresenceChannel=null;
-  accountPresenceUserId=null;
-  if(old){
-    try{await old.untrack();}catch(e){}
-    try{await supabaseClient.removeChannel(old);}catch(e){}
-  }
-  renderAccountPresence(false,currentUsername||"GUEST");
-}
-function renderOnlinePlayers(){
-  const list=document.getElementById("onlinePlayersList");
-  const count=document.getElementById("onlinePlayersCount");
-  if(!list||!count)return;
-  const state=accountPresenceChannel?.presenceState?.()||{};
-  const players=new Map();
-  Object.values(state).flat().forEach(entry=>{
-    if(entry?.user_id&&entry?.status==="playing")players.set(entry.user_id,(entry.username||"PLAYER").toString());
-  });
-  const names=[...players.values()].sort((a,b)=>a.localeCompare(b));
-  count.textContent=names.length+ (names.length===1?" player online":" players online");
-  list.replaceChildren();
-  if(!names.length){
-    const empty=document.createElement("p");empty.textContent="No players are online right now.";empty.style.cssText="color:#aab89f;font-size:13px;text-align:center;padding:12px";list.appendChild(empty);return;
-  }
-  names.forEach(username=>{
-    const row=document.createElement("div");row.style.cssText="display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid #285b39;border-radius:8px;background:#0b1d11";
-    const dot=document.createElement("span");dot.style.cssText="width:9px;height:9px;border-radius:50%;background:#25ed78;box-shadow:0 0 8px #25ed78;flex:none";
-    const label=document.createElement("b");label.textContent=username;label.style.cssText="color:#e8f5e8;font-size:13px;overflow-wrap:anywhere";
-    row.append(dot,label);list.appendChild(row);
-  });
-}
-function openOnlinePlayers(){
-  const modal=document.getElementById("onlinePlayersModal");
-  if(modal){modal.style.display="flex";renderOnlinePlayers();}
-}
-function closeOnlinePlayers(){const modal=document.getElementById("onlinePlayersModal");if(modal)modal.style.display="none";}
-
-async function startAccountPresence(user, username){
-  const userId=user?.id||null;
-  if(accountPresenceChannel&&accountPresenceUserId===userId){
-    renderAccountPresence(!!userId,username||"GUEST");
-    renderOnlinePlayers();
-    return;
-  }
-  await stopAccountPresence();
-  accountPresenceUserId=userId;
-  renderAccountPresence(false,username||"GUEST");
-  const channel=supabaseClient.channel("cookie-void-account-presence",{
-    config:{presence:{key:userId||("guest-"+Math.random().toString(36).slice(2))}}
-  });
-  accountPresenceChannel=channel;
-  channel.on("presence",{event:"sync"},()=>{
-    const state=channel.presenceState();
-    const active=Object.values(state).flat().some(entry=>
-      entry?.user_id===userId && entry?.status==="playing"
-    );
-    if(accountPresenceChannel===channel){renderAccountPresence(!!userId&&active,username||"GUEST");renderOnlinePlayers();}
-  });
-  channel.subscribe(async(state)=>{
-    if(accountPresenceChannel!==channel)return;
-    if(state==="SUBSCRIBED"){
-      if(!userId){renderOnlinePlayers();return;}
-      try{
-        await channel.track({
-          user_id:userId,
-          username:username||"PLAYER",
-          status:"playing",
-          last_seen:new Date().toISOString()
-        });
-        renderAccountPresence(true,username||"PLAYER");
-        renderOnlinePlayers();
-      }catch(error){
-        console.warn("Account presence tracking failed:",error);
-        renderAccountPresence(false,username||"PLAYER");
-      }
-    }else if(state==="CHANNEL_ERROR"||state==="TIMED_OUT"||state==="CLOSED"){
-      renderAccountPresence(false,username||"GUEST");
-      renderOnlinePlayers();
-    }
-  });
 }
 async function refreshRegisteredPlayerCount(){
   const el=document.getElementById("onlinePlayerCount");
@@ -2460,6 +2350,7 @@ function saveGame(showFeedback=true){
 
 function loadGame(dataOverride=null){
 try{
+cvMigrateCookieDiscovery();
 const saved=localStorage.getItem(SAVE_KEY);if(!saved&&!dataOverride)return;
 const data=dataOverride||JSON.parse(saved);
 if(data.playableCharacter){
@@ -2559,7 +2450,10 @@ if(data.ownerId!==undefined)owner=data.ownerId||null;
 if(data.weekBase&&data.weekBase.week===getWeeklyKey())localStorage.setItem(WEEK_BASE_KEY,JSON.stringify(data.weekBase));
 else localStorage.removeItem(WEEK_BASE_KEY);
 weeklyGain();
-
+const legacyNodes=["goldCoin","goldClick","goldAuto","crackedPower","crackedLong","crackedQuick"];
+if(!expansionState.cookieSkillRefunded){let refund=0;legacyNodes.forEach(id=>{refund+=Math.max(0,Math.floor(Number(expansionState.skillNodes?.[id])||0));if(expansionState.skillNodes)delete expansionState.skillNodes[id]});expansionState.skillPoints=Math.max(0,Number(expansionState.skillPoints)||0)+refund;expansionState.cookieSkillRefunded=true;}
+venomStacks=Math.max(0,Math.min(10,Number(expansionState.venomStacks)||0));venomLastClickAt=Math.max(0,Number(expansionState.venomLastClickAt)||0);
+cvMigrateCookieDiscovery();refreshVenomTimers();
 document.getElementById("saveStatus").innerText="✓ Saved progress loaded.";
 }catch(error){
 document.getElementById("saveStatus").innerText="Could not load saved progress.";
@@ -2889,7 +2783,7 @@ autoCritChance=capCritChance(autoCritChance);
 
 document.getElementById("score").innerText="Score: "+fmt(score);
 document.getElementById("coins").innerText="Coins: "+fmt(coins);
-document.getElementById("power").innerText="Per Click: "+fmt(weakenBig(clickPower))+" | Auto: "+fmt(weakenBig(autoEff(autoPower)))+"/tap ("+(autoIntervalMs()/1000).toFixed(1)+"s)"+(hasCrackedCookie()?" | Charged attack unlocked":" | Tap attack only")+(sinsCount>0?" ☠ Weakened x"+sinsCount:"");
+document.getElementById("power").innerText="Per Click: "+fmt(weakenBig(clickPower))+" | Auto: "+fmt(weakenBig(autoEff(autoPower)))+"/tap ("+(autoIntervalMs()/1000).toFixed(1)+"s)"+(hasCrackedCookie()?" | Charged attack unlocked":" | Tap attack")+(sinsCount>0?" ☠ Weakened x"+sinsCount:"");
 document.getElementById("critInfo").innerText="CRIT: "+critChance.toFixed(1)+"% Chance | +"+fmt(tapCritBonus())+"% Damage"+(critDamageBonusPercent>0?" ( +"+critDamageBonusPercent.toFixed(1)+"% bonus )":"");
 document.getElementById("autoCritInfo").innerText="AUTO CRIT: "+autoChanceEff().toFixed(1)+"% Chance | +"+fmt(autoCritBonus())+"% Damage"+(autoCritDamageBonusPercent>0?" ( +"+autoCritDamageBonusPercent.toFixed(1)+"% bonus )":"");
 document.getElementById("chestInfo").innerText="Chests: "+normalChests+" | Mythical: "+mythicalChests;
@@ -2991,7 +2885,7 @@ update();
 function cvPriceGrowthPct(){
  const kills=Math.max(0,Number(expansionState.bossKills||0));
  const rebirths=Math.max(0,Number(totalRebirths||0));
- return Math.min(142,122+Math.floor(Math.sqrt(kills)*3)+Math.floor(rebirths*2));
+ return Math.min(125,108+Math.floor(Math.sqrt(kills)*1.5)+Math.floor(rebirths*1.5));
 }
 function cvGrowPrice(value){const pct=cvPriceGrowthPct();return multiplyBig(value,BigInt(pct),100n)}
 function getTotalCost(basePrice){
@@ -3080,8 +2974,7 @@ playBuy();document.getElementById("message").innerText="Auto upgraded! "+fmt(aut
 function buyAutoSpeed(){
 let available=Math.min(buyAmount,60-autoSpeedLevel);
 if(available<=0){playError();document.getElementById("message").innerText="Auto Tap Speed is already at its maximum!";return}
-let totalCost=0n,temp=prices.autoSpeed;
-for(let i=0;i<available;i++){totalCost+=temp;temp=cvGrowPrice(temp)}
+const oldAmount=buyAmount;buyAmount=available;const totalCost=getTotalCost(prices.autoSpeed);buyAmount=oldAmount;
 if(coins<totalCost){playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins for the speed upgrade!";return}
 coins-=totalCost;
 for(let i=0;i<available;i++){
@@ -3120,7 +3013,8 @@ function rebirthMultiplierBig(value){return value*BigInt(100+permanentRebirthBon
 function addEarnedCoins(baseGain){
   /* The supplied damage gain already includes the permanent rebirth multiplier. */
   let extra=0n;
-  const cbp=coinBonusPercent+10*skills.fortune+(hasGoldenCookie()?50+10*cvSkillRank("goldCoin"):0);
+  const externalCoinBonus=coinBonusPercent+10*skills.fortune;
+  const cbp=hasGoldenCookie()?externalCoinBonus*2:externalCoinBonus;
   if(cbp>0){
     const bonusTotal=baseGain*BigInt(cbp)+BigInt(coinBonusRemainder);
     extra=bonusTotal/100n;
@@ -3131,27 +3025,45 @@ function addEarnedCoins(baseGain){
 /* TAP interval: starts at 4.0s, each upgrade -0.1s, minimum 2.0s. */
 function clickCooldownMs(){return 1500}
 let clickReadyAt=0;let cookieChargeStarted=0;let cookieChargeTimer=null;let cookieChargeMs=0;
+let venomStacks=Math.max(0,Math.min(10,Number(expansionState.venomStacks)||0)),venomLastClickAt=Math.max(0,Number(expansionState.venomLastClickAt)||0),venomDecayTimer=null,venomDotTimer=null,patienceTimer=null,patienceLastGrade="MISS",patienceCycleMs=2500;
+function cvDiscovery(){try{return JSON.parse(localStorage.getItem(DISCOVERY_KEY)||"null")}catch(e){return null}}
+function cvCookieName(){const d=cvDiscovery();return d?.cookieName||""}
+function cvHasCookie(name){return cvCookieName()===name}
+function cvMigrateCookieDiscovery(){try{const d=cvDiscovery();if(!d)return;const map={"Unmarked Cookie":"Cookie of Venom","Pale Cookie":"Shadow Cookie Tricky","Weathered Cookie":"Cookie of Patience","Golden Cookie":"Cookie of Midas Touch","Cracked Cookie":"Cookie of Strength"};if(map[d.cookieName]){d.legacyCookieName=d.cookieName;d.cookieName=map[d.cookieName];d.cookieDesc=(DISCOVERY_COOKIES.find(c=>c.name===d.cookieName)||{}).desc||d.cookieDesc;localStorage.setItem(DISCOVERY_KEY,JSON.stringify(d));}}catch(e){}}
+function hasCrackedCookie(){return cvHasCookie("Cookie of Strength")||cvCookieName()==="Cracked Cookie"}
+function hasGoldenCookie(){return cvHasCookie("Cookie of Midas Touch")||cvCookieName()==="Golden Cookie"}
+function hasVenomCookie(){return cvHasCookie("Cookie of Venom")}
+function hasTrickyCookie(){return cvHasCookie("Shadow Cookie Tricky")}
+function hasPatienceCookie(){return cvHasCookie("Cookie of Patience")}
+function patienceTiming(){const phase=Date.now()%patienceCycleMs;if(phase<260)return {grade:"YELLOW",mult:20};if(phase<650)return {grade:"WHITE",mult:10};return {grade:"MISS",mult:5}}
+function refreshVenomTimers(){if(venomDecayTimer)clearInterval(venomDecayTimer);if(venomDotTimer)clearInterval(venomDotTimer);if(patienceTimer)clearInterval(patienceTimer);venomDecayTimer=setInterval(()=>{if(!hasVenomCookie()||venomStacks<=0)return;if(Date.now()-venomLastClickAt>=5000){venomStacks=Math.max(0,venomStacks-1);venomLastClickAt=Date.now();expansionState.venomStacks=venomStacks;expansionState.venomLastClickAt=venomLastClickAt;const el=document.getElementById("message");if(el)el.innerText="Venom faded: "+venomStacks+" stack(s) remain.";update()}},1000);if(venomDotTimer)clearInterval(venomDotTimer);venomDotTimer=setInterval(()=>{if(!hasVenomCookie()||venomStacks<=0||!expansionState.boss||cvCombatPaused())return;const pct=venomStacks>=10?110:venomStacks*10;const base=weakenBig(clickPower)+weakenBig(autoEff(autoPower));let poison=base*BigInt(pct)/100n;if(poison<1n)poison=1n;dealBossDamage(poison,"venom");},1000);patienceTimer=setInterval(()=>{if(hasPatienceCookie())refreshCooldownBar()},50)}
+function crackedChargeBaseMs(){return 10000}
+function crackedChargeMaxMs(){return 10000}
+function crackedChargeTargetMs(){return 10000}
 let totalInputClicks=0;
 let clicksThisSecond=0;
 let activeCookiePointers=new Set();
 function updateClickStats(){
  const out=document.getElementById("clickStats");
- if(out)out.textContent="Charge your cookie attack for up to ×4 damage";
+ if(out){
+  if(hasCrackedCookie())out.textContent="COOKIE OF STRENGTH · Hold 1–10s: ×10 to ×20";
+  else if(hasVenomCookie())out.textContent="VENOM · "+venomStacks+"/10 stacks · poison fades after 5s without a click";
+  else if(hasTrickyCookie())out.textContent="DOUBLE FOOLERY · +100% guaranteed-critical bonus · costs 2 stamina";
+  else if(hasPatienceCookie())out.textContent="PATIENCE · Yellow ×20 · White ×10 · Miss ×5";
+  else if(hasGoldenCookie())out.textContent="MIDAS TOUCH · Earn enemy-scaled coins on every hit";
+  else out.textContent="Tap to attack";
+ }
  clicksThisSecond=0;
 }
 setInterval(updateClickStats,1000);
 function refreshCooldownBar(){
  const fill=document.getElementById("cdFill"),btn=document.getElementById("clickBtn");if(!fill||!btn)return;
- const pct=Math.min(100,Math.max(0,(Date.now()-cookieChargeStarted)/crackedChargeTargetMs()*100));fill.style.width=(cookieChargeStarted? pct:0)+"%";
+ const pct=hasPatienceCookie()?((Date.now()%patienceCycleMs)/patienceCycleMs*100):Math.min(100,Math.max(0,(Date.now()-cookieChargeStarted)/crackedChargeTargetMs()*100));fill.style.width=(hasPatienceCookie()?pct:(cookieChargeStarted?pct:0))+"%";
  if(cookieChargeStarted)btn.classList.add("cooling");else btn.classList.remove("cooling");
+ if(hasPatienceCookie())fill.style.background=patienceTiming().grade==="YELLOW"?"#ffd700":patienceTiming().grade==="WHITE"?"#fff":"#9b8b72";else fill.style.background="";
 }
-function hasCrackedCookie(){try{return JSON.parse(localStorage.getItem(DISCOVERY_KEY)||"null")?.cookieName==="Cracked Cookie"}catch(e){return false}}
-function hasGoldenCookie(){try{return JSON.parse(localStorage.getItem(DISCOVERY_KEY)||"null")?.cookieName==="Golden Cookie"}catch(e){return false}}
-function crackedChargeBaseMs(){return 3000}
-function crackedChargeMaxMs(){const base=crackedChargeBaseMs();const longer=1+cvSkillRank("crackedLong")*.5;return Math.max(2000,Math.min(8000,Math.round(base*longer)))}
-function crackedChargeTargetMs(){const base=crackedChargeMaxMs();const faster=cvSkillRank("crackedQuick")>0?0.6:1;return Math.max(2000,Math.min(8000,Math.round(base*faster)))}
-function startCookieCharge(event){if(isChoosing)return;if(event.pointerType==="mouse"&&event.button!==0)return;if(!hasCrackedCookie()){clickMe(event,0);return;}cookieChargeStarted=Date.now();cookieChargeMs=0;refreshCooldownBar();if(cookieChargeTimer)clearInterval(cookieChargeTimer);cookieChargeTimer=setInterval(refreshCooldownBar,50);}
-function releaseCookieCharge(event){if(!cookieChargeStarted)return;cookieChargeMs=Math.min(crackedChargeTargetMs(),Date.now()-cookieChargeStarted);cookieChargeStarted=0;if(cookieChargeTimer){clearInterval(cookieChargeTimer);cookieChargeTimer=null;}refreshCooldownBar();clickMe(event,cookieChargeMs);}
+function startCookieCharge(event){if(isChoosing||expansionState.gameOver)return;if(event.pointerType==="mouse"&&event.button!==0)return;if(!hasCrackedCookie()){clickMe(event,0);return;}cookieChargeStarted=Date.now();cookieChargeMs=0;refreshCooldownBar();if(cookieChargeTimer)clearInterval(cookieChargeTimer);cookieChargeTimer=setInterval(()=>{refreshCooldownBar();if(cookieChargeStarted&&Date.now()-cookieChargeStarted>=10000){cookieChargeMs=10000;cookieChargeStarted=0;if(cookieChargeTimer){clearInterval(cookieChargeTimer);cookieChargeTimer=null;}refreshCooldownBar();clickMe(event,cookieChargeMs);}},50);}
+function releaseCookieCharge(event){if(!cookieChargeStarted)return;cookieChargeMs=Math.min(10000,Date.now()-cookieChargeStarted);cookieChargeStarted=0;if(cookieChargeTimer){clearInterval(cookieChargeTimer);cookieChargeTimer=null;}refreshCooldownBar();clickMe(event,cookieChargeMs);}
 function clickMe(event,holdMs=0){
 if(isChoosing||expansionState.gameOver)return;
 const livingChar=cvSelectedCharacter();if(livingChar&&Number(cvVitals().hp)<=0){document.getElementById("message").innerText="You are knocked out. Recover HP before attacking.";return;}
@@ -3171,18 +3083,32 @@ totalCriticalHits++;
 }
 gain=weakenBig(gain);
 const crackedFound=hasCrackedCookie();
-const chargeMultiplier=crackedFound?1+3*Math.min(1,Math.max(0,holdMs)/crackedChargeTargetMs()):1;
-gain=gain*BigInt(Math.round(chargeMultiplier*1000000))/1000000n;
-if(crackedFound&&holdMs>=250)gain=gain*125n/100n;
-if(crackedFound)gain=multiplyBig(gain,BigInt(Math.round((cvSkillRank("crackedPower")>0?1.5:1)*10000)),10000n);
-if(hasGoldenCookie())gain=multiplyBig(gain,BigInt(Math.round((2*(1+cvSkillRank("goldClick")*.1))*10000)),10000n);
+const chargeSeconds=crackedFound?Math.max(0,Math.min(10,Math.floor(Math.max(0,holdMs)/1000))):0;
+const chargeMultiplier=crackedFound?(chargeSeconds>=10?20:(chargeSeconds>=1?9+chargeSeconds:1)):1;
+if(crackedFound&&chargeMultiplier>1)gain=gain*BigInt(chargeMultiplier);
+let patienceGrade=null;
+if(hasPatienceCookie()){patienceGrade=patienceTiming();patienceLastGrade=patienceGrade.grade;gain*=BigInt(patienceGrade.mult);}
+if(hasVenomCookie()){venomStacks=Math.min(10,venomStacks+1);venomLastClickAt=Date.now();expansionState.venomStacks=venomStacks;expansionState.venomLastClickAt=venomLastClickAt;}
 gain=rebirthMultiplierBig(gain);
 gain=multiplyBig(gain,BigInt(Math.round(cvCharacterMultiplier("click")*1000000)),1000000n);
 if(cvChar?.id==="rock"&&holdMs>=250)gain=gain*150n/100n;
 gain=gain*BigInt(100+10*skills.tap)/100n;
 gain=multiplyBig(gain,BigInt(Math.max(1,Math.round(cvEquippedMultiplier()*(expansionState.equipped.weapon==="starter_axe"?1.05:1)*(1+cvSkillRank("tap1")*.05+cvSkillRank("crit1")*.02)*cvDamageMultiplier()*FX.tapDmg*10000))),10000n);
 if(blackMarketBooks.tap&&blackMarketEnabled.tap)gain*=2n;
-dealBossDamage(gain,"tap");
+let trickyBonus=0n,trickyCrit=false;
+if(hasTrickyCookie()){
+ const stamina=cvVitals(),available=Math.max(0,Number(stamina.stamina)||0);
+ const fullCost=available>=2;
+ if(fullCost){stamina.stamina-=2;trickyCrit=true;}
+ else{stamina.stamina=0;trickyCrit=false;}
+ const critPct=trickyCrit?Math.max(0,Number(tapCritBonus())*cvCharacterCritMultiplier("clickCritDamage")):0;
+ trickyBonus=trickyCrit?gain*(100n+BigInt(Math.round(critPct)))/100n:gain/2n;
+ gain+=trickyBonus;
+}
+const midasTarget=expansionState.boss?{max:big(expansionState.boss.maxHp),reward:big(expansionState.boss.rewardCoins||1n)}:null;
+const dealt=dealBossDamage(gain,"tap");
+if(hasGoldenCookie()&&midasTarget&&dealt>0n){let earned=midasTarget.max>0n?midasTarget.reward*dealt/midasTarget.max:1n;if(earned<1n)earned=1n;addEarnedCoins(earned);}
+
 if(activeChar?.id==="rock"){
  const v=cvVitals();v.hp=Math.max(1,Number(v.hp||activeChar.hp)*.95);
 }
@@ -3194,7 +3120,7 @@ btn.classList.remove("cookie-bounce","crit-hit");void btn.offsetWidth;
 btn.classList.add(isCrit?"crit-hit":"cookie-bounce");
 
 let span=document.createElement("div");
-span.innerText=(holdMs>=250?"CHARGED ×"+chargeMultiplier.toFixed(1)+" ":"")+(isCrit?"CRIT! +"+fmt(gain):"+"+fmt(gain));
+span.innerText=(crackedFound&&chargeMultiplier>1?"CHARGED ×"+chargeMultiplier+" ":"")+(patienceGrade?patienceGrade.grade+" ×"+patienceGrade.mult+" ":"")+(hasVenomCookie()?"VENOM "+venomStacks+"/10 ":"")+(trickyBonus>0n?"TRICKY +"+fmt(trickyBonus)+(trickyCrit?" CRIT ":" "):"")+(isCrit?"CRIT! +"+fmt(gain):"+"+fmt(gain));
 span.className=isCrit?"float-crit":"float-text";
 const px=event&&Number.isFinite(event.clientX)?event.clientX:window.innerWidth/2;const py=event&&Number.isFinite(event.clientY)?event.clientY:window.innerHeight/2;span.style.left=(px-20)+"px";span.style.top=(py-20)+"px";
 document.body.appendChild(span);setTimeout(()=>span.remove(),900);
@@ -3229,9 +3155,8 @@ if(!confirm(
 "RESET COOKIE VOID?\n\n"+
 "This will erase ALL gameplay progression, including stats, skills, inventory, equipment, waves, boss progress, missions, and achievements.\n"+
 "Your saved progress will also be deleted.\n"+
-"Your account will NOT be deleted, and you will STAY SIGNED IN.\n"+
-"You can still log out later and sign back in using your username and password.\n"+
-"The origin story will play again next time you press PLAY.\n\n"+
+"Your account will NOT be deleted. You can sign in again anytime.\n"+
+"You will be signed out, and the origin story will play again next time you press PLAY.\n\n"+
 "This action cannot be undone."
 ))return;
 
@@ -3243,7 +3168,7 @@ blackMarketBooks={tap:false,auto:false,enemyGuide:false};blackMarketEnabled={tap
 rebirthCoins=0;totalRebirths=0;totalPlaySeconds=0;permanentRebirthBonusPct=0;skills={tap:0,auto:0,crit:0,sharp:0,fortune:0};
 /* Restore the entire progression object so wave, boss scaling/adaptation, inventory, equipment, health upgrades, missions, trophies, titles, and hidden unlocks all return to their true starting state. */
 expansionState=JSON.parse(JSON.stringify(CV_INITIAL_EXPANSION_STATE));
-clickReadyAt=0;cookieChargeStarted=0;cookieChargeMs=0;totalInputClicks=0;clicksThisSecond=0;activeCookiePointers.clear();
+clickReadyAt=0;cookieChargeStarted=0;cookieChargeMs=0;venomStacks=0;venomLastClickAt=0;expansionState.venomStacks=0;expansionState.venomLastClickAt=0;patienceLastGrade="MISS";totalInputClicks=0;clicksThisSecond=0;activeCookiePointers.clear();
 if(cookieChargeTimer!==null){clearInterval(cookieChargeTimer);cookieChargeTimer=null}
 cvDeb={};cvPauseStartedAt=null;
 lbSeason=LB_SEASON;lbBase=0n;owner=currentUser?currentUser.id:null;
@@ -3288,35 +3213,30 @@ document.getElementById("message").innerText="Game has been reset!";
 document.getElementById("saveStatus").innerText="Resetting account save…";
 hideChestNotif();showBottomUI();update();restartAutoScheduler();playLevelUp();
 
-/* Reset gameplay data only. Keep the authenticated Supabase session and account intact.
-   A later manual logout is the only action here that signs the player out. */
+/* Keep the Supabase account, replace its cloud save with a fresh state, then sign out
+   so old progress cannot be restored on the next login. */
 if(currentUser){
   const userId=currentUser.id;
   try{
-    owner=userId;
-    cloudSaveReadyUserId=userId;
     const freshSave=buildSaveData();
-    const serialized=serializeSaveData(freshSave);
-    localStorage.setItem(SAVE_KEY,serialized);
-    const safeSave=JSON.parse(serialized);
     const {error:saveError}=await supabaseClient.from("game_saves").upsert({
-      user_id:userId,save_data:safeSave,updated_at:new Date().toISOString()
+      user_id:userId,save_data:freshSave,updated_at:new Date().toISOString()
     },{onConflict:"user_id"});
     if(saveError)throw saveError;
-    document.getElementById("saveStatus").innerText="✓ Progress reset and saved. You are still signed in as "+(currentUsername||"your account")+".";
-    setAccountMessage("Game progress reset. Your account is still signed in and ready to play.");
+    const {error:signOutError}=await supabaseClient.auth.signOut();
+    if(signOutError)throw signOutError;
+    currentUser=null;currentUsername=null;cloudSaveReadyUserId=null;owner=null;
     updateAccountDisplay();
+    document.getElementById("saveStatus").innerText="Progress reset. Signed out. Your account is still available for future sign-ins.";
+    setAccountMessage("Game reset. Your account was kept and you can sign in again anytime.");
   }catch(error){
-    /* Preserve the signed-in session even if the cloud write fails. The reset remains local. */
     cloudSaveReadyUserId=null;
-    document.getElementById("saveStatus").innerText="Progress reset on this device, but the cloud reset could not be saved. You are still signed in; check your connection and save again.";
-    setAccountMessage(error.message||"Cloud reset failed. Your account is still signed in.",true);
-    console.error("Reset cloud save error:",error);
+    document.getElementById("saveStatus").innerText="Local progress reset, but cloud reset/sign-out failed. Check your connection before signing in again.";
+    setAccountMessage(error.message||"Cloud reset failed. Your account was not deleted.",true);
+    console.error("Reset cloud save/sign-out error:",error);
   }
 }else{
-  const guestSave=buildSaveData();
-  try{localStorage.setItem(SAVE_KEY,serializeSaveData(guestSave));}catch(e){}
-  document.getElementById("saveStatus").innerText="Progress reset and saved on this device. Your account was not changed.";
+  document.getElementById("saveStatus").innerText="Progress reset. Your account, if you have one, remains available.";
 }
 }
 
@@ -3381,14 +3301,20 @@ function performAutoTap(){
 if(cvCombatPaused())return;
 const vitals=cvVitals();if(cvSelectedCharacter()&&Number(vitals.hp)<=0)return;
 const FXa=cvFx();if(autoPower<=0n||FXa.noAuto)return;
-totalAutoTaps++;
 const cvChar=cvSelectedCharacter();
+/* Plunker's built-in automation consumes stamina for every auto attack. */
+if(cvChar?.id==="robot"){
+ if(Number(vitals.stamina)<1)return;
+ vitals.stamina=Math.max(0,Number(vitals.stamina)-1);
+ cvRenderVitals();
+}
+totalAutoTaps++;
 let isAutoCrit=!FXa.noCrit&&!FXa.noAutoCrit&&Math.random()*100<Math.min(100,(autoChanceEff()+cvSkillRank("auto2")*2)*cvCharacterCritMultiplier("autoCritChance"));
 const apw=autoEff(autoPower);
 let gain=isAutoCrit?(apw*(100n+BigInt(Math.round(Number(autoCritBonus())*cvCharacterCritMultiplier("autoCritDamage"))))*BigInt(Math.round((100+autoCritDamageBonusPercent)*1000000)))/10000000000n:apw;
 if(isAutoCrit)totalAutoCriticalHits++;
 gain=weakenBig(gain);
-if(hasGoldenCookie())gain=multiplyBig(gain,BigInt(Math.round(Math.min(1,.8+cvSkillRank("goldAuto")*.04)*10000)),10000n);
+
 gain=rebirthMultiplierBig(gain);
 gain=multiplyBig(gain,BigInt(Math.round(cvCharacterMultiplier("auto")*1000000)),1000000n);
 gain=gain*BigInt(100+10*skills.auto)/100n;
@@ -3418,28 +3344,8 @@ scheduleAutoTap();
 
 /* AUTOMATIC BACKUP: local save every 15 seconds; cloud save at most once a minute when signed in. */
 setInterval(()=>saveGame(false),15000);
-document.addEventListener("visibilitychange",()=>{
-  if(document.visibilityState==="hidden"){
-    saveGame(false);
-    if(accountPresenceChannel)accountPresenceChannel.untrack().catch(()=>{});
-    renderAccountPresence(false,currentUsername||"GUEST");
-  }else if(currentUser){
-    if(accountPresenceChannel&&accountPresenceUserId===currentUser.id){
-      accountPresenceChannel.track({
-        user_id:currentUser.id,
-        username:currentUsername||"PLAYER",
-        status:"playing",
-        last_seen:new Date().toISOString()
-      }).then(()=>renderAccountPresence(true,currentUsername||"PLAYER")).catch(()=>{});
-    }else{
-      startAccountPresence(currentUser,currentUsername||"PLAYER");
-    }
-  }else{renderOnlinePlayers();}
-});
-window.addEventListener("pagehide",()=>{
-  saveGame(false);
-  if(accountPresenceChannel)accountPresenceChannel.untrack().catch(()=>{});
-});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveGame(false)});
+window.addEventListener("pagehide",()=>saveGame(false));
 
 /* ================= COOKIE VOID: RPG EXPANSION ================= */
 const CV_CONDITIONS=["Blinded","Charmed","Deafened","Frightened","Grappled","Incapacitated","Invisible","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious","Burning","Bleeding","Frozen","Slowed","Weakened","Cursed","Jammed","Overheated","Rusted","Glitched"];
@@ -3459,8 +3365,6 @@ const CV_ARMORS=[
 const CV_AMULETS=[{id:"oak_charm",name:"Oak Charm",rarity:"Common",resist:["Poisoned"],mult:1.03,desc:"×1.03 damage; resists Poisoned"},{id:"clarity_amulet",name:"Clarity Amulet",rarity:"Uncommon",resist:["Blinded","Charmed","Deafened"],mult:1.05,desc:"×1.05 damage; resists Blinded, Charmed and Deafened"},{id:"warding_amulet",name:"Warding Amulet",rarity:"Uncommon",resist:["Cursed","Frightened","Weakened"],mult:1.02,desc:"×1.02 damage; resists Cursed, Frightened and Weakened"}];
 const CV_SKILLS=[
  {id:"tap1",branch:"Tapper",name:"Firm Grip",desc:"+5% tap damage per rank",max:5},{id:"tap2",branch:"Tapper",name:"Heavy Hand",desc:"+2% tap crit damage per rank",max:5,requires:"tap1"},{id:"auto1",branch:"Automator",name:"Efficient Gears",desc:"+5% auto damage per rank",max:5},{id:"auto2",branch:"Automator",name:"Precision Engine",desc:"+2% auto crit chance per rank",max:5,requires:"auto1"},{id:"crit1",branch:"Critical",name:"Critical Study",desc:"+2% crit damage per rank",max:5},{id:"crit2",branch:"Critical",name:"Keen Instinct",desc:"+1% tap crit chance per rank",max:5,requires:"crit1"},{id:"guard1",branch:"Guardian",name:"Steady Resolve",desc:"+5% general debuff resistance per rank",max:5},{id:"fortune1",branch:"Fortune",name:"Treasure Sense",desc:"+3% coin gain per rank",max:5},{id:"weapon1",branch:"Arsenal",name:"Weapon Training",desc:"+5% equipped weapon multiplier per rank",max:5},{id:"alchemy1",branch:"Alchemy",name:"Longer Brews",desc:"+10 seconds potion duration per rank",max:5},{id:"boss1",branch:"Slayer",name:"Boss Breaker",desc:"+5% damage against bosses per rank",max:5},{id:"merchant1",branch:"Fortune",name:"Fair Bargain",desc:"-2% market tax per rank",max:5},
- {id:"goldCoin",branch:"Golden Cookie",name:"Golden Fortune",desc:"Golden Cookie: +10% extra coin gain per rank",max:5},{id:"goldClick",branch:"Golden Cookie",name:"Golden Touch",desc:"Golden Cookie: +10% click damage per rank",max:5,requires:"goldCoin"},{id:"goldAuto",branch:"Golden Cookie",name:"Balanced Gold",desc:"Golden Cookie: reduces its -20% auto damage penalty by 4% per rank",max:5,requires:"goldClick"},
- {id:"crackedPower",branch:"Cracked Cookie",name:"Fractured Force",desc:"Cracked Cookie: ×1.5 charged damage",max:1},{id:"crackedLong",branch:"Cracked Cookie",name:"Deep Charge",desc:"Cracked Cookie: +50% maximum charge time per rank, capped at 8 seconds",max:5,requires:"crackedPower"},{id:"crackedQuick",branch:"Cracked Cookie",name:"Quick Release",desc:"Cracked Cookie: ×0.6 charge time, never below 2 seconds",max:1,requires:"crackedLong"},
  {id:"resist1",branch:"Warden",name:"Ward Training",desc:"+3% chance to resist any debuff per rank",max:5},{id:"resist2",branch:"Warden",name:"Elemental Ward",desc:"+5% resistance to Burning, Frozen and Poisoned per rank",max:5,requires:"resist1"},{id:"resist3",branch:"Warden",name:"Control Ward",desc:"+5% resistance to Stunned, Paralyzed, Restrained and Grappled per rank",max:5,requires:"resist2"},{id:"resist4",branch:"Warden",name:"Mind Ward",desc:"+5% resistance to Blinded, Charmed, Deafened, Frightened and Cursed per rank",max:5,requires:"resist3"},{id:"resist5",branch:"Warden",name:"Disruption Ward",desc:"+5% resistance to Jammed, Overheated, Rusted and Glitched per rank",max:5,requires:"resist4"}
 ];
 function cvToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
@@ -3528,7 +3432,9 @@ function cvSpawnBoss(challenge=false){
  const lvl=Math.floor(k/CV_BOSSES.length)+1;
  const hp=cvBossHPFor(challenge?240:(isBoss?36:3),k);
  const name=challenge?"THE HOLLOW KNIGHT":(isBoss?def.n+(lvl>1?" Lv."+lvl:""):def.n);
- expansionState.boss={name,hp:hp.toString(),maxHp:hp.toString(),challenge:!!challenge,type:def.type,number:defeated+1,isBoss,wave:expansionState.wave,emoji:def.emoji||"♟",rewardPoints:isBoss?100n*BigInt(k+1):10n*BigInt(defeated+1),rewardCoins:isBoss?75n*BigInt(k+1):8n*BigInt(defeated+1)};
+ const enemyRewardScale=BigInt(Math.max(1,Math.floor(Math.sqrt(defeated+1))));
+ const bossRewardScale=BigInt(Math.max(1,Math.floor(Math.sqrt(k+1))));
+ expansionState.boss={name,hp:hp.toString(),maxHp:hp.toString(),challenge:!!challenge,type:def.type,number:defeated+1,isBoss,wave:expansionState.wave,emoji:def.emoji||"♟",rewardPoints:isBoss?100n*bossRewardScale:10n*enemyRewardScale,rewardCoins:isBoss?75n*bossRewardScale:8n*enemyRewardScale};
  cvDeb={};expansionState.bossDebuff=null;expansionState.bossDebuffUntil=0;expansionState.bossDebuffPending=null;expansionState.nextBossAttack=Date.now()+(isBoss?9000:11000);
  document.getElementById("message").innerText=(isBoss?"⚠ BOSS: ":"A creature approaches: ")+name+". Click the cookie to attack!";
  cvRenderCombat();saveGame(false)}
@@ -3550,6 +3456,7 @@ function cvBossAttack(){const b=expansionState.boss;if(!b||expansionState.gameOv
  if(activeChar?.id==="buff")incoming=Math.ceil(incoming*(Object.keys(cvDeb).length?1:.5));
  if(activeChar?.id==="rock")incoming=Math.ceil(incoming*(isMajor?1.4:.7));
  if(activeChar?.id==="tree"&&cvDeb.Burning&&cvDeb.Burning>Date.now())incoming*=2;
+ if(hasPatienceCookie())incoming=Math.max(1,Math.ceil(incoming*.8));
  const adaptationReduction=cvBossAdaptationReduction(b);
  if(adaptationReduction>0)incoming=Math.max(1,Math.round(incoming*(100-adaptationReduction)/100));
  v.hp=Math.max(0,Number(v.hp)-incoming);
@@ -3558,12 +3465,14 @@ function cvBossAttack(){const b=expansionState.boss;if(!b||expansionState.gameOv
  if(v.hp<=0){document.getElementById("message").innerText=attackMessage+" You have been defeated.";cvTriggerGameOver();saveGame(false);return}
  const types={infernal:["Burning","Frightened","Weakened","Overheated","Prone"],frost:["Frozen","Slowed","Restrained","Rusted","Grappled"],hexed:["Cursed","Charmed","Blinded","Glitched","Deafened"],venomous:["Poisoned","Bleeding","Weakened","Jammed","Invisible"]};const list=types[b.type]||CV_CONDITIONS;const c=list[Math.floor(Math.random()*list.length)];if(cvResists(c)){document.getElementById("message").innerText=attackMessage+" Your resistance blocked the incoming "+c+" debuff.";return}const warningMs=Math.max(1200,4200-Math.min(2200,kills*35)-(b.isBoss?700:0));const duration=6+Math.min(8,kills*.08)+(b.isBoss?3:0);expansionState.bossDebuffPending={condition:c,applyAt:Date.now()+warningMs,duration};document.getElementById("message").innerText=attackMessage+" WARNING: "+b.name+" is preparing "+c+"! It takes effect in "+(warningMs/1000).toFixed(1)+"s.";cvRenderCombat();saveGame(false)}
 function cvApplyPendingDebuff(){const pending=expansionState.bossDebuffPending;if(!pending||Date.now()<pending.applyAt)return;const c=pending.condition;if(cvResists(c)){expansionState.bossDebuffPending=null;document.getElementById("message").innerText="Your resistance blocked "+c+".";return}const armor=cvItem(CV_ARMORS,expansionState.equipped.armor);const secs=pending.duration*(expansionState.equipped.amulet?0.7:1)*(armor?.durationMult||1);cvDeb[c]=Date.now()+secs*1000;expansionState.bossDebuff=c;expansionState.bossDebuffUntil=cvDeb[c];expansionState.bossDebuffPending=null;document.getElementById("message").innerText="DEBUFF ACTIVE: "+c+" — "+CV_CONDITION_EFFECT[c]+" ("+Math.round(secs)+"s)";cvRenderCombat();saveGame(false)}
-function dealBossDamage(gain,source){const b=expansionState.boss;if(!b||!gain||gain<=0n)return;if(Math.random()<cvFx().miss)return;let pct=Math.max(1,Math.round(cvDebuffMultiplier()*10000));let amount=gain*BigInt(pct)/10000n;amount=multiplyBig(amount,BigInt(100+cvSkillRank("boss1")*5),100n);
+function dealBossDamage(gain,source){const b=expansionState.boss;if(!b||b.defeated||big(b.hp)<=0n||!gain||gain<=0n)return 0n;if(Math.random()<cvFx().miss)return 0n;let pct=Math.max(1,Math.round(cvDebuffMultiplier()*10000));let amount=gain*BigInt(pct)/10000n;amount=multiplyBig(amount,BigInt(100+cvSkillRank("boss1")*5),100n);
  if(source==="tap"&&b.isBoss&&!b.challenge&&expansionState.equipped.weapon==="long_sword")amount=amount*150n/100n;
  if(source==="tap"&&b.isBoss&&!b.challenge&&Date.now()<expansionState.potionsActiveUntil&&expansionState.potionBossPct>0)amount=amount*BigInt(100+expansionState.potionBossPct)/100n;
- if(amount<1n)amount=1n;let hp=big(b.hp);if(b.challenge){/* Challenge HP is calibrated to 100× the player's strongest source. */}hp=hp>amount?hp-amount:0n;b.hp=hp.toString();expansionState.bossDamage=(big(expansionState.bossDamage)+amount).toString();if(hp===0n)cvDefeatBoss();else cvRenderCombat()}
+ if(amount<1n)amount=1n;let hp=big(b.hp);if(b.challenge){/* Challenge HP is calibrated to 100× the player's strongest source. */}const actual=hp<amount?hp:amount;hp=hp>amount?hp-amount:0n;b.hp=hp.toString();expansionState.bossDamage=(big(expansionState.bossDamage)+actual).toString();if(hp===0n)cvDefeatBoss();else cvRenderCombat();return actual}
 function cvDefeatBoss(){
- const b=expansionState.boss;if(!b)return;
+ const b=expansionState.boss;if(!b||b.defeated)return;
+ /* Mark the target before granting anything, preventing duplicate rewards. */
+ b.defeated=true;
  if(b.isBoss&&!b.challenge)expansionState.bossAdaptation={bossKey:"",losses:0};
  expansionState.bossKills++;
  if(!b.challenge){if(b.isBoss){expansionState.wave=1;expansionState.bossReady=false;}else if(Number(expansionState.wave)>=7){expansionState.wave=7;expansionState.bossReady=true;}else{expansionState.wave=Math.min(7,Number(expansionState.wave||1)+1);}}
@@ -3692,11 +3601,9 @@ const CV_TREE_PATHS=[
 {name:"AUTOMATOR",color:"#4bbde0",angle:-45,nodes:["auto1","auto2","weapon1"]},
 {name:"FORTUNE",color:"#e4c34e",angle:155,nodes:["fortune1","merchant1","alchemy1"]},
 {name:"SLAYER",color:"#dc6262",angle:-90,nodes:["guard1","boss1"]},
-{name:"WARDEN",color:"#82c99b",angle:90,nodes:["resist1","resist2","resist3","resist4","resist5"]},
-{name:"GOLDEN COOKIE",color:"#f6d365",angle:0,cookie:"golden",nodes:["goldCoin","goldClick","goldAuto"]},
-{name:"CRACKED COOKIE",color:"#b99a8a",angle:45,cookie:"cracked",nodes:["crackedPower","crackedLong","crackedQuick"]}
+{name:"WARDEN",color:"#82c99b",angle:90,nodes:["resist1","resist2","resist3","resist4","resist5"]}
 ];
-const CV_ICON={tap1:"✊",tap2:"⚒",crit1:"✹",crit2:"◎",auto1:"⚙",auto2:"⌘",weapon1:"†",fortune1:"◈",merchant1:"⇄",alchemy1:"⚗",guard1:"⬡",boss1:"⚔",goldCoin:"G",goldClick:"✦",goldAuto:"◇",crackedPower:"✧",crackedLong:"⌛",crackedQuick:"↯",resist1:"◈",resist2:"❄",resist3:"⬡",resist4:"✧",resist5:"⌘"};
+const CV_ICON={tap1:"✊",tap2:"⚒",crit1:"✹",crit2:"◎",auto1:"⚙",auto2:"⌘",weapon1:"†",fortune1:"◈",merchant1:"⇄",alchemy1:"⚗",guard1:"⬡",boss1:"⚔",resist1:"◈",resist2:"❄",resist3:"⬡",resist4:"✧",resist5:"⌘"};
 const CV_MAP={w:1040,h:1040,cx:520,cy:520,first:112,step:76};
 let cvSel=null,cvScrolled=false;
 function cvPathVisible(p){return !p.cookie||(p.cookie==="golden"?hasGoldenCookie():hasCrackedCookie())}
@@ -3728,9 +3635,9 @@ function cvRenderSkillTree(){
  });
  const root=mkEl("button","cvNode cvRootNode"+(cvSel==="root"?" sel":""),"◉");root.appendChild(mkEl("small","","START"));root.onclick=()=>{cvSel="root";cvRenderSkillTree()};place(root,CV_MAP.cx,CV_MAP.cy,34);
  view.appendChild(map);host.appendChild(view);
- host.appendChild(mkEl("small","","Drag to explore the constellation. Cookie-specific branches appear only after you discover that cookie."));
+ host.appendChild(mkEl("small","","Drag to explore the constellation. Cookie-specific empowerment branches have been removed."));
  const d=mkEl("div","meta-card");
- if(cvSel==="root")d.appendChild(mkEl("small","","THE CORE. Choose a path and spend Skill Points to unlock its nodes. The next node opens when the previous node reaches rank 3. Golden Cookie and Cracked Cookie paths only appear after discovering the matching cookie."));
+ if(cvSel==="root")d.appendChild(mkEl("small","","THE CORE. Choose a general progression path and spend Skill Points to unlock its nodes. The next node opens when the previous node reaches rank 3."));
  else if(cvSel&&cvNodeState(cvSel).n&&!cvNodeState(cvSel).hidden){
   const s2=cvNodeState(cvSel),n=s2.n,par=s2.par?CV_SKILLS.find(x=>x.id===s2.par):null;
   d.appendChild(mkEl("b","",(CV_ICON[cvSel]||"✦")+" "+n.name+" — rank "+s2.r+"/"+n.max));d.appendChild(mkEl("small","",n.desc));
@@ -3792,8 +3699,10 @@ cvTimer();setInterval(cvTimer,1000);
 
 /* INITIALIZATION */
 checkWeeklyReset();
+cvMigrateCookieDiscovery();
 showFirstLaunchUpdateLog();
 loadGame();
+refreshVenomTimers();
 cvEnsureDaily();
 refreshAuthSession();
 setCardMode(cardClaimMode);
@@ -3804,4 +3713,4 @@ update();
 
 </script>
 </body>
-</html>
+ </html>
