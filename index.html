@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COOKIE VOID V13.3 — Plunker Combat Fix</title>
+<title>COOKIE VOID V14.0 — Fixed Combat Rewards</title>
 
 <style>
 *{box-sizing:border-box}
@@ -623,7 +623,7 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 
 <div id="mainMenu">
 <h1>✦ COOKIE VOID ✦</h1>
-<div class="menu-version">V13.3 · PLUNKER COMBAT FIX</div>
+<div class="menu-version">V13.5 · PLUNKER STARTER DAMAGE</div>
 <div id="onlinePlayerCount" style="color:#aaa;font-size:13px">◎ Registered players: …</div>
 <div id="accountStatusMenu" style="color:#c9aaff;font-size:13px;text-align:center">Not signed in</div>
 <button class="menu-btn" id="playMenuBtn" type="button" data-menu-action="play">▶ PLAY</button>
@@ -845,11 +845,11 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <button id="amt10" onclick="setAmount(10)">x10</button>
 <button id="amt100" onclick="setAmount(100)">x100</button>
 </div>
-<div class="shop"><b>Double Tap</b><br><span id="desc1">Each click = +1</span><br>Owned: <span id="count1">0</span><br>Cost: <span id="price1">50</span> Coins<br><button onclick="buy('double')">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop"><b id="title1">Double Tap</b><br><span id="desc1">Each click = +1</span><br>Owned: <span id="count1">0</span><br>Cost: <span id="price1">50</span> Coins<br><button onclick="buy('double')">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop" style="border-color:#75d68b"><b>♥ HEALTH</b><br><span>Increase your character's maximum HP by +10. Character base stats stay unchanged.</span><br>Owned: <span id="countHealth">0</span><br>Cost: <span id="priceHealth">1,000</span> Coins<br><button onclick="buyHealth()">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop" style="border-color:#75d68b;background:rgba(117,214,139,.08)"><b>✚ HEALTH REGENERATION</b><br><span id="descHealthRegen">Restore 1 HP per second. Upgrade up to 5 HP per second. Does not affect Tree Guy.</span><br>Level: <span id="countHealthRegen">1 / 5</span><br>Cost: <span id="priceHealthRegen">5,000</span> Coins<br><button id="buyHealthRegenBtn" onclick="buyHealthRegen()">BUY x<span class="buyLabel">1</span></button></div>
-<div class="shop"><b>Triple Tap</b><br><span id="desc2">Each click = +4</span><br>Owned: <span id="count2">0</span><br>Cost: <span id="price2">150</span> Coins<br><button onclick="buy('triple')">BUY x<span class="buyLabel">1</span></button></div>
-<div class="shop"><b>Mega Tap</b><br><span id="desc3">Each click = +10</span><br>Owned: <span id="count3">0</span><br>Cost: <span id="price3">500</span> Coins<br><button onclick="buy('mega')">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop"><b id="title2">Triple Tap</b><br><span id="desc2">Each click = +4</span><br>Owned: <span id="count2">0</span><br>Cost: <span id="price2">150</span> Coins<br><button onclick="buy('triple')">BUY x<span class="buyLabel">1</span></button></div>
+<div class="shop"><b id="title3">Mega Tap</b><br><span id="desc3">Each click = +10</span><br>Owned: <span id="count3">0</span><br>Cost: <span id="price3">500</span> Coins<br><button onclick="buy('mega')">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop" style="border-color:#00e5ff"><b>◎ CRIT CHANCE</b><br><span id="descCritChance">+0.1% Crit Chance</span><br>Owned: <span id="countCritChance">0</span><br>Cost: <span id="priceCritChance">100</span> Coins<br><button onclick="buyCritChance()">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop" style="border-color:red"><b>✹ CRIT DAMAGE</b><br><span id="descCritDmg">+1% Crit Damage</span><br>Owned: <span id="countCritDmg">0</span><br>Cost: <span id="priceCritDmg">150</span> Coins<br><button onclick="buyCritDamage()">BUY x<span class="buyLabel">1</span></button></div>
 <div class="shop"><b>Auto Tapper</b><br><span id="descAuto">+5 per tap</span><br>Owned: <span id="countAuto">0</span><br>Cost: <span id="priceAuto">300</span> Coins<br><button onclick="buyAuto()">BUY x<span class="buyLabel">1</span></button></div>
@@ -924,8 +924,44 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <div id="updateLogModal" role="dialog" aria-modal="true" aria-labelledby="updateLogTitle" style="display:none;position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.94);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:14px">
  <div class="modal-box" style="width:100%;max-width:620px;max-height:90vh;overflow-y:auto;border:1px solid #a8c58c;background:linear-gradient(150deg,#17251a,#080d09);">
   <button class="closeBtn" type="button" onclick="closeUpdateLog()">X</button>
-  <h2 id="updateLogTitle" style="text-align:center;color:#e7efcf;margin:4px 30px 0 0">COOKIE VOID — V13.4 UPDATE LOG</h2>
-  <p style="text-align:center;color:#b8ce9b;margin:0">ECONOMY BALANCE & SHOP PURCHASE FIX</p>
+  <h2 id="updateLogTitle" style="text-align:center;color:#e7efcf;margin:4px 30px 0 0">COOKIE VOID — V13.8 UPDATE LOG</h2>
+  <p style="text-align:center;color:#b8ce9b;margin:0">PLUNKER FULL AUTO CONVERSION</p>
+  <div style="border:1px solid #ffe08a;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
+   <b style="color:#ffe08a">13.8 — Plunker Shop Auto Conversion</b><small style="display:block;color:#aab89f;margin-top:3px">December 17, 2026</small>
+   <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
+    <li>For Plunker, Double Tap, Triple Tap, and Mega Tap now increase Auto damage instead of Manual damage.</li>
+    <li>The upgrades keep their original values: +1, +4, and +10 damage per purchase, with the same prices and purchase scaling.</li>
+    <li>Other characters continue receiving Manual click damage from these upgrades.</li>
+   </ul>
+  </div>
+  <div style="border:1px solid #ffe08a;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
+   <b style="color:#ffe08a">13.7 — Plunker Full Auto Conversion</b><small style="display:block;color:#aab89f;margin-top:3px">December 17, 2026</small>
+   <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
+    <li>Plunker can no longer deal manual click damage; his manual damage is permanently zero.</li>
+    <li>All manual click damage, critical chance, and critical damage stats are converted into their Auto counterparts.</li>
+    <li>Converted stats are included in Auto damage and Auto critical calculations and are displayed only in the Auto stats.</li>
+    <li>Overclock now increases Auto damage and Auto critical damage by 50% for its active duration.</li>
+    <li>Overclock stamina drain and its 2-minute cooldown penalty remain in place. Other characters are unchanged.</li>
+   </ul>
+  </div>
+  <div style="border:1px solid #ffe08a;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
+   <b style="color:#ffe08a">13.5 — Plunker Starter Damage</b><small style="display:block;color:#aab89f;margin-top:3px">December 17, 2026</small>
+   <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
+    <li>Plunker now starts with <b>2 Auto Tap damage</b> instead of 0, so his built-in automation can deal damage immediately.</li>
+    <li>Existing Plunker saves with 0 Auto Tap damage are corrected to 2 when his character data initializes.</li>
+    <li>Other characters' starting damage and existing progression are unchanged.</li>
+   </ul>
+  </div>
+  <div style="border:1px solid #a8c58c;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
+   <b style="color:#e7efcf">14.0 — Fixed Combat Rewards</b><small style="display:block;color:#aab89f;margin-top:3px">December 17, 2026</small>
+   <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
+    <li>Normal enemies now always award 10 base points and 8 base coins, regardless of total monsters defeated.</li>
+    <li>Bosses and challenge bosses now always award 100 base points and 75 base coins; boss-kill count no longer scales their rewards.</li>
+    <li>Removed Cookie of Midas Touch's guaranteed minimum 1-coin payout on every hit. Its damage-based bonus now rounds down and cannot exceed the target's base coin reward across the full fight.</li>
+    <li>Kept the one-time defeat guard to prevent duplicate combat payouts.</li>
+    <li>Preserved existing saved balances and progression. No forced save reset or balance wipe.</li>
+   </ul>
+  </div>
   <div style="border:1px solid #ffe08a;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
    <b style="color:#ffe08a">13.4 — Economy Balance & Shop Fix</b><small style="display:block;color:#aab89f;margin-top:3px">December 17, 2026</small>
    <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
@@ -1232,9 +1268,22 @@ const CV_INITIAL_EXPANSION_STATE=JSON.parse(JSON.stringify(expansionState));
 function weakenBig(v){if(sinsCount<=0||v<=0n)return v;const r=v>>BigInt(sinsCount);return r<1n?1n:r}
 function weakenCrit(v){return sinsCount<=0?v:v>>BigInt(sinsCount)}
 function autoEff(v){return v*BigInt(AUTO_NERF_PCT)/100n}
-function autoChanceEff(){return autoCritChance*AUTO_NERF_PCT/100}
+function cvIsPlunker(){return cvSelectedCharacter()?.id==="robot"}
+function cvEffectiveAutoPower(){
+ if(!cvIsPlunker())return autoPower;
+ let converted=clickPower*BigInt(100+10*(skills?.tap||0))/100n;
+ if(blackMarketBooks.tap&&blackMarketEnabled.tap)converted*=2n;
+ return autoPower+converted;
+}
+function cvEffectiveAutoCritChance(){return autoCritChance+(cvIsPlunker()?critChance+(skills?.sharp||0)+cvSkillRank("crit2"):0)}
+function cvEffectiveAutoCritDamage(){
+ if(!cvIsPlunker())return autoCritDamage;
+ const potionCrit=Date.now()<(expansionState?.potionsActiveUntil||0)?(expansionState?.potionCritPct||0):0;
+ return autoCritDamage+critDamage+BigInt(skillCritPct()+potionCrit);
+}
+function autoChanceEff(){return cvEffectiveAutoCritChance()*AUTO_NERF_PCT/100}
 function tapCritBonus(){return weakenCrit(critDamage+BigInt(skillCritPct())+BigInt(Date.now()<(expansionState?.potionsActiveUntil||0)?(expansionState?.potionCritPct||0):0))}
-function autoCritBonus(){return weakenCrit(autoEff(autoCritDamage))}
+function autoCritBonus(){return weakenCrit(autoEff(cvEffectiveAutoCritDamage()))}
 /* cloud-save helpers: who owns the local save, and a flag to force a cloud write */
 let owner=null,forceCloud=false,lastCloudSave=0;
 
@@ -1244,13 +1293,13 @@ const CV_PLAYABLE_CHARACTERS={
  orange:{id:"orange",name:"Normal Dude",image:"Kil.png",hp:75,stamina:100,click:1,auto:1,clickCritChance:1,clickCritDamage:1,autoCritChance:1,autoCritDamage:1,passive:"Block: 10% less damage from normal enemies.",weakness:"Blindness: boss-applied Blindness lasts 5 seconds and incoming damage is ×1.5.",paths:["Path of the Swift","Path of the Slayer"]},
  buff:{id:"buff",name:"Buff Humanoid",image:"kai.png",hp:150,stamina:25,click:2,auto:.5,clickCritChance:1,clickCritDamage:1,autoCritChance:.5,autoCritDamage:.5,passive:"Unbreakable: 50% damage reduction with no debuffs; 0% with ordinary debuffs; -20% against Burn, Frozen, and physical-stat-reducing debuffs.",weakness:"Slow Reflexes: initially 50% miss chance against nimble enemies; actual chance depends on enemy speed and dodging.",paths:["Path of the Tank","Path of the Knight"]},
  rock:{id:"rock",name:"Big Rock",image:"Rock.png",hp:300,stamina:0,click:5,auto:1,clickCritChance:1,clickCritDamage:1,autoCritChance:1,autoCritDamage:1,passive:"Crushing Charge: charged attacks gain +50%; reduces incoming damage by 30%.",weakness:"Bosses deal ×2 damage; can attack once every other enemy/boss turn; each attack costs 5% current HP, stopping at 1 HP.",paths:["Path of Rock","Path of Concrete"]},
- robot:{id:"robot",name:"Plunker",image:"bot.png",hp:50,stamina:150,click:.5,auto:5,clickCritChance:.5,clickCritDamage:.5,autoCritChance:5,autoCritDamage:5,passive:"Built-in Automation: starts with Auto Skill; auto attacks are stamina-based and receive ×5 auto strength and critical stats.",weakness:"Automation Dependency: auto-related debuffs last twice as long; incoming damage multiplier concept ranges from ×0 to ×20 and still needs its formula.",paths:["Path of Automations","Path of Knowledge"]},
+ robot:{id:"robot",name:"Plunker",image:"bot.png",hp:50,stamina:150,click:.5,auto:5,clickCritChance:.5,clickCritDamage:.5,autoCritChance:5,autoCritDamage:5,passive:"Built-in Automation: starts with Auto Skill; auto attacks are stamina-based and receive ×5 auto strength and critical stats. Manual Conversion: manual damage and manual critical stats are permanently converted into Auto stats; manual attacks deal 0 damage.",weakness:"Automation Dependency: auto-related debuffs last twice as long; incoming damage multiplier concept ranges from ×0 to ×20 and still needs its formula.",paths:["Path of Automations","Path of Knowledge"]},
  tree:{id:"tree",name:"Tree Guy",image:"tree.png",hp:200,stamina:35,click:.7,auto:.7,clickCritChance:.7,clickCritDamage:.7,autoCritChance:.7,autoCritDamage:.7,passive:"Natural Vulnerability: Burn damage ×2, faster interval, lasts 5 seconds; Burn blocks coin earnings from affected damage. Cannot use ordinary healing.",weakness:"Burn is especially dangerous. Photosynthesis is the only healing method.",paths:["Path of Wise","Path of Living Tree"]}
 };
 function cvDiscoveryData(){try{return JSON.parse(localStorage.getItem(DISCOVERY_KEY)||"null")}catch(e){return null}}
 function cvSelectedCharacter(){const d=cvDiscoveryData();return CV_PLAYABLE_CHARACTERS[d?.playableCharacter]||null}
 function cvVitals(){
- if(!expansionState.playerVitals)expansionState.playerVitals={hp:null,stamina:null,lastTick:Date.now(),lastStaminaRegenAt:Date.now(),lastHealthRegenAt:Date.now(),photosynthesisUntil:0,photosynthesisCooldownUntil:0,lastPhotoTick:0,overclockUntil:0,overclockCooldownUntil:0,rockTurnCount:0,rockCanAttack:true,treeStaminaBonus:0};
+ if(!expansionState.playerVitals)expansionState.playerVitals={hp:null,stamina:null,lastTick:Date.now(),lastStaminaRegenAt:Date.now(),lastHealthRegenAt:Date.now(),photosynthesisUntil:0,photosynthesisCooldownUntil:0,lastPhotoTick:0,overclockUntil:0,overclockCooldownUntil:0,overclockLastDrainAt:0,rockTurnCount:0,rockCanAttack:true,treeStaminaBonus:0};
  return expansionState.playerVitals;
 }
 function cvCharacterMaxHealth(){const c=cvSelectedCharacter();return c?c.hp+Math.max(0,Number(expansionState.healthBonus)||0):0;}
@@ -1260,11 +1309,14 @@ function cvCharacterMaxStamina(){
 }
 function cvInitVitals(reset=false){
  const c=cvSelectedCharacter();if(!c)return;
+ /* Plunker must never begin combat with zero Auto Tap damage. */
+ if(c.id==="robot"&&autoPower<2n)autoPower=2n;
  const v=cvVitals(),maxStamina=cvCharacterMaxStamina();
  if(reset||v.hp===null||v.hp===undefined||!Number.isFinite(Number(v.hp)))v.hp=c.hp;
  if(reset||v.stamina===null||v.stamina===undefined||!Number.isFinite(Number(v.stamina)))v.stamina=maxStamina;
  if(!Number.isFinite(Number(v.lastStaminaRegenAt)))v.lastStaminaRegenAt=Date.now();
  if(!Number.isFinite(Number(v.lastHealthRegenAt)))v.lastHealthRegenAt=Date.now();
+ if(!Number.isFinite(Number(v.overclockLastDrainAt)))v.overclockLastDrainAt=0;
  v.hp=Math.max(0,Math.min(cvCharacterMaxHealth(),Number.isFinite(Number(v.hp))?Number(v.hp):cvCharacterMaxHealth()));
  v.stamina=Math.max(0,Math.min(maxStamina,Number(v.stamina)||0));
  v.lastTick=Date.now();
@@ -1301,6 +1353,20 @@ function cvCharacterTick(){
  const c=cvSelectedCharacter();if(!c)return;
  const v=cvVitals(),now=Date.now();
  const maxStamina=cvCharacterMaxStamina();
+ if(c.id==="robot"&&now<Number(v.overclockUntil||0)){
+  const last=Number(v.overclockLastDrainAt)||now;
+  const drainSteps=Math.floor(Math.max(0,now-last)/1000);
+  if(drainSteps>0){
+   v.overclockLastDrainAt=last+drainSteps*1000;
+   v.stamina=Math.max(0,Number(v.stamina||0)-drainSteps);
+   if(v.stamina<=0){
+    v.overclockUntil=0;
+    v.overclockCooldownUntil=now+120000;
+    v.overclockLastDrainAt=0;
+    const msg=document.getElementById("message");if(msg)msg.innerText="Overclock ended early: Plunker ran out of stamina. Skill cooldown penalty: 2 minutes.";
+   }
+  }
+ }
  const staminaSteps=Math.floor(Math.max(0,now-(Number(v.lastStaminaRegenAt)||now))/3000);
  if(staminaSteps>0){v.lastStaminaRegenAt=(Number(v.lastStaminaRegenAt)||now)+staminaSteps*3000;if(v.stamina<maxStamina)v.stamina=Math.min(maxStamina,v.stamina+staminaSteps);}
  /* Natural HP regeneration applies to the four non-tree characters. Tree Guy must use Photosynthesis. */
@@ -1326,8 +1392,9 @@ function useCharacterSkill(){
   document.getElementById("message").innerText="Photosynthesis activated: restores 5 HP every second for 30 seconds.";
  }else if(c.id==="robot"){
   if(now<v.overclockCooldownUntil)return;
-  v.overclockUntil=now+30000;v.overclockCooldownUntil=now+120000;
-  document.getElementById("message").innerText="Overclock Conversion activated: click strength is ×10 for 30 seconds.";
+  if(Number(v.stamina)<1){document.getElementById("message").innerText="Overclock needs stamina. Recover at least 1 stamina first.";return;}
+  v.overclockUntil=now+30000;v.overclockCooldownUntil=now+120000;v.overclockLastDrainAt=now;
+  document.getElementById("message").innerText="Overclock Conversion activated: click strength is ×10 for up to 30 seconds. Costs 1 stamina per second.";
  }
  cvRenderVitals();saveGame(false);
 }
@@ -1340,8 +1407,9 @@ function upgradeTreeStamina(){
 function cvCharacterMultiplier(kind){
  const c=cvSelectedCharacter();if(!c)return 1;
  const v=cvVitals();
- if(kind==="click"&&c.id==="robot"&&Date.now()<v.overclockUntil)return 10;
- return Number(c[kind]??1);
+ let multiplier=Number(c[kind]??1);
+ if(kind==="auto"&&c.id==="robot"&&Date.now()<v.overclockUntil)multiplier*=1.5;
+ return multiplier;
 }
 function cvCharacterCritMultiplier(kind){
  const c=cvSelectedCharacter();return c?Number(c[kind]??1):1;
@@ -2783,8 +2851,9 @@ autoCritChance=capCritChance(autoCritChance);
 
 document.getElementById("score").innerText="Score: "+fmt(score);
 document.getElementById("coins").innerText="Coins: "+fmt(coins);
-document.getElementById("power").innerText="Per Click: "+fmt(weakenBig(clickPower))+" | Auto: "+fmt(weakenBig(autoEff(autoPower)))+"/tap ("+(autoIntervalMs()/1000).toFixed(1)+"s)"+(hasCrackedCookie()?" | Charged attack unlocked":" | Tap attack")+(sinsCount>0?" ☠ Weakened x"+sinsCount:"");
-document.getElementById("critInfo").innerText="CRIT: "+critChance.toFixed(1)+"% Chance | +"+fmt(tapCritBonus())+"% Damage"+(critDamageBonusPercent>0?" ( +"+critDamageBonusPercent.toFixed(1)+"% bonus )":"");
+const isPlunker=cvIsPlunker();
+document.getElementById("power").innerText=isPlunker?"Manual: 0 (disabled) | Auto: "+fmt(weakenBig(autoEff(cvEffectiveAutoPower())))+"/tap ("+(autoIntervalMs()/1000).toFixed(1)+"s)":"Per Click: "+fmt(weakenBig(clickPower))+" | Auto: "+fmt(weakenBig(autoEff(autoPower)))+"/tap ("+(autoIntervalMs()/1000).toFixed(1)+"s)"+(hasCrackedCookie()?" | Charged attack unlocked":" | Tap attack")+(sinsCount>0?" ☠ Weakened x"+sinsCount:"");
+document.getElementById("critInfo").innerText=isPlunker?"MANUAL CRIT: DISABLED — converted to Auto":"CRIT: "+critChance.toFixed(1)+"% Chance | +"+fmt(tapCritBonus())+"% Damage"+(critDamageBonusPercent>0?" ( +"+critDamageBonusPercent.toFixed(1)+"% bonus )":"");
 document.getElementById("autoCritInfo").innerText="AUTO CRIT: "+autoChanceEff().toFixed(1)+"% Chance | +"+fmt(autoCritBonus())+"% Damage"+(autoCritDamageBonusPercent>0?" ( +"+autoCritDamageBonusPercent.toFixed(1)+"% bonus )":"");
 document.getElementById("chestInfo").innerText="Chests: "+normalChests+" | Mythical: "+mythicalChests;
 cvRenderVitals();
@@ -2826,13 +2895,16 @@ for(let i=0;i<speedAvail;i++){t+=p;p=cvGrowPrice(p)}
 document.getElementById("priceAutoSpeed").innerText=fmt(t);
 }
 
-document.getElementById("desc1").innerText="Each click = +"+fmt(BigInt(buyAmount));
-document.getElementById("desc2").innerText="Each click = +"+fmt(4n*BigInt(buyAmount));
-document.getElementById("desc3").innerText="Each click = +"+fmt(10n*BigInt(buyAmount));
+document.getElementById("title1").innerText=isPlunker?"Auto Increase I":"Double Tap";
+document.getElementById("title2").innerText=isPlunker?"Auto Increase II":"Triple Tap";
+document.getElementById("title3").innerText=isPlunker?"Auto Increase III":"Mega Tap";
+document.getElementById("desc1").innerText=isPlunker?"Auto damage = +"+fmt(BigInt(buyAmount)):"Each click = +"+fmt(BigInt(buyAmount));
+document.getElementById("desc2").innerText=isPlunker?"Auto damage = +"+fmt(4n*BigInt(buyAmount)):"Each click = +"+fmt(4n*BigInt(buyAmount));
+document.getElementById("desc3").innerText=isPlunker?"Auto damage = +"+fmt(10n*BigInt(buyAmount)):"Each click = +"+fmt(10n*BigInt(buyAmount));
 document.getElementById("descCritChance").innerText="+"+(0.1*buyAmount).toFixed(1)+"% Crit Chance";
 document.getElementById("descCritDmg").innerText="+"+buyAmount+"% Crit Damage";
 document.getElementById("descAuto").innerText="+"+fmt(5n*BigInt(buyAmount))+" per tap";
-document.getElementById("descAutoSpeed").innerText="Interval: "+(autoBaseMs()/1000).toFixed(1)+"s → "+(Math.max(4000,autoBaseMs()-100)/1000).toFixed(1)+"s per level (minimum 4.0s)";
+document.getElementById("descAutoSpeed").innerText=cvIsPlunker()?"Interval: "+(autoBaseMs()/1000).toFixed(2)+"s → "+(Math.max(400,autoBaseMs()-10)/1000).toFixed(2)+"s per level (minimum 0.40s)":"Interval: "+(autoBaseMs()/1000).toFixed(1)+"s → "+(Math.max(4000,autoBaseMs()-100)/1000).toFixed(1)+"s per level (minimum 4.0s)";
 
 document.getElementById("descAutoCritChance").innerText="+"+(0.1*buyAmount).toFixed(1)+"% Auto Crit Chance";
 document.getElementById("descAutoCritDmg").innerText="+"+buyAmount+"% Auto Crit Damage";
@@ -2905,12 +2977,14 @@ let totalCost=getTotalCost(prices[type]);
 if(coins>=totalCost){
 coins-=totalCost;
 for(let i=0;i<buyAmount;i++){
-clickPower+=powerUps[type];counts[type]++;
-prices[type]=cvGrowPrice(prices[type]);
+ if(cvIsPlunker())autoPower+=powerUps[type];
+ else clickPower+=powerUps[type];
+ counts[type]++;
+ prices[type]=cvGrowPrice(prices[type]);
 }
 recordShopPurchase(buyAmount);
 playBuy();
-document.getElementById("message").innerText="Bought x"+buyAmount+"! Per click = "+fmt(clickPower);
+document.getElementById("message").innerText=cvIsPlunker()?"Bought x"+buyAmount+"! Auto damage increased by "+fmt(powerUps[type]*BigInt(buyAmount))+".":"Bought x"+buyAmount+"! Per click = "+fmt(clickPower);
 update();
 }else{
 playError();document.getElementById("message").innerText="Need "+fmt(totalCost)+" coins for x"+buyAmount+"!";
@@ -3062,7 +3136,7 @@ function refreshCooldownBar(){
  if(cookieChargeStarted)btn.classList.add("cooling");else btn.classList.remove("cooling");
  if(hasPatienceCookie())fill.style.background=patienceTiming().grade==="YELLOW"?"#ffd700":patienceTiming().grade==="WHITE"?"#fff":"#9b8b72";else fill.style.background="";
 }
-function startCookieCharge(event){if(isChoosing||expansionState.gameOver)return;if(event.pointerType==="mouse"&&event.button!==0)return;if(!hasCrackedCookie()){clickMe(event,0);return;}cookieChargeStarted=Date.now();cookieChargeMs=0;refreshCooldownBar();if(cookieChargeTimer)clearInterval(cookieChargeTimer);cookieChargeTimer=setInterval(()=>{refreshCooldownBar();if(cookieChargeStarted&&Date.now()-cookieChargeStarted>=10000){cookieChargeMs=10000;cookieChargeStarted=0;if(cookieChargeTimer){clearInterval(cookieChargeTimer);cookieChargeTimer=null;}refreshCooldownBar();clickMe(event,cookieChargeMs);}},50);}
+function startCookieCharge(event){if(isChoosing||expansionState.gameOver)return;if(event.pointerType==="mouse"&&event.button!==0)return;if(cvIsPlunker()||!hasCrackedCookie()){clickMe(event,0);return;}cookieChargeStarted=Date.now();cookieChargeMs=0;refreshCooldownBar();if(cookieChargeTimer)clearInterval(cookieChargeTimer);cookieChargeTimer=setInterval(()=>{refreshCooldownBar();if(cookieChargeStarted&&Date.now()-cookieChargeStarted>=10000){cookieChargeMs=10000;cookieChargeStarted=0;if(cookieChargeTimer){clearInterval(cookieChargeTimer);cookieChargeTimer=null;}refreshCooldownBar();clickMe(event,cookieChargeMs);}},50);}
 function releaseCookieCharge(event){if(!cookieChargeStarted)return;cookieChargeMs=Math.min(10000,Date.now()-cookieChargeStarted);cookieChargeStarted=0;if(cookieChargeTimer){clearInterval(cookieChargeTimer);cookieChargeTimer=null;}refreshCooldownBar();clickMe(event,cookieChargeMs);}
 function clickMe(event,holdMs=0){
 if(isChoosing||expansionState.gameOver)return;
@@ -3075,6 +3149,10 @@ if(FX.noClick){document.getElementById("message").innerText="⊘ You cannot tap 
 totalCookieTaps++;expansionState.dailyTapCount=(expansionState.dailyTapCount||0)+1;
 if(!hasAnyPlayerBuff())expansionState.manualUnbuffedTaps++;
 const cvChar=cvSelectedCharacter();
+if(cvChar?.id==="robot"){
+ const msg=document.getElementById("message");if(msg)msg.innerText="Plunker cannot deal manual damage. Manual upgrades and critical stats are converted into Auto stats.";
+ update();return;
+}
 let isCrit=!FX.noCrit&&Math.random()*100<Math.min(100,(critChance+skills.sharp+cvSkillRank("crit2"))*cvCharacterCritMultiplier("clickCritChance"));
 let gain=clickPower;
 if(isCrit){
@@ -3107,7 +3185,11 @@ if(hasTrickyCookie()){
 }
 const midasTarget=expansionState.boss?{max:big(expansionState.boss.maxHp),reward:big(expansionState.boss.rewardCoins||1n)}:null;
 const dealt=dealBossDamage(gain,"tap");
-if(hasGoldenCookie()&&midasTarget&&dealt>0n){let earned=midasTarget.max>0n?midasTarget.reward*dealt/midasTarget.max:1n;if(earned<1n)earned=1n;addEarnedCoins(earned);}
+if(hasGoldenCookie()&&midasTarget&&dealt>0n&&midasTarget.max>0n){
+ /* Proportional payout only: no per-hit minimum, so tiny hits cannot mint extra coins. */
+ const earned=midasTarget.reward*dealt/midasTarget.max;
+ if(earned>0n)addEarnedCoins(earned);
+}
 
 if(activeChar?.id==="rock"){
  const v=cvVitals();v.hp=Math.max(1,Number(v.hp||activeChar.hp)*.95);
@@ -3148,7 +3230,7 @@ showBottomUI();playClick();
 
 /* RESET GAME */
 async function resetGame(){
-if(expansionState.playerVitals){const c=cvSelectedCharacter();if(c)expansionState.playerVitals={hp:c.hp,stamina:cvCharacterMaxStamina(),lastTick:Date.now(),lastStaminaRegenAt:Date.now(),lastHealthRegenAt:Date.now(),photosynthesisUntil:0,photosynthesisCooldownUntil:0,lastPhotoTick:0,overclockUntil:0,overclockCooldownUntil:0,rockTurnCount:0,rockCanAttack:true,treeStaminaBonus:0};}
+if(expansionState.playerVitals){const c=cvSelectedCharacter();if(c)expansionState.playerVitals={hp:c.hp,stamina:cvCharacterMaxStamina(),lastTick:Date.now(),lastStaminaRegenAt:Date.now(),lastHealthRegenAt:Date.now(),photosynthesisUntil:0,photosynthesisCooldownUntil:0,lastPhotoTick:0,overclockUntil:0,overclockCooldownUntil:0,overclockLastDrainAt:0,rockTurnCount:0,rockCanAttack:true,treeStaminaBonus:0};}
 
 if(isChoosing){playError();return}
 if(!confirm(
@@ -3294,13 +3376,14 @@ function doRebirth(){
 setInterval(()=>{if(document.visibilityState==="visible"&&document.getElementById("main").style.display!=="none")totalPlaySeconds++},1000);
 
 /* RELIABLE AUTO TAPPER */
-/* AUTO interval: starts at 10.0s, each upgrade -0.1s, minimum 4.0s */
-function autoBaseMs(){return Math.max(4000,10000-autoSpeedLevel*100)}
+/* AUTO interval: normal characters start at 10.0s (-0.1s/level, min 4.0s).
+   Plunker starts at 1.0s (-0.01s/level, min 0.4s). */
+function autoBaseMs(){return cvIsPlunker()?Math.max(400,1000-autoSpeedLevel*10):Math.max(4000,10000-autoSpeedLevel*100)}
 function autoIntervalMs(){return Math.round(autoBaseMs()*cvFx().autoCd)}
 function performAutoTap(){
 if(cvCombatPaused())return;
 const vitals=cvVitals();if(cvSelectedCharacter()&&Number(vitals.hp)<=0)return;
-const FXa=cvFx();if(autoPower<=0n||FXa.noAuto)return;
+const FXa=cvFx();if(cvEffectiveAutoPower()<=0n||FXa.noAuto)return;
 const cvChar=cvSelectedCharacter();
 /* Plunker's built-in automation consumes stamina for every auto attack. */
 if(cvChar?.id==="robot"){
@@ -3310,8 +3393,8 @@ if(cvChar?.id==="robot"){
 }
 totalAutoTaps++;
 let isAutoCrit=!FXa.noCrit&&!FXa.noAutoCrit&&Math.random()*100<Math.min(100,(autoChanceEff()+cvSkillRank("auto2")*2)*cvCharacterCritMultiplier("autoCritChance"));
-const apw=autoEff(autoPower);
-let gain=isAutoCrit?(apw*(100n+BigInt(Math.round(Number(autoCritBonus())*cvCharacterCritMultiplier("autoCritDamage"))))*BigInt(Math.round((100+autoCritDamageBonusPercent)*1000000)))/10000000000n:apw;
+const apw=autoEff(cvEffectiveAutoPower());
+let gain=isAutoCrit?(apw*(100n+BigInt(Math.round(Number(autoCritBonus())*cvCharacterCritMultiplier("autoCritDamage")*(cvIsPlunker()&&Date.now()<cvVitals().overclockUntil?1.5:1))))*BigInt(Math.round((100+autoCritDamageBonusPercent+(cvIsPlunker()?critDamageBonusPercent:0))*1000000)))/10000000000n:apw;
 if(isAutoCrit)totalAutoCriticalHits++;
 gain=weakenBig(gain);
 
@@ -3330,7 +3413,7 @@ if(autoTimer!==null)clearTimeout(autoTimer);
 autoTimer=setTimeout(()=>{
 autoTimer=null;
 if(isChoosing||cvCombatPaused()){autoTimer=setTimeout(()=>{autoTimer=null;scheduleAutoTap()},1000);return}
-if(autoPower<=0n){scheduleAutoTap();return}
+if(cvEffectiveAutoPower()<=0n){scheduleAutoTap();return}
 performAutoTap();
 scheduleAutoTap();
 },autoIntervalMs());
@@ -3432,9 +3515,10 @@ function cvSpawnBoss(challenge=false){
  const lvl=Math.floor(k/CV_BOSSES.length)+1;
  const hp=cvBossHPFor(challenge?240:(isBoss?36:3),k);
  const name=challenge?"THE HOLLOW KNIGHT":(isBoss?def.n+(lvl>1?" Lv."+lvl:""):def.n);
- const enemyRewardScale=BigInt(Math.max(1,Math.floor(Math.sqrt(defeated+1))));
- const bossRewardScale=BigInt(Math.max(1,Math.floor(Math.sqrt(k+1))));
- expansionState.boss={name,hp:hp.toString(),maxHp:hp.toString(),challenge:!!challenge,type:def.type,number:defeated+1,isBoss,wave:expansionState.wave,emoji:def.emoji||"♟",rewardPoints:isBoss?100n*bossRewardScale:10n*enemyRewardScale,rewardCoins:isBoss?75n*bossRewardScale:8n*enemyRewardScale};
+ /* Combat rewards are fixed. Progression may strengthen enemies, but must not inflate their payouts. */
+ const rewardPoints=isBoss?100n:10n;
+ const rewardCoins=isBoss?75n:8n;
+ expansionState.boss={name,hp:hp.toString(),maxHp:hp.toString(),challenge:!!challenge,type:def.type,number:defeated+1,isBoss,wave:expansionState.wave,emoji:def.emoji||"♟",rewardPoints,rewardCoins};
  cvDeb={};expansionState.bossDebuff=null;expansionState.bossDebuffUntil=0;expansionState.bossDebuffPending=null;expansionState.nextBossAttack=Date.now()+(isBoss?9000:11000);
  document.getElementById("message").innerText=(isBoss?"⚠ BOSS: ":"A creature approaches: ")+name+". Click the cookie to attack!";
  cvRenderCombat();saveGame(false)}
