@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COOKIE VOID V14.0 — Fixed Combat Rewards</title>
+<title>COOKIE VOID V14.2 — Online Status Restored</title>
 
 <style>
 *{box-sizing:border-box}
@@ -42,6 +42,24 @@ background:
 #mainMenu h1{width:100%;margin:0 0 4px;font-size:clamp(30px,8vw,48px);line-height:1.25;letter-spacing:clamp(2px,1vw,5px);text-align:center;color:#fff;text-shadow:0 0 18px rgba(220,255,210,.45)}
 #mainMenu .menu-version{font-size:13px;color:#d7dfc9;letter-spacing:2px}
 #onlinePlayerCount,#accountStatusMenu{width:100%;max-width:340px;text-align:center;line-height:1.5}
+.account-presence{
+ position:fixed;top:10px;right:10px;z-index:120;display:flex;align-items:center;gap:9px;
+ min-width:126px;max-width:48vw;padding:8px 11px;border:1px solid rgba(150,150,150,.45);
+ border-radius:10px;background:rgba(8,17,12,.92);box-shadow:0 3px 14px rgba(0,0,0,.38);
+ text-align:left;cursor:pointer;pointer-events:auto;backdrop-filter:blur(8px);transition:transform .15s,border-color .15s
+}
+.account-presence:hover{transform:translateY(-1px);border-color:#a8c58c}
+.account-presence:focus-visible{outline:2px solid #b6e99b;outline-offset:3px}
+.account-presence .presence-dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#777;box-shadow:0 0 0 transparent}
+.account-presence .presence-copy{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.account-presence b{font-size:11px;color:#e8eee5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-presence small{font-size:9px;color:#aaa;letter-spacing:1px;margin-top:3px}
+.account-presence.online{border-color:#27e879;background:rgba(5,35,17,.94);box-shadow:0 0 8px rgba(34,220,105,.45),0 0 20px rgba(34,220,105,.2)}
+.account-presence.online .presence-dot{background:#25ed78;box-shadow:0 0 7px #25ed78,0 0 14px rgba(37,237,120,.8);animation:presencePulse 1.8s ease-in-out infinite}
+.account-presence.online small{color:#69f59d}
+.account-presence.offline .presence-dot{background:#777}
+@keyframes presencePulse{50%{box-shadow:0 0 3px #25ed78,0 0 7px rgba(37,237,120,.5)}}
+@media(max-width:420px){.account-presence{top:7px;right:7px;min-width:112px;padding:6px 8px}.account-presence b{font-size:10px}}
 #mainMenu .menu-btn{
 display:block;width:min(86vw,340px);min-height:48px;padding:13px 16px;
 border:1px solid rgba(202,220,188,.65);border-radius:8px;
@@ -621,9 +639,25 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <body>
 <div id="space"></div>
 
+<button id="accountPresenceBox" class="account-presence offline" type="button" aria-label="View online players" aria-haspopup="dialog" aria-controls="onlinePlayersModal" onclick="openOnlinePlayers()">
+  <span id="accountPresenceDot" class="presence-dot"></span>
+  <span class="presence-copy">
+    <b id="accountPresenceName">GUEST</b>
+    <small id="accountPresenceText">OFFLINE</small>
+  </span>
+</button>
+
+<div id="onlinePlayersModal" role="dialog" aria-modal="true" aria-labelledby="onlinePlayersTitle" style="display:none;position:fixed;inset:0;z-index:180;background:rgba(0,0,0,.82);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:14px">
+ <div style="width:100%;max-width:380px;max-height:75vh;overflow:auto;border:1px solid #27e879;border-radius:12px;background:linear-gradient(150deg,#14251a,#080e0a);padding:16px;box-shadow:0 0 24px #25ed7833">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 id="onlinePlayersTitle" style="margin:0;color:#dfffe8;font-size:18px">ONLINE PLAYERS</h2><button type="button" onclick="closeOnlinePlayers()" style="background:#26352a;color:white;border:1px solid #718d60;border-radius:6px;padding:6px 10px">CLOSE</button></div>
+  <p id="onlinePlayersCount" style="color:#8fe9a8;font-size:12px;margin:8px 0">0 players online</p>
+  <div id="onlinePlayersList" style="display:flex;flex-direction:column;gap:7px"><p style="color:#aaa;font-size:13px">Connecting to online players...</p></div>
+ </div>
+</div>
+
 <div id="mainMenu">
 <h1>✦ COOKIE VOID ✦</h1>
-<div class="menu-version">V13.5 · PLUNKER STARTER DAMAGE</div>
+<div class="menu-version">V14.2 · ONLINE STATUS RESTORED</div>
 <div id="onlinePlayerCount" style="color:#aaa;font-size:13px">◎ Registered players: …</div>
 <div id="accountStatusMenu" style="color:#c9aaff;font-size:13px;text-align:center">Not signed in</div>
 <button class="menu-btn" id="playMenuBtn" type="button" data-menu-action="play">▶ PLAY</button>
@@ -924,8 +958,27 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <div id="updateLogModal" role="dialog" aria-modal="true" aria-labelledby="updateLogTitle" style="display:none;position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.94);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:14px">
  <div class="modal-box" style="width:100%;max-width:620px;max-height:90vh;overflow-y:auto;border:1px solid #a8c58c;background:linear-gradient(150deg,#17251a,#080d09);">
   <button class="closeBtn" type="button" onclick="closeUpdateLog()">X</button>
-  <h2 id="updateLogTitle" style="text-align:center;color:#e7efcf;margin:4px 30px 0 0">COOKIE VOID — V13.8 UPDATE LOG</h2>
-  <p style="text-align:center;color:#b8ce9b;margin:0">PLUNKER FULL AUTO CONVERSION</p>
+  <h2 id="updateLogTitle" style="text-align:center;color:#e7efcf;margin:4px 30px 0 0">COOKIE VOID — V14.2 UPDATE LOG</h2>
+  <p style="text-align:center;color:#b8ce9b;margin:0">COOKIE OF VENOM · PLUNKER AUTO COMPATIBILITY</p>
+  <div style="border:1px solid #27e879;border-radius:10px;padding:12px;background:#ffffff08;margin:10px 0">
+   <b style="color:#dfffe8">14.2 — Online Status Restored</b><small style="display:block;color:#aab89f;margin-top:3px">December 17, 2026</small>
+   <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
+    <li>Restored the clickable account status box in the top-right corner.</li>
+    <li>Signed-in players show a pulsing green online glow while actively connected.</li>
+    <li>Added the Online Players window, showing usernames of currently active players.</li>
+    <li>Online player names and status update live through Supabase Realtime Presence.</li>
+    <li>Presence is paused when the game tab is hidden and resumes when the player returns.</li>
+   </ul>
+  </div>
+  <div style="border:1px solid #a8c58c;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
+   <b style="color:#e7efcf">14.1 — Cookie of Venom: Plunker Auto Trigger</b><small style="display:block;color:#aab89f;margin-top:3px">December 17, 2026</small>
+   <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
+    <li>Cookie of Venom now gains poison stacks from Plunker's successful Auto attacks instead of manual clicks.</li>
+    <li>Plunker's poison damage uses Auto power only; it no longer depends on Manual click damage.</li>
+    <li>Other characters continue building Venom stacks with manual clicks, and their poison calculation is unchanged.</li>
+    <li>Venom stacks still cap at 10 and fade after 5 seconds without the relevant attack.</li>
+   </ul>
+  </div>
   <div style="border:1px solid #ffe08a;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
    <b style="color:#ffe08a">13.8 — Plunker Shop Auto Conversion</b><small style="display:block;color:#aab89f;margin-top:3px">December 17, 2026</small>
    <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
@@ -1505,7 +1558,7 @@ const DISCOVERY_PLACES={
  ruins:{name:"The Weathered Ruins",detail:"Among weathered stones and traces of an older settlement, you discover something that should not be there."}
 };
 const DISCOVERY_COOKIES=[
- {name:"Cookie of Venom",emoji:"◉",desc:"Build poison stacks with every click. Stacks deal poison damage based on your click and auto power, up to 10 stacks."},
+ {name:"Cookie of Venom",emoji:"◉",desc:"Build poison stacks with attacks. Plunker builds stacks with Auto attacks; other characters build them with clicks. Stacks deal poison damage based on the appropriate attack power, up to 10 stacks."},
  {name:"Shadow Cookie Tricky",emoji:"◉",desc:"Double Foolery: every click adds a guaranteed-critical bonus attack. It costs 2 stamina; at zero stamina the bonus is halved and cannot critically hit."},
  {name:"Cookie of Patience",emoji:"◉",desc:"Master the timing: Yellow ×20, White ×10, and Miss ×5 damage. Incoming enemy and boss damage is reduced by 20%."},
  {name:"Cookie of Midas Touch",emoji:"◉",desc:"Every successful hit earns coins based on enemy strength and damage dealt. Other coin bonuses from cards and external buffs are doubled."},
@@ -2125,6 +2178,106 @@ function updateAccountDisplay(){
   if(accountButton)accountButton.innerText=currentUser ? "♙ ACCOUNT: "+currentUsername : "♙ ACCOUNT / SIGN IN";
   const menuLogout=document.getElementById("menuLogoutBtn");
   if(menuLogout)menuLogout.style.display=currentUser?"block":"none";
+  startAccountPresence(currentUser,currentUsername||"GUEST");
+}
+/* REALTIME ACCOUNT PRESENCE — no database table required.
+   Green means this signed-in account currently has an active game session. */
+let accountPresenceChannel=null;
+let accountPresenceUserId=null;
+let accountPresenceRetry=null;
+
+function renderAccountPresence(isOnline, username){
+  const box=document.getElementById("accountPresenceBox");
+  const name=document.getElementById("accountPresenceName");
+  const status=document.getElementById("accountPresenceText");
+  if(!box||!name||!status)return;
+  box.classList.toggle("online",!!isOnline);
+  box.classList.toggle("offline",!isOnline);
+  name.textContent=(username||"GUEST").toString().slice(0,16).toUpperCase();
+  status.textContent=isOnline?"ONLINE · PLAYING":"OFFLINE";
+}
+async function stopAccountPresence(){
+  if(accountPresenceRetry){clearTimeout(accountPresenceRetry);accountPresenceRetry=null;}
+  const old=accountPresenceChannel;
+  accountPresenceChannel=null;
+  accountPresenceUserId=null;
+  if(old){
+    try{await old.untrack();}catch(e){}
+    try{await supabaseClient.removeChannel(old);}catch(e){}
+  }
+  renderAccountPresence(false,currentUsername||"GUEST");
+}
+function renderOnlinePlayers(){
+  const list=document.getElementById("onlinePlayersList");
+  const count=document.getElementById("onlinePlayersCount");
+  if(!list||!count)return;
+  const state=accountPresenceChannel?.presenceState?.()||{};
+  const players=new Map();
+  Object.values(state).flat().forEach(entry=>{
+    if(entry?.user_id&&entry?.status==="playing")players.set(entry.user_id,(entry.username||"PLAYER").toString());
+  });
+  const names=[...players.values()].sort((a,b)=>a.localeCompare(b));
+  count.textContent=names.length+ (names.length===1?" player online":" players online");
+  list.replaceChildren();
+  if(!names.length){
+    const empty=document.createElement("p");empty.textContent="No players are online right now.";empty.style.cssText="color:#aab89f;font-size:13px;text-align:center;padding:12px";list.appendChild(empty);return;
+  }
+  names.forEach(username=>{
+    const row=document.createElement("div");row.style.cssText="display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid #285b39;border-radius:8px;background:#0b1d11";
+    const dot=document.createElement("span");dot.style.cssText="width:9px;height:9px;border-radius:50%;background:#25ed78;box-shadow:0 0 8px #25ed78;flex:none";
+    const label=document.createElement("b");label.textContent=username;label.style.cssText="color:#e8f5e8;font-size:13px;overflow-wrap:anywhere";
+    row.append(dot,label);list.appendChild(row);
+  });
+}
+function openOnlinePlayers(){
+  const modal=document.getElementById("onlinePlayersModal");
+  if(modal){modal.style.display="flex";renderOnlinePlayers();}
+}
+function closeOnlinePlayers(){const modal=document.getElementById("onlinePlayersModal");if(modal)modal.style.display="none";}
+
+async function startAccountPresence(user, username){
+  const userId=user?.id||null;
+  if(accountPresenceChannel&&accountPresenceUserId===userId){
+    renderAccountPresence(!!userId,username||"GUEST");
+    renderOnlinePlayers();
+    return;
+  }
+  await stopAccountPresence();
+  accountPresenceUserId=userId;
+  renderAccountPresence(false,username||"GUEST");
+  const channel=supabaseClient.channel("cookie-void-account-presence",{
+    config:{presence:{key:userId||("guest-"+Math.random().toString(36).slice(2))}}
+  });
+  accountPresenceChannel=channel;
+  channel.on("presence",{event:"sync"},()=>{
+    const state=channel.presenceState();
+    const active=Object.values(state).flat().some(entry=>
+      entry?.user_id===userId && entry?.status==="playing"
+    );
+    if(accountPresenceChannel===channel){renderAccountPresence(!!userId&&active,username||"GUEST");renderOnlinePlayers();}
+  });
+  channel.subscribe(async(state)=>{
+    if(accountPresenceChannel!==channel)return;
+    if(state==="SUBSCRIBED"){
+      if(!userId){renderOnlinePlayers();return;}
+      try{
+        await channel.track({
+          user_id:userId,
+          username:username||"PLAYER",
+          status:"playing",
+          last_seen:new Date().toISOString()
+        });
+        renderAccountPresence(true,username||"PLAYER");
+        renderOnlinePlayers();
+      }catch(error){
+        console.warn("Account presence tracking failed:",error);
+        renderAccountPresence(false,username||"PLAYER");
+      }
+    }else if(state==="CHANNEL_ERROR"||state==="TIMED_OUT"||state==="CLOSED"){
+      renderAccountPresence(false,username||"GUEST");
+      renderOnlinePlayers();
+    }
+  });
 }
 async function refreshRegisteredPlayerCount(){
   const el=document.getElementById("onlinePlayerCount");
@@ -3110,7 +3263,9 @@ function hasVenomCookie(){return cvHasCookie("Cookie of Venom")}
 function hasTrickyCookie(){return cvHasCookie("Shadow Cookie Tricky")}
 function hasPatienceCookie(){return cvHasCookie("Cookie of Patience")}
 function patienceTiming(){const phase=Date.now()%patienceCycleMs;if(phase<260)return {grade:"YELLOW",mult:20};if(phase<650)return {grade:"WHITE",mult:10};return {grade:"MISS",mult:5}}
-function refreshVenomTimers(){if(venomDecayTimer)clearInterval(venomDecayTimer);if(venomDotTimer)clearInterval(venomDotTimer);if(patienceTimer)clearInterval(patienceTimer);venomDecayTimer=setInterval(()=>{if(!hasVenomCookie()||venomStacks<=0)return;if(Date.now()-venomLastClickAt>=5000){venomStacks=Math.max(0,venomStacks-1);venomLastClickAt=Date.now();expansionState.venomStacks=venomStacks;expansionState.venomLastClickAt=venomLastClickAt;const el=document.getElementById("message");if(el)el.innerText="Venom faded: "+venomStacks+" stack(s) remain.";update()}},1000);if(venomDotTimer)clearInterval(venomDotTimer);venomDotTimer=setInterval(()=>{if(!hasVenomCookie()||venomStacks<=0||!expansionState.boss||cvCombatPaused())return;const pct=venomStacks>=10?110:venomStacks*10;const base=weakenBig(clickPower)+weakenBig(autoEff(autoPower));let poison=base*BigInt(pct)/100n;if(poison<1n)poison=1n;dealBossDamage(poison,"venom");},1000);patienceTimer=setInterval(()=>{if(hasPatienceCookie())refreshCooldownBar()},50)}
+function cvAddVenomStack(){if(!hasVenomCookie())return;venomStacks=Math.min(10,venomStacks+1);venomLastClickAt=Date.now();expansionState.venomStacks=venomStacks;expansionState.venomLastClickAt=venomLastClickAt;}
+function cvVenomActivityName(){return cvIsPlunker()?"Auto attack":"click"}
+function refreshVenomTimers(){if(venomDecayTimer)clearInterval(venomDecayTimer);if(venomDotTimer)clearInterval(venomDotTimer);if(patienceTimer)clearInterval(patienceTimer);venomDecayTimer=setInterval(()=>{if(!hasVenomCookie()||venomStacks<=0)return;if(Date.now()-venomLastClickAt>=5000){venomStacks=Math.max(0,venomStacks-1);venomLastClickAt=Date.now();expansionState.venomStacks=venomStacks;expansionState.venomLastClickAt=venomLastClickAt;const el=document.getElementById("message");if(el)el.innerText="Venom faded: "+venomStacks+" stack(s) remain.";update()}},1000);if(venomDotTimer)clearInterval(venomDotTimer);venomDotTimer=setInterval(()=>{if(!hasVenomCookie()||venomStacks<=0||!expansionState.boss||cvCombatPaused())return;const pct=venomStacks>=10?110:venomStacks*10;const base=cvIsPlunker()?weakenBig(autoEff(autoPower)):weakenBig(clickPower)+weakenBig(autoEff(autoPower));let poison=base*BigInt(pct)/100n;if(poison<1n)poison=1n;dealBossDamage(poison,"venom");},1000);patienceTimer=setInterval(()=>{if(hasPatienceCookie())refreshCooldownBar()},50)}
 function crackedChargeBaseMs(){return 10000}
 function crackedChargeMaxMs(){return 10000}
 function crackedChargeTargetMs(){return 10000}
@@ -3121,7 +3276,7 @@ function updateClickStats(){
  const out=document.getElementById("clickStats");
  if(out){
   if(hasCrackedCookie())out.textContent="COOKIE OF STRENGTH · Hold 1–10s: ×10 to ×20";
-  else if(hasVenomCookie())out.textContent="VENOM · "+venomStacks+"/10 stacks · poison fades after 5s without a click";
+  else if(hasVenomCookie())out.textContent="VENOM · "+venomStacks+"/10 stacks · poison fades after 5s without a "+cvVenomActivityName();
   else if(hasTrickyCookie())out.textContent="DOUBLE FOOLERY · +100% guaranteed-critical bonus · costs 2 stamina";
   else if(hasPatienceCookie())out.textContent="PATIENCE · Yellow ×20 · White ×10 · Miss ×5";
   else if(hasGoldenCookie())out.textContent="MIDAS TOUCH · Earn enemy-scaled coins on every hit";
@@ -3166,7 +3321,7 @@ const chargeMultiplier=crackedFound?(chargeSeconds>=10?20:(chargeSeconds>=1?9+ch
 if(crackedFound&&chargeMultiplier>1)gain=gain*BigInt(chargeMultiplier);
 let patienceGrade=null;
 if(hasPatienceCookie()){patienceGrade=patienceTiming();patienceLastGrade=patienceGrade.grade;gain*=BigInt(patienceGrade.mult);}
-if(hasVenomCookie()){venomStacks=Math.min(10,venomStacks+1);venomLastClickAt=Date.now();expansionState.venomStacks=venomStacks;expansionState.venomLastClickAt=venomLastClickAt;}
+if(hasVenomCookie()&&!cvIsPlunker())cvAddVenomStack();
 gain=rebirthMultiplierBig(gain);
 gain=multiplyBig(gain,BigInt(Math.round(cvCharacterMultiplier("click")*1000000)),1000000n);
 if(cvChar?.id==="rock"&&holdMs>=250)gain=gain*150n/100n;
@@ -3403,7 +3558,8 @@ gain=multiplyBig(gain,BigInt(Math.round(cvCharacterMultiplier("auto")*1000000)),
 gain=gain*BigInt(100+10*skills.auto)/100n;
 gain=multiplyBig(gain,BigInt(Math.max(1,Math.round(cvEquippedMultiplier()*(1+cvSkillRank("auto1")*.05+cvSkillRank("crit1")*.02)*cvDamageMultiplier()*FXa.autoDmg*10000))),10000n);
 if(blackMarketBooks.auto&&blackMarketEnabled.auto)gain*=2n;
-dealBossDamage(gain,"auto");
+const autoDamageDealt=dealBossDamage(gain,"auto");
+if(autoDamageDealt>0n&&cvIsPlunker()&&hasVenomCookie())cvAddVenomStack();
 showAutoPopup(gain,isAutoCrit);
 if(isAutoCrit)playAutoCrit();
 update();
@@ -3427,8 +3583,30 @@ scheduleAutoTap();
 
 /* AUTOMATIC BACKUP: local save every 15 seconds; cloud save at most once a minute when signed in. */
 setInterval(()=>saveGame(false),15000);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveGame(false)});
-window.addEventListener("pagehide",()=>saveGame(false));
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="hidden"){
+    saveGame(false);
+    if(accountPresenceChannel)accountPresenceChannel.untrack().catch(()=>{});
+    renderAccountPresence(false,currentUsername||"GUEST");
+  }else if(currentUser){
+    if(accountPresenceChannel&&accountPresenceUserId===currentUser.id){
+      accountPresenceChannel.track({
+        user_id:currentUser.id,
+        username:currentUsername||"PLAYER",
+        status:"playing",
+        last_seen:new Date().toISOString()
+      }).then(()=>renderAccountPresence(true,currentUsername||"PLAYER")).catch(()=>{});
+    }else{
+      startAccountPresence(currentUser,currentUsername||"PLAYER");
+    }
+  }else{
+    renderOnlinePlayers();
+  }
+});
+window.addEventListener("pagehide",()=>{
+  saveGame(false);
+  if(accountPresenceChannel)accountPresenceChannel.untrack().catch(()=>{});
+});
 
 /* ================= COOKIE VOID: RPG EXPANSION ================= */
 const CV_CONDITIONS=["Blinded","Charmed","Deafened","Frightened","Grappled","Incapacitated","Invisible","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious","Burning","Bleeding","Frozen","Slowed","Weakened","Cursed","Jammed","Overheated","Rusted","Glitched"];
