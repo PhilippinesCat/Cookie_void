@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COOKIE VOID V12.13 — Boss Adaptation</title>
+<title>COOKIE VOID V12.16 — Boss Adaptation</title>
 
 <style>
 *{box-sizing:border-box}
@@ -42,6 +42,24 @@ background:
 #mainMenu h1{width:100%;margin:0 0 4px;font-size:clamp(30px,8vw,48px);line-height:1.25;letter-spacing:clamp(2px,1vw,5px);text-align:center;color:#fff;text-shadow:0 0 18px rgba(220,255,210,.45)}
 #mainMenu .menu-version{font-size:13px;color:#d7dfc9;letter-spacing:2px}
 #onlinePlayerCount,#accountStatusMenu{width:100%;max-width:340px;text-align:center;line-height:1.5}
+.account-presence{
+ position:fixed;top:10px;right:10px;z-index:120;display:flex;align-items:center;gap:9px;
+ min-width:126px;max-width:48vw;padding:8px 11px;border:1px solid rgba(150,150,150,.45);
+ border-radius:10px;background:rgba(8,17,12,.92);box-shadow:0 3px 14px rgba(0,0,0,.38);
+ text-align:left;cursor:pointer;pointer-events:auto;backdrop-filter:blur(8px);transition:transform .15s,border-color .15s
+}
+.account-presence:hover{transform:translateY(-1px);border-color:#a8c58c}
+.account-presence:focus-visible{outline:2px solid #b6e99b;outline-offset:3px}
+.account-presence .presence-dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#777;box-shadow:0 0 0 transparent}
+.account-presence .presence-copy{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.account-presence b{font-size:11px;color:#e8eee5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-presence small{font-size:9px;color:#aaa;letter-spacing:1px;margin-top:3px}
+.account-presence.online{border-color:#27e879;background:rgba(5,35,17,.94);box-shadow:0 0 8px rgba(34,220,105,.45),0 0 20px rgba(34,220,105,.2)}
+.account-presence.online .presence-dot{background:#25ed78;box-shadow:0 0 7px #25ed78,0 0 14px rgba(37,237,120,.8);animation:presencePulse 1.8s ease-in-out infinite}
+.account-presence.online small{color:#69f59d}
+.account-presence.offline .presence-dot{background:#777}
+@keyframes presencePulse{50%{box-shadow:0 0 3px #25ed78,0 0 7px rgba(37,237,120,.5)}}
+@media(max-width:420px){.account-presence{top:7px;right:7px;min-width:112px;padding:6px 8px}.account-presence b{font-size:10px}}
 #mainMenu .menu-btn{
 display:block;width:min(86vw,340px);min-height:48px;padding:13px 16px;
 border:1px solid rgba(202,220,188,.65);border-radius:8px;
@@ -53,7 +71,12 @@ box-shadow:0 5px 18px rgba(0,0,0,.28);white-space:normal;
 #mainMenu button:active{transform:scale(.98)}
 #menuBottomButtons{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;margin-top:4px}
 #menuBottomButtons .menu-btn{font-size:15px}
-@media(min-width:700px){#mainMenu{gap:14px}#mainMenu .menu-btn{width:min(70vw,360px)}}
+#discordRecruitment{width:min(86vw,340px);padding:12px 14px;border:1px solid rgba(151,190,145,.65);border-radius:10px;background:linear-gradient(145deg,rgba(29,57,39,.94),rgba(10,24,16,.96));box-shadow:0 5px 18px rgba(0,0,0,.25);text-align:center}
+#discordRecruitment h2{margin:0 0 6px;font-size:15px;letter-spacing:1px;color:#e5f0d9}
+#discordRecruitment p{margin:0 0 10px;font-size:12px;line-height:1.5;color:#cbd8c5}
+#discordRecruitment a{display:block;min-height:42px;padding:11px 12px;border:1px solid #849fe8;border-radius:7px;background:linear-gradient(135deg,#5865f2,#3844b8);color:#fff;text-decoration:none;font-weight:bold;font-size:14px;letter-spacing:1px;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+#discordRecruitment a:active{transform:scale(.98)}
+@media(min-width:700px){#mainMenu{gap:14px}#mainMenu .menu-btn{width:min(70vw,360px)}}{#mainMenu{gap:14px}#mainMenu .menu-btn{width:min(70vw,360px)}}
 
 #main{
 position:relative;z-index:1;width:100%;max-width:420px;display:none;
@@ -616,9 +639,25 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <body>
 <div id="space"></div>
 
+<button id="accountPresenceBox" class="account-presence offline" type="button" aria-label="View online players" aria-haspopup="dialog" aria-controls="onlinePlayersModal" onclick="openOnlinePlayers()">
+  <span id="accountPresenceDot" class="presence-dot"></span>
+  <span class="presence-copy">
+    <b id="accountPresenceName">GUEST</b>
+    <small id="accountPresenceText">OFFLINE</small>
+  </span>
+</button>
+
+<div id="onlinePlayersModal" role="dialog" aria-modal="true" aria-labelledby="onlinePlayersTitle" style="display:none;position:fixed;inset:0;z-index:180;background:rgba(0,0,0,.82);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:14px">
+ <div style="width:100%;max-width:380px;max-height:75vh;overflow:auto;border:1px solid #27e879;border-radius:12px;background:linear-gradient(150deg,#14251a,#080e0a);padding:16px;box-shadow:0 0 24px #25ed7833">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 id="onlinePlayersTitle" style="margin:0;color:#dfffe8;font-size:18px">ONLINE PLAYERS</h2><button type="button" onclick="closeOnlinePlayers()" style="background:#26352a;color:white;border:1px solid #718d60;border-radius:6px;padding:6px 10px">CLOSE</button></div>
+  <p id="onlinePlayersCount" style="color:#8fe9a8;font-size:12px;margin:8px 0">0 players online</p>
+  <div id="onlinePlayersList" style="display:flex;flex-direction:column;gap:7px"><p style="color:#aaa;font-size:13px">Connecting to online players...</p></div>
+ </div>
+</div>
+
 <div id="mainMenu">
 <h1>✦ COOKIE VOID ✦</h1>
-<div class="menu-version">V12.15 · FULL RESET + LOG OUT</div>
+<div class="menu-version">V12.16 · ONLINE PLAYER LIST</div>
 <div id="onlinePlayerCount" style="color:#aaa;font-size:13px">◎ Registered players: …</div>
 <div id="accountStatusMenu" style="color:#c9aaff;font-size:13px;text-align:center">Not signed in</div>
 <button class="menu-btn" id="playMenuBtn" type="button" data-menu-action="play">▶ PLAY</button>
@@ -628,6 +667,11 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <button class="menu-btn" type="button" data-menu-action="settings">⚙ SETTINGS</button>
 <button class="menu-btn" type="button" data-menu-action="updates">▤ UPDATE LOG</button>
 <button class="menu-btn" type="button" data-menu-action="leaderboard">♜ LEADERBOARD</button>
+</div>
+<div id="discordRecruitment" aria-label="Cookie Void community recruitment">
+<h2>JOIN THE COOKIE VOID COMMUNITY!</h2>
+<p>Help test the game, share ideas, and be part of its development. Join our growing community!</p>
+<a href="https://discord.gg/F8egWhjvS" target="_blank" rel="noopener noreferrer">JOIN OUR DISCORD</a>
 </div>
 </div>
 
@@ -914,8 +958,17 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <div id="updateLogModal" role="dialog" aria-modal="true" aria-labelledby="updateLogTitle" style="display:none;position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.94);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:14px">
  <div class="modal-box" style="width:100%;max-width:620px;max-height:90vh;overflow-y:auto;border:1px solid #a8c58c;background:linear-gradient(150deg,#17251a,#080d09);">
   <button class="closeBtn" type="button" onclick="closeUpdateLog()">X</button>
-  <h2 id="updateLogTitle" style="text-align:center;color:#e7efcf;margin:4px 30px 0 0">COOKIE VOID — V12.13 UPDATE LOG</h2>
-  <p style="text-align:center;color:#b8ce9b;margin:0">BOSS ADAPTATION & FAIRER PROGRESSION</p>
+  <h2 id="updateLogTitle" style="text-align:center;color:#e7efcf;margin:4px 30px 0 0">COOKIE VOID — V12.16 UPDATE LOG</h2>
+  <p style="text-align:center;color:#b8ce9b;margin:0">ONLINE PLAYERS & ACCOUNT PRESENCE</p>
+  <div style="border:1px solid #27e879;border-radius:10px;padding:12px;background:#ffffff08;margin:10px 0">
+   <b style="color:#dfffe8">12.16 — Online Player List</b><small style="display:block;color:#aab89f;margin-top:3px">December 17, 2026</small>
+   <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
+    <li>Added a clickable account presence box in the top-right corner.</li>
+    <li>Players can open it to see the usernames of accounts currently online and playing.</li>
+    <li>The online list updates live through Supabase Realtime Presence.</li>
+    <li>Added a green online glow and status indicator for signed-in players.</li>
+   </ul>
+  </div>
   <div style="border:1px solid #a8c58c;border-radius:10px;padding:12px;background:#ffffff08;margin-bottom:10px">
    <b style="color:#e7efcf">12.13 — Boss Adaptation</b><small style="display:block;color:#aab89f;margin-top:3px">December 16, 2026</small>
    <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
@@ -2013,6 +2066,107 @@ function updateAccountDisplay(){
   if(accountButton)accountButton.innerText=currentUser ? "♙ ACCOUNT: "+currentUsername : "♙ ACCOUNT / SIGN IN";
   const menuLogout=document.getElementById("menuLogoutBtn");
   if(menuLogout)menuLogout.style.display=currentUser?"block":"none";
+  startAccountPresence(currentUser,currentUsername||"GUEST");
+}
+
+/* REALTIME ACCOUNT PRESENCE — no database table required.
+   Green means this signed-in account currently has an active game session. */
+let accountPresenceChannel=null;
+let accountPresenceUserId=null;
+let accountPresenceRetry=null;
+
+function renderAccountPresence(isOnline, username){
+  const box=document.getElementById("accountPresenceBox");
+  const name=document.getElementById("accountPresenceName");
+  const status=document.getElementById("accountPresenceText");
+  if(!box||!name||!status)return;
+  box.classList.toggle("online",!!isOnline);
+  box.classList.toggle("offline",!isOnline);
+  name.textContent=(username||"GUEST").toString().slice(0,16).toUpperCase();
+  status.textContent=isOnline?"ONLINE · PLAYING":"OFFLINE";
+}
+async function stopAccountPresence(){
+  if(accountPresenceRetry){clearTimeout(accountPresenceRetry);accountPresenceRetry=null;}
+  const old=accountPresenceChannel;
+  accountPresenceChannel=null;
+  accountPresenceUserId=null;
+  if(old){
+    try{await old.untrack();}catch(e){}
+    try{await supabaseClient.removeChannel(old);}catch(e){}
+  }
+  renderAccountPresence(false,currentUsername||"GUEST");
+}
+function renderOnlinePlayers(){
+  const list=document.getElementById("onlinePlayersList");
+  const count=document.getElementById("onlinePlayersCount");
+  if(!list||!count)return;
+  const state=accountPresenceChannel?.presenceState?.()||{};
+  const players=new Map();
+  Object.values(state).flat().forEach(entry=>{
+    if(entry?.user_id&&entry?.status==="playing")players.set(entry.user_id,(entry.username||"PLAYER").toString());
+  });
+  const names=[...players.values()].sort((a,b)=>a.localeCompare(b));
+  count.textContent=names.length+ (names.length===1?" player online":" players online");
+  list.replaceChildren();
+  if(!names.length){
+    const empty=document.createElement("p");empty.textContent="No players are online right now.";empty.style.cssText="color:#aab89f;font-size:13px;text-align:center;padding:12px";list.appendChild(empty);return;
+  }
+  names.forEach(username=>{
+    const row=document.createElement("div");row.style.cssText="display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid #285b39;border-radius:8px;background:#0b1d11";
+    const dot=document.createElement("span");dot.style.cssText="width:9px;height:9px;border-radius:50%;background:#25ed78;box-shadow:0 0 8px #25ed78;flex:none";
+    const label=document.createElement("b");label.textContent=username;label.style.cssText="color:#e8f5e8;font-size:13px;overflow-wrap:anywhere";
+    row.append(dot,label);list.appendChild(row);
+  });
+}
+function openOnlinePlayers(){
+  const modal=document.getElementById("onlinePlayersModal");
+  if(modal){modal.style.display="flex";renderOnlinePlayers();}
+}
+function closeOnlinePlayers(){const modal=document.getElementById("onlinePlayersModal");if(modal)modal.style.display="none";}
+
+async function startAccountPresence(user, username){
+  const userId=user?.id||null;
+  if(accountPresenceChannel&&accountPresenceUserId===userId){
+    renderAccountPresence(!!userId,username||"GUEST");
+    renderOnlinePlayers();
+    return;
+  }
+  await stopAccountPresence();
+  accountPresenceUserId=userId;
+  renderAccountPresence(false,username||"GUEST");
+  const channel=supabaseClient.channel("cookie-void-account-presence",{
+    config:{presence:{key:userId||("guest-"+Math.random().toString(36).slice(2))}}
+  });
+  accountPresenceChannel=channel;
+  channel.on("presence",{event:"sync"},()=>{
+    const state=channel.presenceState();
+    const active=Object.values(state).flat().some(entry=>
+      entry?.user_id===userId && entry?.status==="playing"
+    );
+    if(accountPresenceChannel===channel){renderAccountPresence(!!userId&&active,username||"GUEST");renderOnlinePlayers();}
+  });
+  channel.subscribe(async(state)=>{
+    if(accountPresenceChannel!==channel)return;
+    if(state==="SUBSCRIBED"){
+      if(!userId){renderOnlinePlayers();return;}
+      try{
+        await channel.track({
+          user_id:userId,
+          username:username||"PLAYER",
+          status:"playing",
+          last_seen:new Date().toISOString()
+        });
+        renderAccountPresence(true,username||"PLAYER");
+        renderOnlinePlayers();
+      }catch(error){
+        console.warn("Account presence tracking failed:",error);
+        renderAccountPresence(false,username||"PLAYER");
+      }
+    }else if(state==="CHANNEL_ERROR"||state==="TIMED_OUT"||state==="CLOSED"){
+      renderAccountPresence(false,username||"GUEST");
+      renderOnlinePlayers();
+    }
+  });
 }
 async function refreshRegisteredPlayerCount(){
   const el=document.getElementById("onlinePlayerCount");
@@ -3075,8 +3229,9 @@ if(!confirm(
 "RESET COOKIE VOID?\n\n"+
 "This will erase ALL gameplay progression, including stats, skills, inventory, equipment, waves, boss progress, missions, and achievements.\n"+
 "Your saved progress will also be deleted.\n"+
-"Your account will NOT be deleted. You can sign in again anytime.\n"+
-"You will be signed out, and the origin story will play again next time you press PLAY.\n\n"+
+"Your account will NOT be deleted, and you will STAY SIGNED IN.\n"+
+"You can still log out later and sign back in using your username and password.\n"+
+"The origin story will play again next time you press PLAY.\n\n"+
 "This action cannot be undone."
 ))return;
 
@@ -3133,30 +3288,35 @@ document.getElementById("message").innerText="Game has been reset!";
 document.getElementById("saveStatus").innerText="Resetting account save…";
 hideChestNotif();showBottomUI();update();restartAutoScheduler();playLevelUp();
 
-/* Keep the Supabase account, replace its cloud save with a fresh state, then sign out
-   so old progress cannot be restored on the next login. */
+/* Reset gameplay data only. Keep the authenticated Supabase session and account intact.
+   A later manual logout is the only action here that signs the player out. */
 if(currentUser){
   const userId=currentUser.id;
   try{
+    owner=userId;
+    cloudSaveReadyUserId=userId;
     const freshSave=buildSaveData();
+    const serialized=serializeSaveData(freshSave);
+    localStorage.setItem(SAVE_KEY,serialized);
+    const safeSave=JSON.parse(serialized);
     const {error:saveError}=await supabaseClient.from("game_saves").upsert({
-      user_id:userId,save_data:freshSave,updated_at:new Date().toISOString()
+      user_id:userId,save_data:safeSave,updated_at:new Date().toISOString()
     },{onConflict:"user_id"});
     if(saveError)throw saveError;
-    const {error:signOutError}=await supabaseClient.auth.signOut();
-    if(signOutError)throw signOutError;
-    currentUser=null;currentUsername=null;cloudSaveReadyUserId=null;owner=null;
+    document.getElementById("saveStatus").innerText="✓ Progress reset and saved. You are still signed in as "+(currentUsername||"your account")+".";
+    setAccountMessage("Game progress reset. Your account is still signed in and ready to play.");
     updateAccountDisplay();
-    document.getElementById("saveStatus").innerText="Progress reset. Signed out. Your account is still available for future sign-ins.";
-    setAccountMessage("Game reset. Your account was kept and you can sign in again anytime.");
   }catch(error){
+    /* Preserve the signed-in session even if the cloud write fails. The reset remains local. */
     cloudSaveReadyUserId=null;
-    document.getElementById("saveStatus").innerText="Local progress reset, but cloud reset/sign-out failed. Check your connection before signing in again.";
-    setAccountMessage(error.message||"Cloud reset failed. Your account was not deleted.",true);
-    console.error("Reset cloud save/sign-out error:",error);
+    document.getElementById("saveStatus").innerText="Progress reset on this device, but the cloud reset could not be saved. You are still signed in; check your connection and save again.";
+    setAccountMessage(error.message||"Cloud reset failed. Your account is still signed in.",true);
+    console.error("Reset cloud save error:",error);
   }
 }else{
-  document.getElementById("saveStatus").innerText="Progress reset. Your account, if you have one, remains available.";
+  const guestSave=buildSaveData();
+  try{localStorage.setItem(SAVE_KEY,serializeSaveData(guestSave));}catch(e){}
+  document.getElementById("saveStatus").innerText="Progress reset and saved on this device. Your account was not changed.";
 }
 }
 
@@ -3258,8 +3418,28 @@ scheduleAutoTap();
 
 /* AUTOMATIC BACKUP: local save every 15 seconds; cloud save at most once a minute when signed in. */
 setInterval(()=>saveGame(false),15000);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveGame(false)});
-window.addEventListener("pagehide",()=>saveGame(false));
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="hidden"){
+    saveGame(false);
+    if(accountPresenceChannel)accountPresenceChannel.untrack().catch(()=>{});
+    renderAccountPresence(false,currentUsername||"GUEST");
+  }else if(currentUser){
+    if(accountPresenceChannel&&accountPresenceUserId===currentUser.id){
+      accountPresenceChannel.track({
+        user_id:currentUser.id,
+        username:currentUsername||"PLAYER",
+        status:"playing",
+        last_seen:new Date().toISOString()
+      }).then(()=>renderAccountPresence(true,currentUsername||"PLAYER")).catch(()=>{});
+    }else{
+      startAccountPresence(currentUser,currentUsername||"PLAYER");
+    }
+  }else{renderOnlinePlayers();}
+});
+window.addEventListener("pagehide",()=>{
+  saveGame(false);
+  if(accountPresenceChannel)accountPresenceChannel.untrack().catch(()=>{});
+});
 
 /* ================= COOKIE VOID: RPG EXPANSION ================= */
 const CV_CONDITIONS=["Blinded","Charmed","Deafened","Frightened","Grappled","Incapacitated","Invisible","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious","Burning","Bleeding","Frozen","Slowed","Weakened","Cursed","Jammed","Overheated","Rusted","Glitched"];
@@ -3624,4 +3804,4 @@ update();
 
 </script>
 </body>
- </html>
+</html>
