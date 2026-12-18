@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COOKIE VOID V14.2 — Online Status Restored</title>
+<title>COOKIE VOID V14.6 — External Music File</title>
 
 <style>
 *{box-sizing:border-box}
@@ -657,7 +657,7 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 
 <div id="mainMenu">
 <h1>✦ COOKIE VOID ✦</h1>
-<div class="menu-version">V14.2 · ONLINE STATUS RESTORED</div>
+<div class="menu-version">V14.6 · EXTERNAL MUSIC FILE</div>
 <div id="onlinePlayerCount" style="color:#aaa;font-size:13px">◎ Registered players: …</div>
 <div id="accountStatusMenu" style="color:#c9aaff;font-size:13px;text-align:center">Not signed in</div>
 <button class="menu-btn" id="playMenuBtn" type="button" data-menu-action="play">▶ PLAY</button>
@@ -958,8 +958,42 @@ color:black;border:0;border-radius:8px;font-size:18px;font-weight:bold
 <div id="updateLogModal" role="dialog" aria-modal="true" aria-labelledby="updateLogTitle" style="display:none;position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.94);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:14px">
  <div class="modal-box" style="width:100%;max-width:620px;max-height:90vh;overflow-y:auto;border:1px solid #a8c58c;background:linear-gradient(150deg,#17251a,#080d09);">
   <button class="closeBtn" type="button" onclick="closeUpdateLog()">X</button>
-  <h2 id="updateLogTitle" style="text-align:center;color:#e7efcf;margin:4px 30px 0 0">COOKIE VOID — V14.2 UPDATE LOG</h2>
-  <p style="text-align:center;color:#b8ce9b;margin:0">COOKIE OF VENOM · PLUNKER AUTO COMPATIBILITY</p>
+  <h2 id="updateLogTitle" style="text-align:center;color:#e7efcf;margin:4px 30px 0 0">COOKIE VOID — V14.6 UPDATE LOG</h2>
+  <p style="text-align:center;color:#b8ce9b;margin:0">ROCK GOLEM · CHAPTER PROGRESSION · COOKIE OF FORTITUDE</p>
+  <div style="border:1px solid #27e879;border-radius:10px;padding:12px;background:#ffffff08;margin:10px 0">
+   <b style="color:#dfffe8">14.6 — Correct External Boss Audio</b><small style="display:block;color:#aab89f;margin-top:3px">December 18, 2026</small>
+   <ul>
+    <li>Corrected the Rock Golem boss music filename to boss.wav.</li>
+    <li>The game loads boss.wav from the same folder as the HTML file; no MP3 conversion is required.</li>
+    <li>Preserved the external-audio setup and existing gameplay features.</li>
+   </ul>
+   <b style="color:#dfffe8">14.5 — External Music File</b><small style="display:block;color:#aab89f;margin-top:3px">December 18, 2026</small>
+   <ul>
+    <li>Moved Rock Golem background music out of the HTML into a separate audio file.</li>
+    <li>Reduced the HTML file size while preserving music playback behavior.</li>
+   </ul>
+   <b style="color:#dfffe8">14.4 — Chest, Card & Combat Reward Fix</b><small style="display:block;color:#aab89f;margin-top:3px">December 18, 2026</small>
+   <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
+    <li>Fixed combat reward values being restored as text after loading a saved boss. Boss defeats now safely convert saved point and coin rewards back to BigInt before adding them.</li>
+    <li>Hardened coin reward handling so saved or incoming numeric text cannot break coin calculations.</li>
+    <li>Chest sales now save the updated chest count and Click Power immediately.</li>
+    <li>Normal and Mythical card claims now save their card effects and collection stacks after the claim queue is completed.</li>
+    <li>Kept combat rewards fixed at 10 points / 8 coins for normal enemies and 100 points / 75 coins for bosses; Click Power does not multiply reward payouts.</li>
+    <li>Preserved existing player balances, cards, inventory, and chapter progress. No forced save reset.</li>
+   </ul>
+  </div>
+  <div style="border:1px solid #d1b36b;border-radius:10px;padding:12px;background:#ffffff08;margin:10px 0">
+   <b style="color:#ffe6a7">14.3 — Rock Golem & Chapter Progression</b><small style="display:block;color:#aab89f;margin-top:3px">December 18, 2026</small>
+   <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
+    <li>Added chapter progression beginning at Chapter 0 · 0/7. Defeating the chapter boss advances the chapter.</li>
+    <li>Added a random intermission shop after each campaign boss. Buy multiple available items or skip and proceed.</li>
+    <li>Chapter V introduces the durable Rock Golem with its massive slam attack.</li>
+    <li>Chapter X brings back the Rock Golem with the Cookie of Fortitude: 50% incoming-damage reduction and 50% debuff resistance.</li>
+    <li>The Rock Golem's hidden D10 cooldown roll occurs after every two massive attacks and changes cooldown only.</li>
+    <li>Integrated the supplied boss battle music for both Rock Golem encounters. It respects the sound setting and volume, and stops when the encounter ends.</li>
+    <li>Added the forest transition reminder: the journey is not over; the Arcanum must still be found.</li>
+   </ul>
+  </div>
   <div style="border:1px solid #27e879;border-radius:10px;padding:12px;background:#ffffff08;margin:10px 0">
    <b style="color:#dfffe8">14.2 — Online Status Restored</b><small style="display:block;color:#aab89f;margin-top:3px">December 17, 2026</small>
    <ul style="font-size:13px;color:#d7dfd1;line-height:1.5;margin:7px 0 0;padding-left:20px">
@@ -1312,7 +1346,7 @@ let expansionState={
  equipped:{weapon:null,armor:null,amulet:null},
  cardStacks:{},venomStacks:0,venomLastClickAt:0,bossKills:0,bossSlayerKills:0,bossDamage:"0",discoveredEnemies:[],cardRewardsEarned:0,potionUses:0,enemyFieldGuide:false,boss:null,bossDebuff:null,bossDebuffUntil:0,bossDebuffPending:null,
  specialEnemyKills:0,challengeWins:0,axeOwned:false,loginDate:"",missionStart:"",missionDay:0,missionClaims:[],weekMissionComplete:false,
- wave:1,bossReady:false,healthBonus:0,healthRegenLevel:0,gameOver:false,retryWave:1,
+ wave:1,bossReady:false,chapter:0,chapterProgress:0,chapterIntermissionPending:false,chapterShopStock:[],arcanumHintShown:false,healthBonus:0,healthRegenLevel:0,gameOver:false,retryWave:1,retryBoss:false,
  bossAdaptation:{bossKey:"",losses:0},
  totalMarketPurchases:0,equipmentActions:0,secretUnlocked:false,settingsSecretClicks:0,manualUnbuffedTaps:0,earnedTrophies:[],earnedTitles:[],potionsActiveUntil:0,potionDamagePct:0,potionCritPct:0,potionBossPct:0,lastDailyClaimDate:"",milestoneClaims:[]
 };
@@ -2009,11 +2043,12 @@ function beginGameplay(){
  const savedGameOver=document.getElementById("gameOverModal");if(savedGameOver)savedGameOver.style.display=expansionState.gameOver?"flex":"none";
  try{const d=JSON.parse(localStorage.getItem(DISCOVERY_KEY)||"null");const identity=document.getElementById("journeyIdentity");if(identity){identity.textContent=d&&d.character?((CV_PLAYABLE_CHARACTERS[d.playableCharacter]?.name||"No playable character")+" · "+d.character.name+" · "+d.placeName+" · "+d.cookieName):"";identity.style.display=d&&d.character?"block":"none"}}catch(e){}
  try{const cracked=hasCrackedCookie();const hint=document.getElementById("chargeHint"),bar=document.getElementById("cdWrap");if(hint)hint.textContent=cracked?"COOKIE OF STRENGTH: Hold to charge for up to 10 seconds. Damage starts at ×10 and increases by +1× each second, reaching ×20 at 10 seconds.":"Tap the discovered cookie to attack.";if(bar)bar.style.display=(cracked||hasPatienceCookie())?"block":"none"}catch(e){}
- try{cvRenderCombat();if(!expansionState.gameOver&&!expansionState.boss)cvSpawnBoss(false)}catch(error){console.warn("Combat panel could not refresh:",error)}
+ try{cvRenderCombat();if(expansionState.chapterIntermissionPending)cvOpenChapterShop();else if(!expansionState.gameOver&&!expansionState.boss)cvSpawnBoss(false)}catch(error){console.warn("Combat panel could not refresh:",error)}
  playClick();
 }
 function returnToMenu(){
 if(isChoosing)return;
+cvStopBossMusic();
 if(expansionState.gameOver)saveGame(false);
 document.getElementById("main").style.display="none";
 const settingsIcon=document.getElementById("gameSettingsBtn");if(settingsIcon)settingsIcon.style.display="none";
@@ -2618,6 +2653,12 @@ if(data.expansionState&&typeof data.expansionState==="object"){
   missionClaims:Array.isArray(e.missionClaims)?e.missionClaims:[],
   earnedTrophies:Array.isArray(e.earnedTrophies)?e.earnedTrophies:[],
   earnedTitles:Array.isArray(e.earnedTitles)?e.earnedTitles:[]};
+ if(e.chapter===undefined)expansionState.chapter=Math.max(0,Number(e.megaKills)||0);
+ expansionState.chapter=Math.max(0,Math.floor(Number(expansionState.chapter)||0));
+ if(e.chapterProgress===undefined)expansionState.chapterProgress=e.bossReady?7:Math.max(0,(Number(e.wave)||1)-1);
+ expansionState.chapterProgress=Math.max(0,Math.min(7,Math.floor(Number(expansionState.chapterProgress)||0)));
+ expansionState.chapterIntermissionPending=!!expansionState.chapterIntermissionPending;
+ if(!Array.isArray(expansionState.chapterShopStock))expansionState.chapterShopStock=[];
 }
 cvInitVitals(false);
 if(!data.expansionState?.skillTreeStarted){expansionState.skillPoints=Math.max(0,Math.floor(Number(data.expansionState?.skillPoints)||0))+5;expansionState.skillTreeStarted=true;}
@@ -2786,7 +2827,7 @@ if(type==="normal")normalChests-=quantity;else mythicalChests-=quantity;
 let totalReward=BigInt(quantity)*reward;
 clickPower+=totalReward;
 document.getElementById("message").innerText="Sold "+quantity+" "+type+" chest(s)! +"+fmt(totalReward)+" Click Power!";
-refreshChestMenu();update();playBuy();
+refreshChestMenu();update();saveGame(false);playBuy();
 }
 
 /* CHEST QUEUE */
@@ -2894,7 +2935,7 @@ selected=choices[Math.floor(Math.random()*choices.length)];
 applyCard(type,selected);
 }
 currentChestType=null;pendingBuff=null;pendingMythBuff=null;
-playBuy();update();showBottomUI();
+playBuy();update();showBottomUI();saveGame(false);
 }
 
 /* MANUAL CLAIM */
@@ -2928,7 +2969,7 @@ isChoosing=false;currentChestType=null;pendingBuff=null;pendingMythBuff=null;
 document.getElementById("choiceModal").style.display="none";
 document.getElementById("mythicalModal").style.display="none";
 document.getElementById("message").innerText="▣ All selected chest rewards collected!";
-update();showBottomUI();
+update();showBottomUI();saveGame(false);
 }
 function chooseCard(card,element,isMythical){
 if(!isChoosing)return;
@@ -3238,6 +3279,8 @@ playBuy();document.getElementById("message").innerText="Auto Crit Damage UP! Now
 /* COOKIE CLICK */
 function rebirthMultiplierBig(value){return value*BigInt(100+permanentRebirthBonusPct)/100n}
 function addEarnedCoins(baseGain){
+  /* Normalize values restored from JSON: BigInt rewards are serialized as decimal strings. */
+  baseGain=big(baseGain);
   /* The supplied damage gain already includes the permanent rebirth multiplier. */
   let extra=0n;
   const externalCoinBonus=coinBonusPercent+10*skills.fortune;
@@ -3523,7 +3566,7 @@ function doRebirth(){
  totalCookieTaps=0;totalCriticalHits=0;totalAutoTaps=0;totalAutoCriticalHits=0;totalUpgradeLevels=0;totalShopPurchases=0;
  achievementCategories.forEach(category=>{achievementClaimed[category.id]=[];achievementAwaitingContinue[category.id]=false});
  tapperCloverGuaranteePending=false;humanizeVGuaranteePending=false;automationXGuaranteePending=false;achievementPanelOpen=false;
- expansionState.boss=null;expansionState.bossKills=0;expansionState.megaKills=0;expansionState.bossDamage="0";expansionState.bossDebuff=null;expansionState.bossDebuffUntil=0;expansionState.bossDebuffPending=null;expansionState.nextBossAttack=0;expansionState.challengeWins=0;expansionState.milestoneClaims=[];cvDeb={};
+ cvStopBossMusic();expansionState.boss=null;expansionState.bossKills=0;expansionState.megaKills=0;expansionState.chapter=0;expansionState.chapterProgress=0;expansionState.wave=1;expansionState.bossReady=false;expansionState.gameOver=false;expansionState.chapterIntermissionPending=false;expansionState.chapterShopStock=[];expansionState.retryBoss=false;expansionState.arcanumHintShown=false;expansionState.bossDamage="0";expansionState.bossDebuff=null;expansionState.bossDebuffUntil=0;expansionState.bossDebuffPending=null;expansionState.nextBossAttack=0;expansionState.challengeWins=0;expansionState.milestoneClaims=[];cvDeb={};
  restartAutoScheduler();update();renderMeta();renderAchievements();cvRenderCombat();playMythical();
  document.getElementById("message").innerText="REBIRTH COMPLETE! +"+g+" Skill Point(s). Total: "+expansionState.skillPoints+" SP.";
  alert("REBIRTH COMPLETE\n\n+"+g+" Skill Point(s) earned from your current score.\nTotal Skill Points: "+expansionState.skillPoints+"\nPermanent bonus: +"+permanentRebirthBonusPct+"%.");
@@ -3615,7 +3658,7 @@ const CV_CONDITION_EFFECT={Blinded:"Cookie blurred, no crits (tap and auto)",Cha
    Rule: every tap-slowing debuff also slows auto by the same amount, and 4 auto-only debuffs balance the tap-only ones. */
 const CV_DEB_FX={Blinded:{blur:1,noCrit:1},Charmed:{dmg:.6},Deafened:{cd:1.3,autoCd:1.3},Frightened:{dmg:.7,cd:1.2,autoCd:1.2},Grappled:{cd:2,autoCd:2},Incapacitated:{noClick:1,noAuto:1},Invisible:{miss:.3},Paralyzed:{noClick:1,autoCd:2},Petrified:{noClick:1,noAuto:1},Poisoned:{drain:.5,dmg:.9},Prone:{dmg:.75,cd:1.3,autoCd:1.3},Restrained:{cd:1.7,autoCd:1.7},Stunned:{noClick:1,autoCd:2},Unconscious:{noClick:1,noAuto:1},Burning:{drain:1},Bleeding:{drain:.7,dmg:.9},Frozen:{cd:3,autoCd:3},Slowed:{cd:1.5,autoCd:1.5},Weakened:{dmg:.5},Cursed:{noCrit:1,dmg:.8},Jammed:{noAuto:1},Overheated:{autoDmg:.5},Rusted:{autoCd:2.5},Glitched:{noAutoCrit:1,autoDmg:.7}};
 var cvDeb={};
-function cvFx(){const f={dmg:1,tapDmg:1,autoDmg:1,cd:1,autoCd:1,drain:0,noClick:0,noAuto:0,noCrit:0,noAutoCrit:0,blur:0,miss:0},now=Date.now();for(const c in cvDeb){if(cvDeb[c]<=now){delete cvDeb[c];continue}const e=CV_DEB_FX[c]||{};["dmg","tapDmg","autoDmg","cd","autoCd"].forEach(k=>{if(e[k])f[k]*=e[k]});if(e.drain)f.drain+=e.drain;if(e.miss)f.miss=Math.max(f.miss,e.miss);["noClick","noAuto","noCrit","noAutoCrit","blur"].forEach(k=>{if(e[k])f[k]=1})}return f}
+function cvFx(){const f={dmg:1,tapDmg:1,autoDmg:1,cd:1,autoCd:1,drain:0,noClick:0,noAuto:0,noCrit:0,noAutoCrit:0,blur:0,miss:0},now=Date.now(),fortitude=!!expansionState.boss?.fortitude;for(const c in cvDeb){if(cvDeb[c]<=now){delete cvDeb[c];continue}const e=CV_DEB_FX[c]||{};["dmg","tapDmg","autoDmg","cd","autoCd"].forEach(k=>{if(e[k])f[k]*=fortitude?1+(e[k]-1)*.5:e[k]});if(e.drain)f.drain+=e.drain*(fortitude?.5:1);if(e.miss)f.miss=Math.max(f.miss,e.miss*(fortitude?.5:1));["noClick","noAuto","noCrit","noAutoCrit","blur"].forEach(k=>{if(e[k]&&(!fortitude||Math.random()<.5))f[k]=1})}return f}
 function cvDebTick(){const f=cvFx(),now=Date.now();if(f.drain>0&&coins>0n){coins-=coins*BigInt(Math.round(f.drain*10))/1000n;update()}const cb=document.getElementById("clickBtn");if(cb)cb.style.filter=f.blur?"blur(7px)":"";let bar=document.getElementById("cvDebBar");if(!bar){bar=document.createElement("div");bar.id="cvDebBar";bar.style.cssText="min-height:18px;font-size:13px;text-align:center;color:#ffb3b3";const w=document.getElementById("cookieBossWrap");if(w)w.appendChild(bar)}let h="";for(const c in cvDeb)h+=c+" "+Math.ceil((cvDeb[c]-now)/1000)+"s   ";bar.textContent=h;if(expansionState.bossDebuff&&!cvDeb[expansionState.bossDebuff])expansionState.bossDebuff=null}
 const CV_WEAPONS=[{id:"wooden_blade",name:"Wooden Blade",rarity:"Common",mult:1.05,desc:"×1.05 player damage"},{id:"hunter_dagger",name:"Hunter Dagger",rarity:"Uncommon",mult:1.12,desc:"×1.12 player damage"},{id:"light_edge",name:"Light Edge",rarity:"Rare",mult:1.2,desc:"×1.20 player damage; light affinity"},{id:"war_axe",name:"War Axe",rarity:"Uncommon",mult:1.1,desc:"×1.10 player damage"},{id:"starter_axe",name:"Starter Axe",rarity:"Common",mult:1,desc:"Starter weapon: +5% tap damage while equipped"},{id:"long_sword",name:"Long Sword",rarity:"Legendary",mult:1,desc:"Manual attacks deal +50% damage against bosses. Unlocked after defeating 500 bosses."}];
 const CV_ARMORS=[
@@ -3649,6 +3692,18 @@ function cvResists(condition){
  return chance>0&&Math.random()<chance;
 }
 function cvDebuffMultiplier(){return 1}
+/* V14.6 ROCK GOLEM MUSIC — loaded from boss.wav beside this HTML file. */
+const CV_ROCK_GOLEM_MUSIC_SRC="boss.wav";
+let cvBossMusic=null,cvBossMusicActive=false,cvBossMusicPreviousTracks=[];
+function cvStartBossMusic(){
+ if(!cvBossMusic){cvBossMusic=new Audio(CV_ROCK_GOLEM_MUSIC_SRC);cvBossMusic.loop=true;cvBossMusic.preload="auto";}
+ if(!cvBossMusicActive){cvBossMusicPreviousTracks=[...document.querySelectorAll("audio")].filter(a=>a!==cvBossMusic&&!a.paused).map(a=>({audio:a,time:a.currentTime,volume:a.volume}));cvBossMusicPreviousTracks.forEach(x=>x.audio.pause());cvBossMusicActive=true;}
+ cvBossMusic.volume=Math.max(0,Math.min(1,(Number(soundVolume)||0)/100));
+ if(soundOn&&soundVolume>0&&cvBossMusic.paused)cvBossMusic.play().catch(()=>{});
+}
+function cvSyncBossMusic(){const b=expansionState.boss;if(!b?.rockGolem||expansionState.gameOver){if(cvBossMusicActive)cvStopBossMusic();return;}if(!cvBossMusicActive)cvStartBossMusic();if(cvBossMusic){cvBossMusic.volume=Math.max(0,Math.min(1,(Number(soundVolume)||0)/100));if(soundOn&&soundVolume>0){if(cvBossMusic.paused)cvBossMusic.play().catch(()=>{});}else if(!cvBossMusic.paused)cvBossMusic.pause();}}
+function cvStopBossMusic(){if(cvBossMusic){cvBossMusic.pause();try{cvBossMusic.currentTime=0;}catch(e){}}if(cvBossMusicActive){cvBossMusicPreviousTracks.forEach(x=>{try{x.audio.volume=x.volume;x.audio.currentTime=x.time;if(soundOn)x.audio.play().catch(()=>{});}catch(e){}});cvBossMusicPreviousTracks=[];}cvBossMusicActive=false;}
+
 /* ===== BOSS PROGRESSION: each rebirth restarts this run-based boss track ===== */
 const CV_BOSS_NUMBERS=[1000n,250000n,500000n,750000n,1000000n];
 const CV_BOSSES=[{n:"THE BRAMBLE HOUND",type:"venomous"},{n:"THE ASHEN KNIGHT",type:"infernal"},{n:"THE FROST WITCH",type:"frost"},{n:"THE HOLLOW STALKER",type:"hexed"},{n:"THE DREAD WARDEN",type:"infernal"}];
@@ -3683,23 +3738,24 @@ function cvBossDps(){
 /* HP = N seconds of your damage, +8% per boss already beaten. Debuffs make it harder, but it is always beatable. */
 function cvBossHPFor(secs,k){const defeated=BigInt(Math.max(0,Number(expansionState.bossKills||0)));const gentleScale=100n+8n*defeated;const h=cvBossDps()*BigInt(secs)*gentleScale/100n;return h<50n?50n:h}
 function cvSpawnBoss(challenge=false){
- if(expansionState.boss)return;
+ if(expansionState.boss||expansionState.chapterIntermissionPending)return;
  const defeated=expansionState.bossKills||0;
  if(!Number.isFinite(Number(expansionState.wave)))expansionState.wave=1;
  expansionState.wave=Math.max(1,Math.min(7,Math.floor(Number(expansionState.wave)||1)));
  const isBoss=challenge||!!expansionState.bossReady;
+ const chapter=Math.max(0,Number(expansionState.chapter)||0);
+ const isRockGolem=isBoss&&!challenge&&(chapter===5||chapter===10);
+ const isFortitude=isRockGolem&&chapter===10;
  const k=expansionState.megaKills||0;
- const def=isBoss?CV_BOSSES[k%CV_BOSSES.length]:CV_SMALL_ENEMIES[defeated%CV_SMALL_ENEMIES.length];
+ const def=isRockGolem?{n:"ROCK GOLEM",type:"infernal",emoji:"◆"}:(isBoss?CV_BOSSES[k%CV_BOSSES.length]:CV_SMALL_ENEMIES[defeated%CV_SMALL_ENEMIES.length]);
  const lvl=Math.floor(k/CV_BOSSES.length)+1;
- const hp=cvBossHPFor(challenge?240:(isBoss?36:3),k);
- const name=challenge?"THE HOLLOW KNIGHT":(isBoss?def.n+(lvl>1?" Lv."+lvl:""):def.n);
- /* Combat rewards are fixed. Progression may strengthen enemies, but must not inflate their payouts. */
- const rewardPoints=isBoss?100n:10n;
- const rewardCoins=isBoss?75n:8n;
- expansionState.boss={name,hp:hp.toString(),maxHp:hp.toString(),challenge:!!challenge,type:def.type,number:defeated+1,isBoss,wave:expansionState.wave,emoji:def.emoji||"♟",rewardPoints,rewardCoins};
+ const hp=isRockGolem?cvBossHPFor(isFortitude?180:110,k):cvBossHPFor(challenge?240:(isBoss?36:3),k);
+ const name=isRockGolem?(isFortitude?"ROCK GOLEM · COOKIE OF FORTITUDE":"ROCK GOLEM"):(challenge?"THE HOLLOW KNIGHT":(isBoss?def.n+(lvl>1?" Lv."+lvl:""):def.n));
+ const rewardPoints=isBoss?100n:10n,rewardCoins=isBoss?75n:8n;
+ expansionState.boss={name,hp:hp.toString(),maxHp:hp.toString(),challenge:!!challenge,type:def.type,number:defeated+1,isBoss,wave:expansionState.wave,emoji:def.emoji||"♟",rewardPoints,rewardCoins,rockGolem:isRockGolem,fortitude:isFortitude,massiveAttackCount:0,chapter};
  cvDeb={};expansionState.bossDebuff=null;expansionState.bossDebuffUntil=0;expansionState.bossDebuffPending=null;expansionState.nextBossAttack=Date.now()+(isBoss?9000:11000);
- document.getElementById("message").innerText=(isBoss?"⚠ BOSS: ":"A creature approaches: ")+name+". Click the cookie to attack!";
- cvRenderCombat();saveGame(false)}
+ document.getElementById("message").innerText=(isRockGolem?"⚠ CHAPTER "+(chapter===5?"V":"X")+": ":(isBoss?"⚠ BOSS: ":"A creature approaches: "))+name+". Click the cookie to attack!";
+ cvRenderCombat();if(isRockGolem)cvStartBossMusic();saveGame(false)}
 function cvBossAdaptationReduction(b=expansionState.boss){
  if(!b||!b.isBoss||b.challenge)return 0;
  const a=expansionState.bossAdaptation||{bossKey:"",losses:0};
@@ -3709,35 +3765,57 @@ function cvBossAdaptationReduction(b=expansionState.boss){
 function cvBossAttack(){const b=expansionState.boss;if(!b||expansionState.gameOver)return;
  const activeChar=cvSelectedCharacter(),v=cvVitals();
  if(activeChar&&Number(v.hp)<=0){cvTriggerGameOver();return}
+ let massive=false;
+ if(b.rockGolem){massive=true;b.massiveAttackCount=(Number(b.massiveAttackCount)||0)+1;const cooldown=b.massiveAttackCount%2===0?(1+Math.floor(Math.random()*10)):12;expansionState.nextBossAttack=Date.now()+cooldown*1000;}
+ else expansionState.nextBossAttack=Date.now()+12000;
  if(activeChar?.id==="rock")v.rockTurnCount=(Number(v.rockTurnCount)||0)+1;
- /* Enemies now deal real HP damage as well as applying their signature debuffs. */
- const kills=Math.max(0,Number(expansionState.bossKills)||0);
- const isMajor=!!(b.isBoss||b.challenge||b.special);
+ const kills=Math.max(0,Number(expansionState.bossKills)||0),isMajor=!!(b.isBoss||b.challenge||b.special);
  let incoming=isMajor?Math.min(40,12+Math.floor(kills/3)):Math.min(18,4+Math.floor(kills/5));
  if(activeChar?.id==="orange"&&!isMajor)incoming=Math.ceil(incoming*.9);
  if(activeChar?.id==="buff")incoming=Math.ceil(incoming*(Object.keys(cvDeb).length?1:.5));
  if(activeChar?.id==="rock")incoming=Math.ceil(incoming*(isMajor?1.4:.7));
  if(activeChar?.id==="tree"&&cvDeb.Burning&&cvDeb.Burning>Date.now())incoming*=2;
  if(hasPatienceCookie())incoming=Math.max(1,Math.ceil(incoming*.8));
- const adaptationReduction=cvBossAdaptationReduction(b);
- if(adaptationReduction>0)incoming=Math.max(1,Math.round(incoming*(100-adaptationReduction)/100));
- v.hp=Math.max(0,Number(v.hp)-incoming);
- cvRenderVitals();
- const attackMessage=b.name+" attacks! You lose "+incoming+" HP.";
+ const adaptationReduction=cvBossAdaptationReduction(b);if(adaptationReduction>0)incoming=Math.max(1,Math.round(incoming*(100-adaptationReduction)/100));
+ if(massive)incoming=Math.ceil(incoming*1.75);
+ v.hp=Math.max(0,Number(v.hp)-incoming);cvRenderVitals();
+ const attackMessage=massive?"ROCK GOLEM unleashes a MASSIVE SLAM! You lose "+incoming+" HP.":b.name+" attacks! You lose "+incoming+" HP.";
  if(v.hp<=0){document.getElementById("message").innerText=attackMessage+" You have been defeated.";cvTriggerGameOver();saveGame(false);return}
- const types={infernal:["Burning","Frightened","Weakened","Overheated","Prone"],frost:["Frozen","Slowed","Restrained","Rusted","Grappled"],hexed:["Cursed","Charmed","Blinded","Glitched","Deafened"],venomous:["Poisoned","Bleeding","Weakened","Jammed","Invisible"]};const list=types[b.type]||CV_CONDITIONS;const c=list[Math.floor(Math.random()*list.length)];if(cvResists(c)){document.getElementById("message").innerText=attackMessage+" Your resistance blocked the incoming "+c+" debuff.";return}const warningMs=Math.max(1200,4200-Math.min(2200,kills*35)-(b.isBoss?700:0));const duration=6+Math.min(8,kills*.08)+(b.isBoss?3:0);expansionState.bossDebuffPending={condition:c,applyAt:Date.now()+warningMs,duration};document.getElementById("message").innerText=attackMessage+" WARNING: "+b.name+" is preparing "+c+"! It takes effect in "+(warningMs/1000).toFixed(1)+"s.";cvRenderCombat();saveGame(false)}
-function cvApplyPendingDebuff(){const pending=expansionState.bossDebuffPending;if(!pending||Date.now()<pending.applyAt)return;const c=pending.condition;if(cvResists(c)){expansionState.bossDebuffPending=null;document.getElementById("message").innerText="Your resistance blocked "+c+".";return}const armor=cvItem(CV_ARMORS,expansionState.equipped.armor);const secs=pending.duration*(expansionState.equipped.amulet?0.7:1)*(armor?.durationMult||1);cvDeb[c]=Date.now()+secs*1000;expansionState.bossDebuff=c;expansionState.bossDebuffUntil=cvDeb[c];expansionState.bossDebuffPending=null;document.getElementById("message").innerText="DEBUFF ACTIVE: "+c+" — "+CV_CONDITION_EFFECT[c]+" ("+Math.round(secs)+"s)";cvRenderCombat();saveGame(false)}
+ const types={infernal:["Burning","Frightened","Weakened","Overheated","Prone"],frost:["Frozen","Slowed","Restrained","Rusted","Grappled"],hexed:["Cursed","Charmed","Blinded","Glitched","Deafened"],venomous:["Poisoned","Bleeding","Weakened","Jammed","Invisible"]};
+ const list=types[b.type]||CV_CONDITIONS,c=list[Math.floor(Math.random()*list.length)];
+ if(cvResists(c)){document.getElementById("message").innerText=attackMessage+" Your resistance blocked the incoming "+c+" debuff.";return}
+ const warningMs=Math.max(1200,4200-Math.min(2200,kills*35)-(b.isBoss?700:0)),duration=6+Math.min(8,kills*.08)+(b.isBoss?3:0);
+ expansionState.bossDebuffPending={condition:c,applyAt:Date.now()+warningMs,duration};
+ document.getElementById("message").innerText=attackMessage+" WARNING: "+b.name+" is preparing "+c+"! It takes effect in "+(warningMs/1000).toFixed(1)+"s.";cvRenderCombat();saveGame(false)}
+function cvApplyPendingDebuff(){const pending=expansionState.bossDebuffPending;if(!pending||Date.now()<pending.applyAt)return;const c=pending.condition;if(cvResists(c)){expansionState.bossDebuffPending=null;document.getElementById("message").innerText="Your resistance blocked "+c+".";return}const armor=cvItem(CV_ARMORS,expansionState.equipped.armor);const secs=pending.duration*(expansionState.equipped.amulet?0.7:1)*(armor?.durationMult||1)*(expansionState.boss?.fortitude?.5:1);cvDeb[c]=Date.now()+secs*1000;expansionState.bossDebuff=c;expansionState.bossDebuffUntil=cvDeb[c];expansionState.bossDebuffPending=null;document.getElementById("message").innerText="DEBUFF ACTIVE: "+c+" — "+CV_CONDITION_EFFECT[c]+" ("+Math.round(secs)+"s)";cvRenderCombat();saveGame(false)}
 function dealBossDamage(gain,source){const b=expansionState.boss;if(!b||b.defeated||big(b.hp)<=0n||!gain||gain<=0n)return 0n;if(Math.random()<cvFx().miss)return 0n;let pct=Math.max(1,Math.round(cvDebuffMultiplier()*10000));let amount=gain*BigInt(pct)/10000n;amount=multiplyBig(amount,BigInt(100+cvSkillRank("boss1")*5),100n);
+ if(b.fortitude)amount=amount/2n;
  if(source==="tap"&&b.isBoss&&!b.challenge&&expansionState.equipped.weapon==="long_sword")amount=amount*150n/100n;
  if(source==="tap"&&b.isBoss&&!b.challenge&&Date.now()<expansionState.potionsActiveUntil&&expansionState.potionBossPct>0)amount=amount*BigInt(100+expansionState.potionBossPct)/100n;
  if(amount<1n)amount=1n;let hp=big(b.hp);if(b.challenge){/* Challenge HP is calibrated to 100× the player's strongest source. */}const actual=hp<amount?hp:amount;hp=hp>amount?hp-amount:0n;b.hp=hp.toString();expansionState.bossDamage=(big(expansionState.bossDamage)+actual).toString();if(hp===0n)cvDefeatBoss();else cvRenderCombat();return actual}
+const CV_CHAPTER_SHOP_ITEMS=[
+ {type:"weapon",id:"wooden_blade",base:1800},{type:"weapon",id:"war_axe",base:3200},{type:"weapon",id:"hunter_dagger",base:6500},{type:"weapon",id:"light_edge",base:12000},
+ {type:"armor",id:"thorn_mail",base:2200},{type:"armor",id:"frost_robe",base:6500},{type:"armor",id:"ward_plate",base:11000},
+ {type:"amulet",id:"oak_charm",base:1800},{type:"amulet",id:"clarity_amulet",base:4500},{type:"amulet",id:"warding_amulet",base:7000},
+ {type:"potion",id:"damage_small",base:1000},{type:"potion",id:"crit_small",base:1400},{type:"potion",id:"boss_draught",base:4500}
+];
+function cvChapterItemInfo(item){const defs={weapon:CV_WEAPONS,armor:CV_ARMORS,amulet:CV_AMULETS};if(item.type==="potion")return {name:({damage_small:"Damage Tonic",crit_small:"Critical Tonic",boss_draught:"Boss Hunter Draught"})[item.id],desc:({damage_small:"+15% overall damage for 45 seconds.",crit_small:"+15% critical damage for 45 seconds.",boss_draught:"+25% manual damage against bosses for 45 seconds."})[item.id]};return cvItem(defs[item.type],item.id)}
+function cvOpenChapterShop(){
+ if(!expansionState.chapterIntermissionPending)return;
+ if(!Array.isArray(expansionState.chapterShopStock)||!expansionState.chapterShopStock.length){let pool=CV_CHAPTER_SHOP_ITEMS.filter(x=>x.type==="potion"||!cvHas(x.id,x.type+"s"));const stock=[];while(pool.length&&stock.length<4){const i=Math.floor(Math.random()*pool.length);stock.push({...pool.splice(i,1)[0],bought:false});}expansionState.chapterShopStock=stock;}
+ const modal=document.getElementById("chapterShopModal");if(modal)modal.style.display="flex";hideBottomUI();cvRenderChapterShop();saveGame(false);
+}
+function cvRenderChapterShop(){const host=document.getElementById("chapterShopItems");if(!host)return;const stock=expansionState.chapterShopStock||[];host.innerHTML=stock.map((it,i)=>{const info=cvChapterItemInfo(it),price=cvMarketPrice(it.base);return '<div class="inventory-item"><b>'+info.name+'</b><p>'+info.desc+'</p><p>Price: '+fmt(price)+' coins</p><button '+(it.bought?'disabled':'')+' onclick="cvBuyChapterItem('+i+')">'+(it.bought?'PURCHASED':'BUY')+'</button></div>'}).join("")||'<p>No stock this time. Proceed when ready.</p>';const note=document.getElementById("chapterShopStory");if(note)note.style.display=expansionState.arcanumHintShown?"block":"none";}
+function cvBuyChapterItem(index){const it=expansionState.chapterShopStock?.[index];if(!it||it.bought)return;const cost=cvMarketPrice(it.base);if(coins<cost){const msg=document.getElementById("chapterShopInfo");if(msg)msg.textContent="Not enough coins for that item.";return}if(it.type!=="potion"&&cvHas(it.id,it.type+"s")){it.bought=true;cvRenderChapterShop();return}coins-=cost;expansionState.totalMarketPurchases=(expansionState.totalMarketPurchases||0)+1;if(it.type==="weapon")expansionState.inventory.weapons.push(it.id);else if(it.type==="armor")expansionState.inventory.armors.push(it.id);else if(it.type==="amulet")expansionState.inventory.amulets.push(it.id);else expansionState.inventory.potions.push(it.id);it.bought=true;const msg=document.getElementById("chapterShopInfo");if(msg)msg.textContent="Purchased: "+cvChapterItemInfo(it).name+".";cvRenderChapterShop();renderInventory();update();saveGame(false)}
+function cvProceedChapter(){if(!expansionState.chapterIntermissionPending)return;expansionState.arcanumHintShown=false;expansionState.chapterIntermissionPending=false;expansionState.chapterShopStock=[];expansionState.wave=1;expansionState.chapterProgress=0;expansionState.bossReady=false;const modal=document.getElementById("chapterShopModal");if(modal)modal.style.display="none";showBottomUI();cvRenderCombat();cvSpawnBoss(false);saveGame(false)}
+
 function cvDefeatBoss(){
  const b=expansionState.boss;if(!b||b.defeated)return;
  /* Mark the target before granting anything, preventing duplicate rewards. */
  b.defeated=true;
  if(b.isBoss&&!b.challenge)expansionState.bossAdaptation={bossKey:"",losses:0};
  expansionState.bossKills++;
- if(!b.challenge){if(b.isBoss){expansionState.wave=1;expansionState.bossReady=false;}else if(Number(expansionState.wave)>=7){expansionState.wave=7;expansionState.bossReady=true;}else{expansionState.wave=Math.min(7,Number(expansionState.wave||1)+1);}}
+ if(!b.challenge){if(b.isBoss){expansionState.wave=1;expansionState.bossReady=false;expansionState.chapterProgress=0;}else{expansionState.chapterProgress=Math.min(7,(Number(expansionState.chapterProgress)||0)+1);if(Number(expansionState.wave)>=7){expansionState.wave=7;expansionState.bossReady=true;}else{expansionState.wave=Math.min(7,Number(expansionState.wave||1)+1);}}}
  if(!Array.isArray(expansionState.discoveredEnemies))expansionState.discoveredEnemies=[];
  const discovered=(CV_SMALL_ENEMIES.concat(CV_BOSSES).find(e=>b.name===e.n||b.name.startsWith(e.n+" Lv."))||{}).n;
  if(discovered&&!expansionState.discoveredEnemies.includes(discovered))expansionState.discoveredEnemies.push(discovered);
@@ -3745,7 +3823,8 @@ function cvDefeatBoss(){
   expansionState.megaKills=(expansionState.megaKills||0)+1;
   expansionState.bossSlayerKills=(expansionState.bossSlayerKills||0)+1;
  }
- const points=b.rewardPoints||10n,coinReward=b.rewardCoins||8n;
+ /* Saved BigInt fields become decimal strings in JSON. Convert them before arithmetic. */
+ const points=big(b.rewardPoints??10n),coinReward=big(b.rewardCoins??8n);
  let fieldCard=null;
  score+=points;lifetimePoints+=points;addEarnedCoins(coinReward);
  let skillReward=b.isBoss?1:0;expansionState.skillPoints+=skillReward;
@@ -3753,16 +3832,21 @@ function cvDefeatBoss(){
  if(b.isBoss&&!b.challenge){
   if(expansionState.bossSlayerKills>=500)cvUnlockLongSword();
   if(expansionState.bossSlayerKills>0&&expansionState.bossSlayerKills%25===0)fieldCard=cvGrantFieldCard();
+  expansionState.chapter=Math.max(0,Number(expansionState.chapter)||0)+1;
+  expansionState.chapterIntermissionPending=true;
+  expansionState.chapterShopStock=[];
+  if(b.rockGolem&&b.chapter===10)expansionState.arcanumHintShown=true;
  }
  cvMilestones();
  document.getElementById("combatInfo").innerText="Victory! +"+fmt(points)+" Points and +"+fmt(coinReward)+" Coins"+(skillReward?" · +1 Skill Tree Point":"")+(fieldCard?" · Field Research card: "+fieldCard.name:"")+(expansionState.bossSlayerKills===500?" · LONG SWORD UNLOCKED":"")+".";
  document.getElementById("message").innerText="Enemy defeated! +"+fmt(points)+" Points · +"+fmt(coinReward)+" Coins"+(fieldCard?" · Free card: "+fieldCard.name:"")+(expansionState.bossSlayerKills===500?" · Long Sword unlocked":"");
  expansionState.boss=null;cvDeb={};expansionState.bossDebuff=null;expansionState.bossDebuffUntil=0;expansionState.bossDebuffPending=null;
- cvRenderCombat();update();saveGame(false);playLevelUp();
- renderAchievements();
+ cvStopBossMusic();cvRenderCombat();update();saveGame(false);playLevelUp();renderAchievements();
+ if(expansionState.chapterIntermissionPending)cvOpenChapterShop();
 }
 function cvTriggerGameOver(){
  if(expansionState.gameOver)return;
+ cvStopBossMusic();
  const b=expansionState.boss;
  if(b?.isBoss&&!b.challenge){
   const key=String(b.name||"Unknown Boss");
@@ -3770,7 +3854,7 @@ function cvTriggerGameOver(){
   expansionState.bossAdaptation={bossKey:key,losses:String(previous.bossKey)===key?Math.max(0,Number(previous.losses)||0)+1:1};
  }
  const currentWave=Math.max(1,Math.min(7,Number(b?.wave||expansionState.wave||1)));
- expansionState.retryWave=b?.isBoss?7:currentWave;
+ expansionState.retryWave=b?.isBoss?7:currentWave;expansionState.retryBoss=!!b?.isBoss;
  expansionState.gameOver=true;expansionState.boss=null;cvDeb={};expansionState.bossDebuff=null;expansionState.bossDebuffPending=null;
  const modal=document.getElementById("gameOverModal");if(modal)modal.style.display="flex";
  const label=document.getElementById("gameOverWave");if(label)label.textContent="You fell during "+(b?.isBoss?"the boss fight":"Wave "+currentWave+"/7")+". Retry from Wave "+expansionState.retryWave+"/7.";
@@ -3780,7 +3864,7 @@ function cvTriggerGameOver(){
 }
 function cvRetryFromWave(){
  const c=cvSelectedCharacter();if(!c)return;
- const v=cvVitals();expansionState.wave=Math.max(1,Math.min(7,Number(expansionState.retryWave)||1));expansionState.bossReady=false;expansionState.gameOver=false;
+ const v=cvVitals();expansionState.wave=Math.max(1,Math.min(7,Number(expansionState.retryWave)||1));expansionState.bossReady=!!expansionState.retryBoss;expansionState.chapterProgress=expansionState.retryBoss?7:Math.max(0,Math.min(7,Number(expansionState.chapterProgress)||0));expansionState.retryBoss=false;expansionState.gameOver=false;
  v.hp=cvCharacterMaxHealth();v.stamina=cvCharacterMaxStamina();v.lastHealthRegenAt=Date.now();v.lastStaminaRegenAt=Date.now();
  expansionState.boss=null;expansionState.bossDebuff=null;expansionState.bossDebuffPending=null;cvDeb={};cvPauseStartedAt=null;
  const modal=document.getElementById("gameOverModal");if(modal)modal.style.display="none";
@@ -3814,7 +3898,7 @@ function openEnemyBook(){
  document.getElementById("enemyBookModal").style.display="flex";playClick();
 }
 function closeEnemyBook(){document.getElementById("enemyBookModal").style.display="none";playClick()}
-function cvRenderCombat(){const host=document.getElementById("combatInfo");const meter=document.getElementById("cookieBossMeter");const guideBtn=document.getElementById("enemyBookBtn");if(guideBtn)guideBtn.style.display=(expansionState.enemyFieldGuide||(expansionState.discoveredEnemies||[]).length)?"block":"none";const b=expansionState.boss;if(!b){if(host)host.innerHTML="The path is quiet. A new encounter will appear shortly.";if(meter){meter.style.display="none";meter.innerHTML=""}return}const hp=big(b.hp),max=big(b.maxHp),pct=max?Number(hp*100n/max):0;const adapt=cvBossAdaptationReduction(b);if(meter){meter.style.display="block";meter.innerHTML="<b>"+(b.isBoss?"BOSS · AFTER WAVE 7/7":"WAVE "+(b.wave||expansionState.wave||1)+"/7 · ENEMY")+" · "+b.name+"</b><span style=\'float:right\'>"+fmt(hp)+" / "+fmt(max)+" HP</span><div class=\'cv-meter-track\'><div class=\'cv-meter-fill\' style=\'width:"+Math.max(0,Math.min(100,pct))+"%\'></div></div>"}if(!host)return;host.innerHTML='<b>'+b.name+'</b><p style="color:#ffd27a;font-weight:bold">'+(b.isBoss?"BOSS ENCOUNTER · AFTER WAVE 7/7":"WAVE "+(b.wave||expansionState.wave||1)+"/7")+'</p><p>HP: '+fmt(hp)+' / '+fmt(max)+'</p><div style="height:12px;background:#333;border-radius:10px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#ff8b55"></div></div><p>Type: '+b.type+(b.challenge?' · scaled to your damage':'')+'</p>'+(b.isBoss&&!b.challenge?'<p>Boss Adaptation: '+(adapt>0?adapt+'% less attack damage':'No adaptation yet')+' · Consecutive defeats: '+(expansionState.bossAdaptation&&expansionState.bossAdaptation.bossKey===b.name?expansionState.bossAdaptation.losses:0)+'</p>':'')+'<p>Incoming debuff: '+(expansionState.bossDebuffPending?expansionState.bossDebuffPending.condition+' in '+Math.max(0,Math.ceil((expansionState.bossDebuffPending.applyAt-Date.now())/1000))+'s':'None')+'</p><p>Current conditions: '+(Object.keys(cvDeb).length?Object.keys(cvDeb).map(c=>c+" ("+CV_CONDITION_EFFECT[c]+") "+Math.ceil((cvDeb[c]-Date.now())/1000)+"s").join("; "):"None")+'</p><p>Damage dealt: '+fmt(big(expansionState.bossDamage))+'</p><p>Boss Slayer progress: '+(expansionState.bossSlayerKills||0)+'/500</p>'}
+function cvRenderCombat(){const host=document.getElementById("combatInfo");const meter=document.getElementById("cookieBossMeter");const guideBtn=document.getElementById("enemyBookBtn");if(guideBtn)guideBtn.style.display=(expansionState.enemyFieldGuide||(expansionState.discoveredEnemies||[]).length)?"block":"none";const b=expansionState.boss;if(!b){if(host)host.innerHTML='<b>CHAPTER '+(Number(expansionState.chapter)||0)+' · '+(Number(expansionState.chapterProgress)||0)+'/7</b><p>The path is quiet. A new encounter will appear shortly.</p>';if(meter){meter.style.display="none";meter.innerHTML=""}return}const hp=big(b.hp),max=big(b.maxHp),pct=max?Number(hp*100n/max):0;const adapt=cvBossAdaptationReduction(b);if(meter){meter.style.display="block";meter.innerHTML="<b>"+(b.isBoss?"BOSS · CHAPTER "+(Number(expansionState.chapter)||0)+" · 7/7":"CHAPTER "+(Number(expansionState.chapter)||0)+" · "+(Number(expansionState.chapterProgress)||0)+"/7 · WAVE "+(b.wave||expansionState.wave||1)+"/7 · ENEMY")+" · "+b.name+"</b><span style=\'float:right\'>"+fmt(hp)+" / "+fmt(max)+" HP</span><div class=\'cv-meter-track\'><div class=\'cv-meter-fill\' style=\'width:"+Math.max(0,Math.min(100,pct))+"%\'></div></div>"}if(!host)return;host.innerHTML='<b>'+b.name+'</b><p style="color:#ffd27a;font-weight:bold">'+(b.isBoss?"CHAPTER "+(Number(expansionState.chapter)||0)+" · BOSS ENCOUNTER · 7/7":"CHAPTER "+(Number(expansionState.chapter)||0)+" · "+(Number(expansionState.chapterProgress)||0)+"/7 · WAVE "+(b.wave||expansionState.wave||1)+"/7")+'</p><p>HP: '+fmt(hp)+' / '+fmt(max)+'</p><div style="height:12px;background:#333;border-radius:10px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#ff8b55"></div></div><p>Type: '+b.type+(b.challenge?' · scaled to your damage':'')+'</p>'+(b.isBoss&&!b.challenge?'<p>Boss Adaptation: '+(adapt>0?adapt+'% less attack damage':'No adaptation yet')+' · Consecutive defeats: '+(expansionState.bossAdaptation&&expansionState.bossAdaptation.bossKey===b.name?expansionState.bossAdaptation.losses:0)+'</p>':'')+(b.rockGolem?'<p>Massive Slam: heavy attack. '+(b.fortitude?'Sturdy Skin: 50% damage reduction · Debuff resistance: 50%.':'')+'</p>':'')+'<p>Incoming debuff: '+(expansionState.bossDebuffPending?expansionState.bossDebuffPending.condition+' in '+Math.max(0,Math.ceil((expansionState.bossDebuffPending.applyAt-Date.now())/1000))+'s':'None')+'</p><p>Current conditions: '+(Object.keys(cvDeb).length?Object.keys(cvDeb).map(c=>c+" ("+CV_CONDITION_EFFECT[c]+") "+Math.ceil((cvDeb[c]-Date.now())/1000)+"s").join("; "):"None")+'</p><p>Damage dealt: '+fmt(big(expansionState.bossDamage))+'</p><p>Boss Slayer progress: '+(expansionState.bossSlayerKills||0)+'/500</p>'}
 function openCombat(){if(isChoosing)return;document.getElementById("combatModal").style.display="flex";hideBottomUI();cvRenderCombat();playClick()}
 function closeCombat(){document.getElementById("combatModal").style.display="none";showBottomUI()}
 function openDaily(){document.getElementById("dailyModal").style.display="flex";hideBottomUI();cvRenderDaily()}
@@ -3913,7 +3997,7 @@ function cvRenderSkillTree(){
 function cvBuySkill(id){const s2=cvNodeState(id);if(!s2.n||s2.hidden||expansionState.skillPoints<1||s2.max||!s2.open){playError();return}expansionState.skillPoints--;expansionState.skillNodes[id]=s2.r+1;cvRenderSkillTree();saveGame(false);update();playBuy()}
 (function(){const st=document.createElement("style");st.textContent=".cvView{width:100%;height:420px;overflow:auto;border:1px solid #766d55;border-radius:12px;background:radial-gradient(circle at 50% 50%,#4b4033,#211c18 72%);touch-action:pan-x pan-y}.cvMapBox{position:relative}.cvNode{position:absolute;width:54px;height:54px;border-radius:50%;border:3px solid #655f54;background:radial-gradient(circle at 35% 30%,#6f6b5f,#171719 75%);color:#fff;font-size:21px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:0;box-shadow:inset 0 0 8px #000b,0 2px 6px #0009}.cvNode small{font-size:10px;color:#eee}.cvRootNode{width:68px;height:68px;font-size:29px;border-color:#e4d17b;box-shadow:0 0 20px #e4d17b88;background:radial-gradient(circle,#796a31,#211b0b)}.cvNode.locked{opacity:.38;filter:grayscale(.8)}.cvNode.owned{border-color:var(--c);background:radial-gradient(circle at 35% 30%,var(--c),#171719 76%)}.cvNode.max{border-color:#f6d365;box-shadow:0 0 13px #f6d36599}.cvNode.avail{border-color:var(--c);animation:cvPulse 1.2s infinite alternate}.cvNode.sel{outline:2px solid #fff;outline-offset:3px}.cvPathName{position:absolute;min-width:130px;text-align:center;font-size:11px;font-weight:bold;letter-spacing:1px;text-shadow:0 1px 4px #000;pointer-events:none}@keyframes cvPulse{from{box-shadow:0 0 3px var(--c)}to{box-shadow:0 0 14px var(--c)}}";document.head.appendChild(st)})();
 function cvOpenSkillTree(){metaTabSet('skills');document.getElementById("metaModal").style.display="flex";cvRenderSkillTree()}
-function cvFeatureUI(){const style=document.createElement('style');style.textContent='#combatModal,#dailyModal,#marketsModal{display:none;position:fixed;inset:0;z-index:75;background:#000e;justify-content:center;align-items:center;padding:12px} .cv-box{width:100%;max-width:440px;max-height:92vh;overflow:auto;background:#10131b;border:1px solid #8b6bc7;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}.cv-box button{padding:10px;border-radius:8px;border:1px solid #75649a;background:#28213b;color:white;font-weight:bold}.cv-box button:disabled{opacity:.4}';document.head.appendChild(style);const add=(id,title,content)=>{if(document.getElementById(id))return;const d=document.createElement('div');d.id=id;d.innerHTML='<div class="cv-box"><button style="align-self:flex-end" onclick="'+(id==='combatModal'?'closeCombat()':id==='dailyModal'?'closeDaily()':'closeMarkets()')+'">CLOSE ✕</button><h2>'+title+'</h2>'+content+'</div>';document.body.appendChild(d)};add('combatModal','⚔ CHALLENGE','<div id="combatInfo"></div><p style="color:#bbb;font-size:13px">Click the cookie on the main screen to attack the enemy. Defeat creatures for points and coins; stronger foes guard greater rewards.</p><button onclick="cvChallenge()">CHALLENGE: THE HOLLOW KNIGHT</button>');add('dailyModal','▦ DAILY MISSIONS','<div id="dailyInfo"></div><button id="dailyClaimBtn" onclick="cvClaimDaily()">CLAIM DAILY REWARD</button>');add('marketsModal','▤ TIME-BASED MARKETS','<div id="marketInfo"></div>');}
+function cvFeatureUI(){const style=document.createElement('style');style.textContent='#combatModal,#dailyModal,#marketsModal{display:none;position:fixed;inset:0;z-index:75;background:#000e;justify-content:center;align-items:center;padding:12px} .cv-box{width:100%;max-width:440px;max-height:92vh;overflow:auto;background:#10131b;border:1px solid #8b6bc7;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}.cv-box button{padding:10px;border-radius:8px;border:1px solid #75649a;background:#28213b;color:white;font-weight:bold}.cv-box button:disabled{opacity:.4}';document.head.appendChild(style);const add=(id,title,content)=>{if(document.getElementById(id))return;const d=document.createElement('div');d.id=id;d.innerHTML='<div class="cv-box"><button style="align-self:flex-end" onclick="'+(id==='combatModal'?'closeCombat()':id==='dailyModal'?'closeDaily()':'closeMarkets()')+'">CLOSE ✕</button><h2>'+title+'</h2>'+content+'</div>';document.body.appendChild(d)};add('combatModal','⚔ CHALLENGE','<div id="combatInfo"></div><p style="color:#bbb;font-size:13px">Click the cookie on the main screen to attack the enemy. Defeat creatures for points and coins; stronger foes guard greater rewards.</p><button onclick="cvChallenge()">CHALLENGE: THE HOLLOW KNIGHT</button>');add('dailyModal','▦ DAILY MISSIONS','<div id="dailyInfo"></div><button id="dailyClaimBtn" onclick="cvClaimDaily()">CLAIM DAILY REWARD</button>');add('marketsModal','▤ TIME-BASED MARKETS','<div id="marketInfo"></div>');if(!document.getElementById('chapterShopModal')){const d=document.createElement('div');d.id='chapterShopModal';d.style.cssText='display:none;position:fixed;inset:0;z-index:120;background:#000e;justify-content:center;align-items:center;padding:12px';d.innerHTML='<div class="cv-box"><h2>CHAPTER INTERMISSION SHOP</h2><p>Choose from this chapter&#39;s random stock. Buy as many items as you can afford, or skip.</p><div id="chapterShopStory" style="display:none;color:#ffe4a3;padding:10px;border:1px solid #b8954d;border-radius:8px">The forest journey is not over. You must still find the Arcanum.</div><div id="chapterShopInfo" style="color:#d8d8d8"></div><div id="chapterShopItems"></div><button onclick="cvProceedChapter()">PROCEED TO NEXT CHAPTER</button><button onclick="cvProceedChapter()">SKIP SHOP</button></div>';document.body.appendChild(d);}}
 function cvSettingsSecret(){if(document.getElementById('mainMenu').style.display==='none'||expansionState.secretUnlocked)return;expansionState.settingsSecretClicks++;if(expansionState.settingsSecretClicks>=7){expansionState.secretUnlocked=true;addEarnedCoins(5000n);score+=1000n;lifetimePoints+=1000n;document.getElementById('message').innerText='SECRET ACHIEVEMENT: Hey only the creator know this. +5,000 Coins and +1,000 Points.';alert('SECRET ACHIEVEMENT unlocked: Hey only the creator know this.\nReward: 5,000 Coins and 1,000 Points.');update();saveGame(false)}}
 function cvCheckTrophies(){if(expansionState.secretUnlocked&&!expansionState.earnedTitles.includes("Hey only the creator know this")){expansionState.earnedTitles.push("Hey only the creator know this");expansionState.inventory.titles.push("Hey only the creator know this")}if(totalCookieTaps>=1000&&!expansionState.earnedTrophies.includes('Gold Tap Trophy')){expansionState.earnedTrophies.push('Gold Tap Trophy');expansionState.inventory.trophies.push('Gold Tap Trophy')}if(expansionState.manualUnbuffedTaps>=1000&&!expansionState.earnedTitles.includes('The Tapper')){expansionState.earnedTitles.push('The Tapper');expansionState.inventory.titles.push('The Tapper')}}
 function cvMilestones(){const thresholds=[1000n,250000n,500000n,750000n,1000000n];if(!Array.isArray(expansionState.milestoneClaims))expansionState.milestoneClaims=[];thresholds.forEach((x,i)=>{if(score>=x&&!expansionState.milestoneClaims.includes(i)){expansionState.milestoneClaims.push(i);normalChests++;expansionState.skillPoints++;}})}
@@ -3921,14 +4005,14 @@ let cvPauseStartedAt=null;
 function cvCombatPaused(){
  const main=document.getElementById("main"),menu=document.getElementById("mainMenu");
  if(document.visibilityState!=="visible"||!main||main.style.display==="none"||!menu||menu.style.display!=="none"||expansionState.gameOver||isChoosing)return true;
- const blockingIds=["settingsModal","shopModal","metaModal","inventoryModal","blackMarketModal","chestModal","mythicalModal","choiceModal","achievementModal","leaderboardModal","accountModal","updateLogModal","enemyBookModal","combatModal","dailyModal","marketsModal","storyModal","discoveryModal","characterSelectModal","gameOverModal"];
+ const blockingIds=["settingsModal","shopModal","metaModal","inventoryModal","blackMarketModal","chestModal","mythicalModal","choiceModal","achievementModal","leaderboardModal","accountModal","updateLogModal","enemyBookModal","combatModal","dailyModal","marketsModal","chapterShopModal","storyModal","discoveryModal","characterSelectModal","gameOverModal"];
  return blockingIds.some(id=>{const el=document.getElementById(id);return !!el&&getComputedStyle(el).display!=="none";});
 }
 function cvTimer(){
  const paused=cvCombatPaused();
  if(paused){if(cvPauseStartedAt===null)cvPauseStartedAt=Date.now();if(expansionState.gameOver){const gm=document.getElementById("gameOverModal"),main=document.getElementById("main"),menu=document.getElementById("mainMenu");if(gm&&main&&main.style.display!=="none"&&menu&&menu.style.display==="none")gm.style.display="flex";}return;}
  if(cvPauseStartedAt!==null){const pausedFor=Math.max(0,Date.now()-cvPauseStartedAt);if(expansionState.nextBossAttack)expansionState.nextBossAttack+=pausedFor;if(expansionState.bossDebuffUntil)expansionState.bossDebuffUntil+=pausedFor;if(expansionState.bossDebuffPending&&expansionState.bossDebuffPending.applyAt)expansionState.bossDebuffPending.applyAt+=pausedFor;for(const key in cvDeb)cvDeb[key]+=pausedFor;const v=cvVitals();if(v){if(v.lastHealthRegenAt)v.lastHealthRegenAt+=pausedFor;if(v.lastStaminaRegenAt)v.lastStaminaRegenAt+=pausedFor;if(v.lastPhotoTick)v.lastPhotoTick+=pausedFor;if(v.photosynthesisUntil)v.photosynthesisUntil+=pausedFor;if(v.photosynthesisCooldownUntil)v.photosynthesisCooldownUntil+=pausedFor;}cvPauseStartedAt=null;}
- if(expansionState.gameOver){const gm=document.getElementById("gameOverModal");if(gm)gm.style.display="flex";return;}cvDebTick();cvApplyPendingDebuff();cvCharacterTick();if(!expansionState.boss&&document.getElementById("main").style.display!=="none"&&!isChoosing)cvSpawnBoss(false);const mb=document.getElementById("blackMarketButton");if(mb)mb.style.display=cvMarketOpen("black")?"flex":"none";const marketsBtn=document.getElementById("marketsButton");if(marketsBtn)marketsBtn.style.display=["special","travel","scam"].some(cvMarketOpen)?"block":"none";if(expansionState.boss&&Date.now()>=(expansionState.nextBossAttack||0)){expansionState.nextBossAttack=Date.now()+12000;cvBossAttack()}if(expansionState.bossDebuff&&Date.now()>expansionState.bossDebuffUntil){expansionState.bossDebuff=null;cvRenderCombat()}cvCheckTrophies();if(document.getElementById('marketsModal').style.display==='flex')cvRenderMarkets();if(document.getElementById('dailyModal').style.display==='flex')cvRenderDaily();}
+ if(expansionState.gameOver){const gm=document.getElementById("gameOverModal");if(gm)gm.style.display="flex";cvStopBossMusic();return;}cvSyncBossMusic();cvDebTick();cvApplyPendingDebuff();cvCharacterTick();if(!expansionState.boss&&!expansionState.chapterIntermissionPending&&document.getElementById("main").style.display!=="none"&&!isChoosing)cvSpawnBoss(false);const mb=document.getElementById("blackMarketButton");if(mb)mb.style.display=cvMarketOpen("black")?"flex":"none";const marketsBtn=document.getElementById("marketsButton");if(marketsBtn)marketsBtn.style.display=["special","travel","scam"].some(cvMarketOpen)?"block":"none";if(expansionState.boss&&Date.now()>=(expansionState.nextBossAttack||0)){expansionState.nextBossAttack=Date.now()+12000;cvBossAttack()}if(expansionState.bossDebuff&&Date.now()>expansionState.bossDebuffUntil){expansionState.bossDebuff=null;cvRenderCombat()}cvCheckTrophies();if(document.getElementById('marketsModal').style.display==='flex')cvRenderMarkets();if(document.getElementById('dailyModal').style.display==='flex')cvRenderDaily();}
 cvFeatureUI();cvEnsureDaily();
 const settingsOriginal=document.querySelector('#menuBottomButtons button[data-menu-action="settings"]');if(settingsOriginal){const old=settingsOriginal.onclick;settingsOriginal.addEventListener('click',cvSettingsSecret)}
 cvTimer();setInterval(cvTimer,1000);
